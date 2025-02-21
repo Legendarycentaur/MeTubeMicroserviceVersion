@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "rAISj3bX0Ko=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\noelk\\source\\repos\\MeTubeMicroserviceVersion\\MeTube.UserService\\MeTube.UserService.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\noelk\\.nuget\\packages\\microsoft.aspnetcore.openapi\\9.0.0\\microsoft.aspnetcore.openapi.9.0.0.nupkg.sha512",
+    "C:\\Users\\noelk\\.nuget\\packages\\microsoft.openapi\\1.6.17\\microsoft.openapi.1.6.17.nupkg.sha512"
+  ],
+  "logs": []
+}
