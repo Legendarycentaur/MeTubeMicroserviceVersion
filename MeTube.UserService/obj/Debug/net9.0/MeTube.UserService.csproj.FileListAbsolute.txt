@@ -1,0 +1,8 @@
+c:\Users\noelk\source\repos\MeTubeMicroserviceVersion\MeTube.UserService\obj\Debug\net9.0\MeTube.UserService.csproj.AssemblyReference.cache
+c:\Users\noelk\source\repos\MeTubeMicroserviceVersion\MeTube.UserService\obj\Debug\net9.0\MeTube.UserService.GeneratedMSBuildEditorConfig.editorconfig
+c:\Users\noelk\source\repos\MeTubeMicroserviceVersion\MeTube.UserService\obj\Debug\net9.0\MeTube.UserService.AssemblyInfoInputs.cache
+c:\Users\noelk\source\repos\MeTubeMicroserviceVersion\MeTube.UserService\obj\Debug\net9.0\MeTube.UserService.AssemblyInfo.cs
+c:\Users\noelk\source\repos\MeTubeMicroserviceVersion\MeTube.UserService\obj\Debug\net9.0\MeTube.UserService.csproj.CoreCompileInputs.cache
+c:\Users\noelk\source\repos\MeTubeMicroserviceVersion\MeTube.UserService\obj\Debug\net9.0\MeTube.UserService.MvcApplicationPartsAssemblyInfo.cs
+c:\Users\noelk\source\repos\MeTubeMicroserviceVersion\MeTube.UserService\obj\Debug\net9.0\MeTube.UserService.MvcApplicationPartsAssemblyInfo.cache
+c:\Users\noelk\source\repos\MeTubeMicroserviceVersion\MeTube.UserService\obj\Debug\net9.0\MeTube.UserService.sourcelink.json
