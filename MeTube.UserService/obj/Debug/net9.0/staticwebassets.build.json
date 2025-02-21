@@ -1,0 +1,12 @@
+{
+  "Version": 1,
+  "Hash": "2LU2alRE734cpluI/boxYPz5krnHezV0Nm/Y4aR1T5M=",
+  "Source": "MeTube.UserService",
+  "BasePath": "_content/MeTube.UserService",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": [],
+  "Endpoints": []
+}
