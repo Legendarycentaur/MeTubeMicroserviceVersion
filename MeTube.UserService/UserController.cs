@@ -1,3 +1,6 @@
+using System.Text;
+using System.Text.Json;
+using System.Threading.Tasks;
 using AutoMapper;
 using MeTube.UserService.Data;
 using MeTube.UserService.DTOs;
@@ -13,16 +16,19 @@ namespace MeTube.UserService
     [ApiController]
     public class UserController : ControllerBase
     {
-        private readonly IMapper _mapper; 
+        private readonly IMapper _mapper;
         private ApplicationDbContext _dbContext;
-    
-        public UserController(IMapper mapper, ApplicationDbContext dbContext)
+        private readonly RabbitPublisher _rabbitPublisher;
+
+        public UserController(IMapper mapper, ApplicationDbContext dbContext, RabbitPublisher publisher)
         {
             _mapper = mapper;
             _dbContext = dbContext;
+            _rabbitPublisher = publisher;
         }
-        
-       [HttpGet("identifier")]
+       
+
+        [HttpGet("identifier")]
         public async Task<ActionResult<UserIdentiferDTO>> GetIdentifierUser(string email, string password)
         {
             var user = _dbContext.Users.Where(x => x.Email == email && x.Password == password);
@@ -61,8 +67,8 @@ namespace MeTube.UserService
             User? user = _mapper.Map<User>(createUserDTO);
 
             User? existingUser = await _dbContext.Users.FirstOrDefaultAsync(x => x.Email == user.Email && x.Password == user.Password);
-            if(existingUser == null) return NotFound();
-           
+            if (existingUser == null) return NotFound();
+
             existingUser = user;
             await _dbContext.SaveChangesAsync();
             return Ok();
@@ -70,15 +76,16 @@ namespace MeTube.UserService
 
         public async Task<ActionResult> DeleteUser(int userId)
         {
-        
+
             User? existingUser = await _dbContext.Users.FirstOrDefaultAsync(x => x.Id == userId);
-            if(existingUser == null) return NotFound();
+            if (existingUser == null) return NotFound();
 
             _dbContext.Users.Remove(existingUser);
-            var message = new UserDeletedMessage {Id = userId};
-            //publish RabbitMQ
+            var message = new UserDeletedMessage { Id = userId };
+            await _rabbitPublisher.PublishMessage(message);
+
             return Ok();
         }
-    
+
     }
 }
