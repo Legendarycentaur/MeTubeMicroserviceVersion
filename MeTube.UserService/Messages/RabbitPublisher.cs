@@ -13,7 +13,7 @@ public class RabbitPublisher
     {
         _factory = new ConnectionFactory()
         {
-            HostName = "localhost", // Change this if RabbitMQ is running on a different host
+            HostName = "rabbitmq", // Change this if RabbitMQ is running on a different host
             Port = 5672, // RabbitMQ AMQP port
             UserName = "guest", // Default username
             Password = "guest"  // Default password
@@ -30,8 +30,6 @@ public class RabbitPublisher
             await channel.ExchangeDeclareAsync(exchange: "logs", type: ExchangeType.Fanout);
 
             await channel.QueueDeclareAsync(queue: queueName, durable: false, exclusive: false, autoDelete: false);
-
-            await channel.QueueBindAsync(queue: queueName, exchange: "logs", routingKey: "");
 
             string jsonMessage = JsonSerializer.Serialize(message);
             var body = Encoding.UTF8.GetBytes(jsonMessage);

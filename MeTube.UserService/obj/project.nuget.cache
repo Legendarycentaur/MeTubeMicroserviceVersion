@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "WjyyHODbI8A=",
+  "dgSpecHash": "OiR+/wEv3ek=",
   "success": true,
-  "projectFilePath": "C:\\Users\\noelk\\source\\repos\\MeTubeMicroserviceVersion\\MeTube.UserService\\MeTube.UserService.csproj",
+  "projectFilePath": "c:\\Users\\noelk\\source\\repos\\MeTubeMicroserviceVersion\\MeTube.UserService\\MeTube.UserService.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\noelk\\.nuget\\packages\\automapper\\14.0.0\\automapper.14.0.0.nupkg.sha512",
     "C:\\Users\\noelk\\.nuget\\packages\\azure.core\\1.38.0\\azure.core.1.38.0.nupkg.sha512",

@@ -50,9 +50,16 @@ namespace MeTube.UserService
             return Ok(userDto);
         }
         [HttpGet]
-        public async Task<ActionResult<BasicUserDTO>> GetFullUsers()
+        public async Task<ActionResult<string>> GetFullUsers()
         {
-            List<User> users = await _dbContext.Users.ToListAsync();
+            await _rabbitPublisher.PublishMessage("test");
+            List<User> users = new List<User>();
+            try{
+
+              users = await _dbContext.Users.ToListAsync();
+            }
+            catch (Exception ex) {}
+            if(users.Count == 0) return Ok("No users");
             return Ok(users);
         }
         public async Task<ActionResult> CreateUser(CreateUserDTO createUserDTO)
@@ -82,7 +89,7 @@ namespace MeTube.UserService
 
             _dbContext.Users.Remove(existingUser);
             var message = new UserDeletedMessage { Id = userId };
-            await _rabbitPublisher.PublishMessage(message);
+            //await _rabbitPublisher.PublishMessage(message);
 
             return Ok();
         }

@@ -1,0 +1,28 @@
+version: "3.8"
+services:
+  metube-userservice:
+    build:
+      context: .
+      dockerfile: MeTube.UserService/Dockerfile
+    ports:
+      - "5000:5000"
+    depends_on:
+      - rabbitmq
+    environment:
+      - RabbitMQ__Host=rabbitmq # Use the service name as the hostname
+  rabbitmq:
+    image: rabbitmq:4-management
+    ports:
+      - "5672:5672"
+      - "8080:15672"
+    environment:
+      - RABBITMQ_DEFAULT_USER=guest
+      - RABBITMQ_DEFAULT_PASS=guest
+
+  database:
+    image: "mcr.microsoft.com/mssql/server"
+    environment:
+      SA_PASSWORD: "123"
+      ACCEPT_EULA: "Y"
+    ports:
+      - "1433:1433"

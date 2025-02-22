@@ -15,7 +15,7 @@ public class RabbitReciever
     {
         var factory = new ConnectionFactory()
         {
-            HostName = "localhost",
+            HostName = "rabbitmq",
             Port = 5672,
             UserName = "guest",
             Password = "guest"
@@ -24,8 +24,10 @@ public class RabbitReciever
         var channel = await connection.CreateChannelAsync();
 
         string queueName = "deleted_users_queue";
+        await channel.ExchangeDeclareAsync(exchange: "logs", type: ExchangeType.Fanout);
 
         await channel.QueueDeclareAsync(queue: queueName, durable: false, exclusive: false, autoDelete: false);
+        await channel.QueueBindAsync(queue: queueName, exchange: "logs", routingKey: "");
 
         var consumer = new AsyncEventingBasicConsumer(channel);
         consumer.ReceivedAsync += async (model, ea) =>
