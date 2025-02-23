@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "c:\\Users\\noelk\\source\\repos\\MeTubeMicroserviceVersion\\MeTube.UserService\\MeTube.UserService.csproj": {}
+    "C:\\Users\\noelk\\source\\repos\\MeTubeMicroserviceVersion\\MeTube.UserService\\MeTube.UserService.csproj": {}
   },
   "projects": {
-    "c:\\Users\\noelk\\source\\repos\\MeTubeMicroserviceVersion\\MeTube.UserService\\MeTube.UserService.csproj": {
+    "C:\\Users\\noelk\\source\\repos\\MeTubeMicroserviceVersion\\MeTube.UserService\\MeTube.UserService.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "c:\\Users\\noelk\\source\\repos\\MeTubeMicroserviceVersion\\MeTube.UserService\\MeTube.UserService.csproj",
+        "projectUniqueName": "C:\\Users\\noelk\\source\\repos\\MeTubeMicroserviceVersion\\MeTube.UserService\\MeTube.UserService.csproj",
         "projectName": "MeTube.UserService",
-        "projectPath": "c:\\Users\\noelk\\source\\repos\\MeTubeMicroserviceVersion\\MeTube.UserService\\MeTube.UserService.csproj",
+        "projectPath": "C:\\Users\\noelk\\source\\repos\\MeTubeMicroserviceVersion\\MeTube.UserService\\MeTube.UserService.csproj",
         "packagesPath": "C:\\Users\\noelk\\.nuget\\packages\\",
-        "outputPath": "c:\\Users\\noelk\\source\\repos\\MeTubeMicroserviceVersion\\MeTube.UserService\\obj\\",
+        "outputPath": "C:\\Users\\noelk\\source\\repos\\MeTubeMicroserviceVersion\\MeTube.UserService\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MeTube.Web")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1924e08d46eb549bf83af3dc05ae19408c29b107")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9885da234aa3a2005a4944eca3cdc3dc885952bc")]
 [assembly: System.Reflection.AssemblyProductAttribute("MeTube.Web")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MeTube.Web")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

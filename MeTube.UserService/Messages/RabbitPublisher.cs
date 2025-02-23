@@ -21,20 +21,20 @@ public class RabbitPublisher
     }
     public async Task PublishMessage<T>(T message)
     {
-        using (var connection = await _factory.CreateConnectionAsync())
-        using (var channel = await connection.CreateChannelAsync())
-        {
+        // using (var connection = await _factory.CreateConnectionAsync())
+        // using (var channel = await connection.CreateChannelAsync())
+        // {
 
-            string queueName = "deleted_users_queue";
+        //     string queueName = "deleted_users_queue";
 
-            await channel.ExchangeDeclareAsync(exchange: "logs", type: ExchangeType.Fanout);
+        //     await channel.ExchangeDeclareAsync(exchange: "logs", type: ExchangeType.Fanout);
 
-            await channel.QueueDeclareAsync(queue: queueName, durable: false, exclusive: false, autoDelete: false);
+        //     await channel.QueueDeclareAsync(queue: queueName, durable: false, exclusive: false, autoDelete: false);
 
-            string jsonMessage = JsonSerializer.Serialize(message);
-            var body = Encoding.UTF8.GetBytes(jsonMessage);
-            await channel.BasicPublishAsync(exchange: "logs", routingKey: "", body: body);
-            Console.WriteLine($"Sent: {message}");
-        }
+        //     string jsonMessage = JsonSerializer.Serialize(message);
+        //     var body = Encoding.UTF8.GetBytes(jsonMessage);
+        //     await channel.BasicPublishAsync(exchange: "logs", routingKey: "", body: body);
+        //     Console.WriteLine($"Sent: {message}");
+        // }
     }
 }

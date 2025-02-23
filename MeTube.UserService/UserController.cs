@@ -58,7 +58,9 @@ namespace MeTube.UserService
 
               users = await _dbContext.Users.ToListAsync();
             }
-            catch (Exception ex) {}
+            catch (Exception ex) {
+                return Ok(ex.Message);
+            }
             if(users.Count == 0) return Ok("No users");
             return Ok(users);
         }

@@ -9,7 +9,8 @@ services:
     depends_on:
       - rabbitmq
     environment:
-      - RabbitMQ__Host=rabbitmq # Use the service name as the hostname
+      - DefaultConnection=Server=host.docker.internal,1433;Database=MeTubeDB;User Id=sa;Password=YourStrong!Passw0rd;TrustServerCertificate=True;
+      - RabbitMQ__Host=rabbitmq 
   rabbitmq:
     image: rabbitmq:4-management
     ports:
@@ -19,10 +20,10 @@ services:
       - RABBITMQ_DEFAULT_USER=guest
       - RABBITMQ_DEFAULT_PASS=guest
 
-  database:
+  sqlserver:
     image: "mcr.microsoft.com/mssql/server"
     environment:
-      SA_PASSWORD: "123"
+      SA_PASSWORD: "YourStrong!Passw0rd"
       ACCEPT_EULA: "Y"
     ports:
       - "1433:1433"
