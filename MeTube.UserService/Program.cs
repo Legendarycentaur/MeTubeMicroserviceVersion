@@ -6,20 +6,13 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-// builder.Configuration.AddEnvironmentVariables();
-// var connectionString = Environment.GetEnvironmentVariable("DefaultConnection") 
-//                        ?? builder.Configuration["DefaultConnection"];
-// var conn = builder.Configuration["Test"];
-// System.Console.WriteLine( $"sdasd: {conn}");
-// Console.WriteLine($"Connection string from configuration new: {connectionString}"); // Log the connection string
-// if (string.IsNullOrEmpty(connectionString))
-// {
-//     Console.WriteLine("Connection string is null or empty!!!!"); // Add this for debugging
-// }
+var connectionString = Environment.GetEnvironmentVariable("DefaultConnection");
+
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
 {
-    options.UseSqlServer("Server=host.docker.internal,1433;Database=MeTubeDB;User Id=sa;Password=YourStrong!Passw0rd;TrustServerCertificate=True;");
+    options.UseSqlServer(connectionString);
 });
+
 builder.Services.AddOpenApi();
 builder.Services.AddControllers();
 builder.Services.AddAutoMapper(typeof(Program));

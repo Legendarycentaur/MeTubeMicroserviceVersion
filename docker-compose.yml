@@ -8,9 +8,13 @@ services:
       - "5000:5000"
     depends_on:
       - rabbitmq
+      - sqlserver
     environment:
-      - DefaultConnection=Server=host.docker.internal,1433;Database=MeTubeDB;User Id=sa;Password=YourStrong!Passw0rd;TrustServerCertificate=True;
+      - DefaultConnection=${DB_CONNECTION_STRING}
       - RabbitMQ__Host=rabbitmq 
+    env_file:
+      - .env
+
   rabbitmq:
     image: rabbitmq:4-management
     ports:
@@ -23,7 +27,7 @@ services:
   sqlserver:
     image: "mcr.microsoft.com/mssql/server"
     environment:
-      SA_PASSWORD: "YourStrong!Passw0rd"
+      SA_PASSWORD: "${DB_PASSWORD}"
       ACCEPT_EULA: "Y"
     ports:
       - "1433:1433"

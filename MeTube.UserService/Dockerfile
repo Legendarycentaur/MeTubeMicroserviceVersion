@@ -11,10 +11,10 @@ COPY MeTube.UserService/ ./
 RUN dotnet tool install --global dotnet-ef
 ENV PATH="${PATH}:/root/.dotnet/tools"
 
-RUN dotnet ef database update
-
+# Ensure that migrations run at runtime, not build time
 RUN dotnet publish -c Release -o out
 
+# Use the ASP.NET runtime image
 FROM mcr.microsoft.com/dotnet/aspnet:9.0 AS final
 
 WORKDIR /app
@@ -23,4 +23,4 @@ COPY --from=build /app/out .
 
 EXPOSE 5000
 
-CMD ["dotnet", "MeTube.UserService.dll"]
+CMD ["sh", "-c", "dotnet MeTube.UserService.dll"]
