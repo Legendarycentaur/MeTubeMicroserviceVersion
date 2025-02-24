@@ -31,9 +31,9 @@ namespace MeTube.UserService
         [HttpGet("identifier")]
         public async Task<ActionResult<UserIdentiferDTO>> GetIdentifierUser(string email, string password)
         {
-            var user = _dbContext.Users.Where(x => x.Email == email && x.Password == password);
+            User? user = _dbContext.Users.FirstOrDefault(x => x.Email == email && x.Password == password);
 
-            //if (!user.Any()) return NotFound();
+            if(user is null) return NotFound();
             UserIdentiferDTO userDto = _mapper.Map<UserIdentiferDTO>(user);
             return Ok(userDto);
         }
@@ -44,7 +44,7 @@ namespace MeTube.UserService
         /// <returns>Returns Email</returns>
         public async Task<ActionResult<BasicUserDTO>> GetBasicUser(int userId)
         {
-            var user = _dbContext.Users.FirstOrDefault(x => x.Id == userId);
+            User? user = _dbContext.Users.FirstOrDefault(x => x.Id == userId);
             if (user == null) return NotFound();
             BasicUserDTO userDto = _mapper.Map<BasicUserDTO>(user);
             return Ok(userDto);
