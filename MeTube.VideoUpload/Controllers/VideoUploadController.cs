@@ -11,8 +11,10 @@ namespace MeTube.VideoUpload.Controllers
     [ApiController]
     public class VideoUploadController : ControllerBase
     {
-        public VideoUploadController(){
-            
+        UploadService _uploadService;
+        public VideoUploadController(UploadService uploadService)
+        {
+            _uploadService = uploadService;
         }
 
         [HttpGet]
@@ -24,18 +26,17 @@ namespace MeTube.VideoUpload.Controllers
         [HttpPost]
         public async Task<ActionResult> UploadVideo()
         {
-            var fileservice = new UploadService();
-            var filestream = Request.Body;
-            var filename = Request.ContentType;
-            
-            var result = await fileservice.UploadVideo(filestream, filename);
-
-            if (filestream == null)
+            if (Request is null)
             {
                 return BadRequest("File is null");
             }
+            
+            Stream? filestream = Request.Body;
+            string? filename = Request.ContentType;
+            
+            List<string>? result = await _uploadService.UploadVideo(filestream, filename);
 
-            return Ok(result);
+            return Ok("file/s uploaded");
         }
 
         
