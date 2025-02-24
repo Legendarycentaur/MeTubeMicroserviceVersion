@@ -1,4 +1,5 @@
 using System;
+using MeTube.VideoUpload.Services.IServices;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.WebUtilities;
@@ -7,16 +8,16 @@ using Microsoft.Net.Http.Headers;
 
 namespace MeTube.VideoUpload.Services;
 
-public class UploadService
+public class UploadService : IUploadService
 {
 
     public UploadService(){
 
     }
 
-    public async Task<List<string>> UploadVideo(Stream filestream, string filename)
+    public async Task<List<string>> UploadVideo(Stream filestream, string fileboundary)
     {
-        string? boundary = HeaderUtilities.RemoveQuotes(MediaTypeHeaderValue.Parse(filename).Boundary).Value;
+        string? boundary = HeaderUtilities.RemoveQuotes(MediaTypeHeaderValue.Parse(fileboundary).Boundary).Value;
             var multipartReader = new MultipartReader(boundary, filestream);
             var section = await multipartReader.ReadNextSectionAsync();
 

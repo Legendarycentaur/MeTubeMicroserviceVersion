@@ -1,4 +1,5 @@
 using MeTube.VideoUpload.Services;
+using MeTube.VideoUpload.Services.IServices;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.WebUtilities;
@@ -11,8 +12,8 @@ namespace MeTube.VideoUpload.Controllers
     [ApiController]
     public class VideoUploadController : ControllerBase
     {
-        UploadService _uploadService;
-        public VideoUploadController(UploadService uploadService)
+        IUploadService _uploadService;
+        public VideoUploadController(IUploadService uploadService)
         {
             _uploadService = uploadService;
         }
@@ -24,20 +25,38 @@ namespace MeTube.VideoUpload.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult> UploadVideo()
+        public async Task<ActionResult> UploadVideo( string? UserID = null, string? description= null, string? genreId= null, string? title= null)
         {
             if (Request is null)
             {
-                return BadRequest("File is null");
+                return BadRequest("No file uploaded");
+            }
+            if (string.IsNullOrEmpty(UserID))
+            {
+                return BadRequest("No UserId given");
+            }
+            if (string.IsNullOrEmpty(description))
+            {
+                return BadRequest("No description given");
+            }
+            if (string.IsNullOrEmpty(genreId))
+            {
+                return BadRequest("No genreId given");
+            }
+            if (string.IsNullOrEmpty(title))
+            {
+                return BadRequest("No title given");
             }
             
             Stream? filestream = Request.Body;
-            string? filename = Request.ContentType;
+            string? fileContentType = Request.ContentType;
             
-            List<string>? result = await _uploadService.UploadVideo(filestream, filename);
+            List<string>? result = await _uploadService.UploadVideo(filestream, fileContentType);
 
             return Ok("file/s uploaded");
         }
+
+
 
         
     }
