@@ -30,34 +30,22 @@ namespace MeTube.VideoUpload.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult> UploadVideo(int UserId = 0, int GenreId = 0, string? description= null,  string? title= null)
+        public async Task<ActionResult> UploadVideo()
         {
             if (Request is null)
             {
                 return BadRequest("No file uploaded");
             }
-            if ( UserId == 0)
-            {
-                return BadRequest("No UserId given");
-            }
-            if (string.IsNullOrEmpty(description))
-            {
-                return BadRequest("No description given");
-            }
-            if ( GenreId == 0)
-            {
-                return BadRequest("No genreId given");
-            }
-            if (string.IsNullOrEmpty(title))
-            {
-                return BadRequest("No title given");
-            }
-            
+
+
+
             Stream? filestream = Request.Body;
             string? fileContentType = Request.ContentType;
             List<string> uploadedFiles = new List<string>();
             
             await _uploadService.Upload(filestream, fileContentType);
+            
+
             try{
                 if(_uploadService.videoFilePaths.Count == _uploadService.imageFilePaths.Count)
                 {
@@ -67,7 +55,24 @@ namespace MeTube.VideoUpload.Controllers
                         string imagepath = _uploadService.imageFilePaths[i];
                         uploadedFiles.Add(videopath);
                         uploadedFiles.Add(imagepath);
-                        _context.Add(Video.Create(UserId, GenreId, title, description, videopath, imagepath));
+                        if (_uploadService.UserId == 0)
+                        {
+                            return BadRequest("No UserId given");
+                        }
+                        if ( _uploadService.GenreId == 0)
+                        {
+                            return BadRequest("No genreId given");
+                        }
+                        if (string.IsNullOrEmpty(_uploadService.Description))
+                        {
+                            return BadRequest("No description given");
+                        }
+                        
+                        if (string.IsNullOrEmpty(_uploadService.Title))
+                        {
+                            return BadRequest("No title given");
+                        }
+                        _context.Add(Video.Create(_uploadService.UserId, _uploadService.GenreId, _uploadService.Title, _uploadService.Description, videopath, imagepath));
                     }
                 }
                 await _context.SaveChangesAsync();

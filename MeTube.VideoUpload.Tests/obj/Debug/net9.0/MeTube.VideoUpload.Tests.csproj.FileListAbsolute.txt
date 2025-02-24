@@ -483,3 +483,8 @@ C:\Users\Anton\source\repos\MeTubeMicroserviceVersion\MeTube.VideoUpload.Tests\b
 C:\Users\Anton\source\repos\MeTubeMicroserviceVersion\MeTube.VideoUpload.Tests\bin\Debug\net9.0\.playwright\package\types\types.d.ts
 C:\Users\Anton\source\repos\MeTubeMicroserviceVersion\MeTube.VideoUpload.Tests\bin\Debug\net9.0\playwright.ps1
 C:\Users\Anton\source\repos\MeTubeMicroserviceVersion\MeTube.VideoUpload.Tests\bin\Debug\net9.0\Microsoft.Playwright.dll
+C:\Users\Anton\source\repos\MeTubeMicroserviceVersion\MeTube.VideoUpload.Tests\bin\Debug\net9.0\Microsoft.AspNetCore.OpenApi.dll
+C:\Users\Anton\source\repos\MeTubeMicroserviceVersion\MeTube.VideoUpload.Tests\bin\Debug\net9.0\Microsoft.OpenApi.dll
+C:\Users\Anton\source\repos\MeTubeMicroserviceVersion\MeTube.VideoUpload.Tests\bin\Debug\net9.0\Swashbuckle.AspNetCore.Swagger.dll
+C:\Users\Anton\source\repos\MeTubeMicroserviceVersion\MeTube.VideoUpload.Tests\bin\Debug\net9.0\Swashbuckle.AspNetCore.SwaggerGen.dll
+C:\Users\Anton\source\repos\MeTubeMicroserviceVersion\MeTube.VideoUpload.Tests\bin\Debug\net9.0\Swashbuckle.AspNetCore.SwaggerUI.dll

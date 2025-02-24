@@ -13,30 +13,53 @@ public class UploadService : IUploadService
 
     List<string> imagefiletypes = new List<string> {".png", ".jpg", ".jpeg"};
     List<string> videofiletypes = new List<string> {".mp4"};
+    List<string> OtherContentTypes = new List<string> {"UserId", "GenreId", "description", "title"};
 
     public List<string> videoFilePaths {get; set;} = new List<string>();
     public List<string> imageFilePaths {get; set;} = new List<string>();
     public List<string> notuploadedFiles {get; set;} = new List<string>();
-    public UploadService(){
 
-    }
+    public int UserId {get;set;} = 0;
+    public int GenreId {get;set;} = 0;
+    public string? Description {get;set;} = null;
+    public string? Title {get;set;} = null;
 
-    public async Task Upload(Stream? filestream, string? fileboundary)
-    {
-        string? boundary = HeaderUtilities.RemoveQuotes(MediaTypeHeaderValue.Parse(fileboundary).Boundary).Value;
+    public UploadService(){}
+
+    public async Task Upload(Stream filestream, string fileboundary){
+        
+            string? boundary = HeaderUtilities.RemoveQuotes(MediaTypeHeaderValue.Parse(fileboundary).Boundary).Value;
             var multipartReader = new MultipartReader(boundary, filestream);
+            
             var section = await multipartReader.ReadNextSectionAsync();
 
-
-            
+            Console.WriteLine("Uploading files");
 
             while (section != null){
                 var filesection = section.AsFileSection();
                 if (filesection is not null) 
                 {
                     var result = await SaveFile(filesection);
-
                 }
+                else
+                {
+                    var OtherContent = section.AsFormDataSection();
+                    switch(OtherContent.Name){
+                        case "UserId":
+                            UserId = int.Parse(OtherContent.GetValueAsync().Result.ToString());
+                            break;
+                        case "GenreId":
+                            GenreId = int.Parse(OtherContent.GetValueAsync().Result.ToString());
+                            break;
+                        case "Description":
+                            Description = OtherContent.GetValueAsync().Result.ToString();
+                            break;
+                        case "Title":
+                            Title = OtherContent.GetValueAsync().Result.ToString();
+                            break;
+                    }
+                }
+                
                 section = await multipartReader.ReadNextSectionAsync();
             }
 
@@ -44,7 +67,7 @@ public class UploadService : IUploadService
 
     private async Task<long> SaveFile(FileMultipartSection filesection)
         {
-            var extention  = Path.GetExtension(filesection.FileName);
+            var extention  = Path.GetExtension(filesection.FileName).ToLower();
             string directoryName = "";
             List<string> filepaths = null;
 

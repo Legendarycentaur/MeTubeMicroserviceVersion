@@ -150,3 +150,9 @@ C:\Users\Anton\source\repos\MeTubeMicroserviceVersion\MeTube.VideoUpload\bin\Deb
 C:\Users\Anton\source\repos\MeTubeMicroserviceVersion\MeTube.VideoUpload\bin\Debug\net9.0\runtimes\win\lib\net6.0\System.Security.Cryptography.ProtectedData.dll
 C:\Users\Anton\source\repos\MeTubeMicroserviceVersion\MeTube.VideoUpload\bin\Debug\net9.0\runtimes\win\lib\net6.0\System.Windows.Extensions.dll
 C:\Users\Anton\source\repos\MeTubeMicroserviceVersion\MeTube.VideoUpload\obj\Debug\net9.0\MeTube.V.6B9A9546.Up2Date
+C:\Users\Anton\source\repos\MeTubeMicroserviceVersion\MeTube.VideoUpload\bin\Debug\net9.0\Microsoft.OpenApi.dll
+C:\Users\Anton\source\repos\MeTubeMicroserviceVersion\MeTube.VideoUpload\bin\Debug\net9.0\Swashbuckle.AspNetCore.Swagger.dll
+C:\Users\Anton\source\repos\MeTubeMicroserviceVersion\MeTube.VideoUpload\bin\Debug\net9.0\Swashbuckle.AspNetCore.SwaggerGen.dll
+C:\Users\Anton\source\repos\MeTubeMicroserviceVersion\MeTube.VideoUpload\bin\Debug\net9.0\Swashbuckle.AspNetCore.SwaggerUI.dll
+C:\Users\Anton\source\repos\MeTubeMicroserviceVersion\MeTube.VideoUpload\obj\Debug\net9.0\MeTube.VideoUpload.MvcApplicationPartsAssemblyInfo.cs
+C:\Users\Anton\source\repos\MeTubeMicroserviceVersion\MeTube.VideoUpload\bin\Debug\net9.0\Microsoft.AspNetCore.OpenApi.dll
