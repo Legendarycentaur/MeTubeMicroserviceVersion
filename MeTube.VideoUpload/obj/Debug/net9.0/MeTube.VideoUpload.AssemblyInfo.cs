@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MeTube.VideoUpload")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3d881df369d9e7ca6680b21366e69fbda9d9d6bc")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0240a700b89d55909d840c99f603042f9b738a56")]
 [assembly: System.Reflection.AssemblyProductAttribute("MeTube.VideoUpload")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MeTube.VideoUpload")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

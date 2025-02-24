@@ -14,4 +14,20 @@ public class Video
         public string ImagePath { get; set; } = string.Empty;
         [NotMapped]
         public bool IsDeleting { get; set; } = false;
+        public Video()
+        {
+        }
+        public Video(int _UserId, int _GenreId, string _Title, string _Description, string _VideoPath, string _ImagePath)
+        {
+            this.UserId = _UserId;
+            this.GenreId = _GenreId;
+            this.Title = _Title;
+            this.Description = _Description;
+            this.VideoPath = _VideoPath;
+            this.ImagePath = _ImagePath;
+        }
+        public static Video Create(int _UserId, int _GenreId, string _Title, string _Description, string _VideoPath, string _ImagePath)
+        {
+            return new Video(_UserId, _GenreId, _Title, _Description, _VideoPath, _ImagePath);
+        }
     }

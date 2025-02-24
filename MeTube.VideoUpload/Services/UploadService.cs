@@ -11,45 +11,65 @@ namespace MeTube.VideoUpload.Services;
 public class UploadService : IUploadService
 {
 
+    List<string> imagefiletypes = new List<string> {".png", ".jpg", ".jpeg"};
+    List<string> videofiletypes = new List<string> {".mp4"};
+
+    public List<string> videoFilePaths {get; set;} = new List<string>();
+    public List<string> imageFilePaths {get; set;} = new List<string>();
+    public List<string> notuploadedFiles {get; set;} = new List<string>();
     public UploadService(){
 
     }
 
-    public async Task<List<string>> UploadVideo(Stream filestream, string fileboundary)
+    public async Task Upload(Stream? filestream, string? fileboundary)
     {
         string? boundary = HeaderUtilities.RemoveQuotes(MediaTypeHeaderValue.Parse(fileboundary).Boundary).Value;
             var multipartReader = new MultipartReader(boundary, filestream);
             var section = await multipartReader.ReadNextSectionAsync();
 
-            List<string> filepaths = new List<string>();
-            List<string> notuploadedFiles = new List<string>();
+
+            
 
             while (section != null){
                 var filesection = section.AsFileSection();
                 if (filesection is not null) 
                 {
-                    var result = await Savefile(filesection, filepaths, notuploadedFiles);
+                    var result = await SaveFile(filesection);
 
                 }
                 section = await multipartReader.ReadNextSectionAsync();
             }
 
-        return filepaths;
     }
 
-    private async Task<long> Savefile(FileMultipartSection filesection, List<string> filepaths, List<string> notuploadedFiles)
+    private async Task<long> SaveFile(FileMultipartSection filesection)
         {
             var extention  = Path.GetExtension(filesection.FileName);
-            if (extention != ".mp4")
+            string directoryName = "";
+            List<string> filepaths = null;
+
+            if (videofiletypes.Contains(extention))
             {
+                directoryName = "VideoUploads";
+                filepaths = videoFilePaths;
+            }
+            else if (imagefiletypes.Contains(extention))
+            {
+                directoryName = "ImageUploads";
+                filepaths = imageFilePaths;
+            }
+            else{
                 notuploadedFiles.Add(filesection.FileName);
                 return 0;
-            }   
-            Directory.CreateDirectory("Uploads");
-            var filepath = Path.Combine("Uploads", filesection.FileName);
+            }
+
+            //this will have to change for blob storage upload. 
+            Directory.CreateDirectory(directoryName);
+            var filepath = Path.Combine(directoryName, filesection.FileName);
             await using var stream  = new FileStream(filepath, FileMode.Create, FileAccess.Write, FileShare.Read, 1024);
             await filesection.FileStream.CopyToAsync(stream);
-            filepaths.Add(Path.Combine(Directory.GetCurrentDirectory(), "Uploads", filesection.FileName));
+
+            filepaths.Add(Path.Combine(Directory.GetCurrentDirectory(), directoryName, filesection.FileName));
             return filesection.FileStream.Length;
         }
 }

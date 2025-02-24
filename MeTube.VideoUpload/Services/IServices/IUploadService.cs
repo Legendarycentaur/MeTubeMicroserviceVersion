@@ -4,6 +4,9 @@ namespace MeTube.VideoUpload.Services.IServices;
 
 public interface IUploadService
 {
-    Task<List<string>> UploadVideo(Stream filestream, string fileboundary);
+    public List<string> videoFilePaths {get; set;} 
+    public List<string> imageFilePaths {get; set;}
+    public List<string> notuploadedFiles {get; set;}
+    Task Upload(Stream filestream, string fileboundary);
     
 }

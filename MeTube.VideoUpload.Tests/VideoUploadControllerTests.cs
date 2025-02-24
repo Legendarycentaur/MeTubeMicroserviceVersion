@@ -6,40 +6,70 @@ using MeTube.VideoUpload.Services.IServices;
 using Moq;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.Features;
+using MeTube.UserService.Data;
+using Microsoft.EntityFrameworkCore.Internal;
+using Microsoft.EntityFrameworkCore;
+using Xunit.Abstractions;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.CompilerServices;
+using System.Text;
+using System.Threading.Tasks;
+using FluentAssertions;
+using Microsoft.AspNetCore.Http.HttpResults;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
+using Moq;
+using Xunit.Abstractions;
 
 namespace MeTube.VideoUpload.Tests;
 
 public class VideoUploadControllerTests
 {
     private VideoUploadController _controller;
+    private Mock<ApplicationDbContext> _mockdb;
+    private Mock<IUploadService> _mockService;
 
     private readonly string boundary = "--------------------------577957842818544278402434";
     public VideoUploadControllerTests()
     {
-        Mock<IUploadService> mockService = new Mock<IUploadService>();
-        _controller = new VideoUploadController(mockService.Object);
+        var _mockdbcontextoptions = new DbContextOptions<ApplicationDbContext>();
+        _mockdb = new Mock<ApplicationDbContext>(_mockdbcontextoptions);
+        
+        _mockService = new Mock<IUploadService>();
+        _controller = new VideoUploadController(_mockService.Object, _mockdb.Object);
     }
 
-    private async Task<Stream> createMockFile(){
+    private async Task<Stream> createMockFile()
+    {
+        // Choose a unique boundary
+        byte[] dummyBytes1 = { 0x00, 0x01, 0x02, 0x03, 0x04 };
+        byte[] dummyBytes2 = { 0x05, 0x06, 0x07, 0x08, 0x09 };
 
-         // Choose a unique boundary
-        byte[] dummyBytes = { 0x00, 0x01, 0x02, 0x03, 0x04 };
-
-        //Constructs the multipart request body
-        string multipartData = $"--{boundary}\r\n" +
-                            "Content-Disposition: form-data; name=\"file\"; filename=\"dummy.mp4\"\r\n" +
+        // Constructs the multipart request body for the first file
+        string multipartData1 = $"--{boundary}\r\n" +
+                            "Content-Disposition: form-data; name=\"file\"; filename=\"dummy1.mp4\"\r\n" +
                             "Content-Type: application/octet-stream\r\n\r\n";
 
-        byte[] headerBytes = System.Text.Encoding.UTF8.GetBytes(multipartData);
+        // Constructs the multipart request body for the second file
+        string multipartData2 = $"\r\n--{boundary}\r\n" +
+                            "Content-Disposition: form-data; name=\"file\"; filename=\"dummy2.png\"\r\n" +
+                            "Content-Type: application/octet-stream\r\n\r\n";
+
+        byte[] headerBytes1 = System.Text.Encoding.UTF8.GetBytes(multipartData1);
+        byte[] headerBytes2 = System.Text.Encoding.UTF8.GetBytes(multipartData2);
         byte[] footerBytes = System.Text.Encoding.UTF8.GetBytes($"\r\n--{boundary}--\r\n");
 
         MemoryStream stream = new MemoryStream();
-        stream.Write(headerBytes, 0, headerBytes.Length);
-        stream.Write(dummyBytes, 0, dummyBytes.Length);
+        stream.Write(headerBytes1, 0, headerBytes1.Length);
+        stream.Write(dummyBytes1, 0, dummyBytes1.Length);
+        stream.Write(headerBytes2, 0, headerBytes2.Length);
+        stream.Write(dummyBytes2, 0, dummyBytes2.Length);
         stream.Write(footerBytes, 0, footerBytes.Length);
         stream.Position = 0;
         return stream;
-
     }
     [Fact]
     public async Task HealthTest_Valid()
@@ -52,6 +82,11 @@ public class VideoUploadControllerTests
     [Fact]
     public async Task UploadVideo_Valid_mp4()
     {
+        _mockService.Setup(x => x.Upload(It.IsAny<Stream>(), It.IsAny<string>())).Returns(Task.CompletedTask);
+        _mockService.Setup(x=>x.videoFilePaths).Returns(new List<string>{"dummy1.mp4"});
+        _mockService.Setup(x=>x.imageFilePaths).Returns(new List<string>{"dummy2.png"});
+        _mockService.Setup(x=>x.notuploadedFiles).Returns(new List<string>());
+
         //Mockfile
         var httpContext = new DefaultHttpContext();
         httpContext.Request.Body =  await createMockFile();
@@ -61,10 +96,13 @@ public class VideoUploadControllerTests
             HttpContext = httpContext
         };
 
-        ActionResult result = await _controller.UploadVideo("1", "dummy", "1", "dummy");
+        ActionResult result = await _controller.UploadVideo(1, 1,"dummyDescription", "dummy");
         OkObjectResult okObject = result as OkObjectResult;
         okObject.Should().BeOfType<OkObjectResult>();
-        okObject.Value.Should().Be("file/s uploaded");
+        okObject.Value.Should().BeOfType<(List<string>, List<string>)>();
+        (List<string>, List<string>) resultValue = ((List<string>, List<string>))okObject.Value;
+        resultValue.Item1.Should().Contain("dummy1.mp4").And.Contain("dummy2.png");
+        resultValue.Item2.Should().BeNullOrEmpty();
     }
 
     
@@ -81,7 +119,7 @@ public class VideoUploadControllerTests
             HttpContext = httpContext
         };
 
-        ActionResult result = await _controller.UploadVideo( string.Empty, "dummy", "1", "dummy");
+        ActionResult result = await _controller.UploadVideo( 0 ,  1,"dummyDescription", "dummy");
         BadRequestObjectResult okObject = result as BadRequestObjectResult;
         okObject.Should().BeOfType<BadRequestObjectResult>();
         okObject.Value.Should().Be("No UserId given");
@@ -99,7 +137,7 @@ public class VideoUploadControllerTests
             HttpContext = httpContext
         };
 
-        ActionResult result = await _controller.UploadVideo( "1", string.Empty, "1", "dummy");
+        ActionResult result = await _controller.UploadVideo( 1,  1,"dummyDescription", "dummy");
         BadRequestObjectResult okObject = result as BadRequestObjectResult;
         okObject.Should().BeOfType<BadRequestObjectResult>();
         okObject.Value.Should().Be("No description given");
@@ -117,7 +155,7 @@ public class VideoUploadControllerTests
             HttpContext = httpContext
         };
 
-        ActionResult result = await _controller.UploadVideo( "1", "dummy", string.Empty, "dummy");
+        ActionResult result = await _controller.UploadVideo( 1,1, "dummy", "dummy");
         BadRequestObjectResult okObject = result as BadRequestObjectResult;
         okObject.Should().BeOfType<BadRequestObjectResult>();
         okObject.Value.Should().Be("No genreId given");
@@ -134,7 +172,7 @@ public class VideoUploadControllerTests
             HttpContext = httpContext
         };
 
-        ActionResult result = await _controller.UploadVideo("1", "dummy", "1", string.Empty);
+        ActionResult result = await _controller.UploadVideo(1,1, "dummy",  string.Empty);
         BadRequestObjectResult okObject = result as BadRequestObjectResult;
         okObject.Should().BeOfType<BadRequestObjectResult>();
         okObject.Value.Should().Be("No title given");
