@@ -26,6 +26,12 @@ public class UploadService : IUploadService
 
     public UploadService(){}
 
+/// <summary>
+/// Used to Upload files to the server Request The request needs parameters "UserId" "GenreId" "Description" "Title" and the files to be uploaded in one stream. 
+/// </summary>
+/// <param name="filestream"></param>
+/// <param name="fileboundary"></param>
+/// <returns></returns>
     public async Task Upload(Stream filestream, string fileboundary){
         
             string? boundary = HeaderUtilities.RemoveQuotes(MediaTypeHeaderValue.Parse(fileboundary).Boundary).Value;

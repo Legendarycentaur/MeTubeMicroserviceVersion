@@ -37,8 +37,6 @@ namespace MeTube.VideoUpload.Controllers
                 return BadRequest("No file uploaded");
             }
 
-
-
             Stream? filestream = Request.Body;
             string? fileContentType = Request.ContentType;
             List<string> uploadedFiles = new List<string>();
