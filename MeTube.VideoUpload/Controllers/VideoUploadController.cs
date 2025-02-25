@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using AutoMapper;
 using MeTube.UserService.Data;
 using MeTube.VideoUpload.Entities;
 using MeTube.VideoUpload.Services;
@@ -19,12 +20,15 @@ namespace MeTube.VideoUpload.Controllers
         IUploadService _uploadService;
         ApplicationDbContext _context;
 
-        private int from = 0;
+        private IMapper _mapper;
+
+        private int from = 1;
         private int to = 10;
-        public VideoUploadController(IUploadService uploadService, ApplicationDbContext context)
+        public VideoUploadController(IUploadService uploadService, ApplicationDbContext context, IMapper mapper)
         {
             _uploadService = uploadService;
             _context = context;
+            _mapper = mapper;
         }
 
         [HttpGet]
@@ -44,9 +48,9 @@ namespace MeTube.VideoUpload.Controllers
             Stream? filestream = Request.Body;
             string? fileContentType = Request.ContentType;
             List<string> uploadedFiles = new List<string>();
-            
+
             await _uploadService.Upload(filestream, fileContentType);
-            
+
 
             try{
                 if(_uploadService.videoFilePaths.Count == _uploadService.imageFilePaths.Count)
@@ -69,7 +73,7 @@ namespace MeTube.VideoUpload.Controllers
                         {
                             return BadRequest("No description given");
                         }
-                        
+
                         if (string.IsNullOrEmpty(_uploadService.Title))
                         {
                             return BadRequest("No title given");
@@ -84,8 +88,8 @@ namespace MeTube.VideoUpload.Controllers
                 _context.Dispose();
                 return BadRequest("Error saving file/s");
             }
-            
-            
+
+
 
             return Ok((uploadedFiles, _uploadService.notuploadedFiles));
         }
@@ -100,19 +104,55 @@ namespace MeTube.VideoUpload.Controllers
             {
                 return NotFound("Video not found");
             }
-            return Ok(video);
+            return Ok(_mapper.Map<VideoDataDTO>(video));
         }
-        
-        [HttpGet("GetFirst10Videos")]
-        public async Task<ActionResult> GetAllVideos()
+        /// <summary>
+        /// Used to get all videos from the database maybe within a span of specified values
+        /// </summary>
+        /// <param name="start"></param>
+        /// <param name="additional"></param>
+        /// <param name="generId"></param>
+        /// <returns></returns>
+        [HttpGet("GetAllVideos/{start?}/{additional?}/{generId?}")]
+        public async Task<ActionResult> GetAllVideos(int? start, int? additional, int? generId)
         {
-            var videos =  _context.Videos.ToList<Video>();
-            videos = videos.GetRange(from, to);
+            if (start is not null && additional is not null)
+            {
+                from = Math.Abs((int)start);
+                to = from + Math.Abs((int)additional);
+            }
+            else if (start is not null)
+            {
+                from = Math.Abs((int)start);
+                to = from + 10;
+            }
+
+            List<Video> videos = new List<Video>();
+            while(videos.Count < to - from + 1)
+            {
+                try{
+                    if(generId != null)
+                    {
+                        videos.AddRange(await _context.Videos.Where(v => v.GenreId == generId).Skip(from - 1).Take(to - from + 1).ToListAsync());
+                        if(videos.Count != to-from+1){
+                            generId = null;   
+                        }
+                    }
+                    else
+                    {
+                        videos.AddRange(await _context.Videos.Skip(from - 1).Take(to - from + 1 - videos.Count).ToListAsync());
+                    }
+                }
+                catch{
+                    videos = await _context.Videos.ToListAsync();
+                }
+            }
+
             if (videos is null)
             {
                 return NotFound("No videos found");
             }
-            return Ok(videos);
+            return Ok(_mapper.Map<List<VideoDataDTO>>(videos));
         }
 
         [HttpDelete("{id}")]
@@ -123,13 +163,13 @@ namespace MeTube.VideoUpload.Controllers
             {
                 return NotFound("Video not found");
             }
-            //Need to remove video fro blobstorage too here when blobs are implemented. 
+            //Need to remove video fro blobstorage too here when blobs are implemented.
             _context.Remove(video);
             await _context.SaveChangesAsync();
             return Ok("Video deleted");
         }
 
 
-        
+
     }
 }

@@ -35,8 +35,8 @@ public class Program
 
        
         builder.Services.AddScoped<IUploadService,UploadService>();
-
-
+        builder.Services.AddAutoMapper(typeof(Program));
+        
         var app = builder.Build();
 
         app.MapControllers();

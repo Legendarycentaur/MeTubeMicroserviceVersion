@@ -156,3 +156,4 @@ C:\Users\Anton\source\repos\MeTubeMicroserviceVersion\MeTube.VideoUpload\bin\Deb
 C:\Users\Anton\source\repos\MeTubeMicroserviceVersion\MeTube.VideoUpload\bin\Debug\net9.0\Swashbuckle.AspNetCore.SwaggerUI.dll
 C:\Users\Anton\source\repos\MeTubeMicroserviceVersion\MeTube.VideoUpload\obj\Debug\net9.0\MeTube.VideoUpload.MvcApplicationPartsAssemblyInfo.cs
 C:\Users\Anton\source\repos\MeTubeMicroserviceVersion\MeTube.VideoUpload\bin\Debug\net9.0\Microsoft.AspNetCore.OpenApi.dll
+C:\Users\Anton\source\repos\MeTubeMicroserviceVersion\MeTube.VideoUpload\bin\Debug\net9.0\AutoMapper.dll
