@@ -25,6 +25,7 @@ using Moq;
 using Xunit.Abstractions;
 using MeTube.VideoUpload.Services;
 using MeTube.VideoUpload.Entities;
+using AutoMapper;
 
 namespace MeTube.VideoUpload.Tests;
 
@@ -33,6 +34,8 @@ public class VideoUploadControllerTests
     private VideoUploadController _controller;
     private Mock<ApplicationDbContext> _mockdb;
     private readonly Mock<DbSet<Video>> _mockSet;
+
+    private readonly Mock<IMapper> _mockMapper;
     private Mock<IUploadService> _mockService;
 
     private readonly string boundary = "--------------------------577957842818544278402434";
@@ -44,7 +47,9 @@ public class VideoUploadControllerTests
         _mockdb = new Mock<ApplicationDbContext>(_mockdbcontextoptions);
         
         _mockService = new Mock<IUploadService>();
-        _controller = new VideoUploadController(_mockService.Object, _mockdb.Object);
+
+         _mockMapper = new Mock<IMapper>();
+        _controller = new VideoUploadController(_mockService.Object, _mockdb.Object, _mockMapper.Object);
 
         // _mockdb.Setup(x => x.Videos).Returns(_mockSet.Object);
 
@@ -303,6 +308,60 @@ public class VideoUploadControllerTests
     ///Probbaly not needed uses just the dbcontext and gets data from database to delete it.
 
 
+    /////////////////////////////////////////////////////////UpdateVideo///////////////////////////////////////////////////////////////
+    [Fact]
+    public async void UpdateVideoById_correctIdReturnsSuccess()
+    {
+        //setup
+        var mockVideo = new Video{Id = 1, Title = "dummy", Description = "dummy", GenreId = 1, UserId = 1, VideoPath = "dummy.mp4", ImagePath = "dummy.png"};
+        _mockdb.Setup(x=>x.Videos.FindAsync(1)).ReturnsAsync(mockVideo);
+        var updatedMockVideo = new VideoDataDTO{Id = 1, Title = "Hej", Description = "dummy dumdum", GenreId = 1, UserId = 1};
 
+        _mockMapper.Setup(x=>x.Map<Video>(updatedMockVideo)).Returns(new Video{Id = 1, Title = "Hej", Description = "dummy dumdum", GenreId = 1, UserId = 1});
+        //act
+        ActionResult result = await _controller.UpdateVideo(updatedMockVideo);
+
+        //result
+        OkObjectResult okObject = result as OkObjectResult;
+        okObject.Should().BeOfType<OkObjectResult>();
+        Console.WriteLine(okObject.Value);
+        okObject.Value.Should().Be("Video updated");
+    }
+
+
+    [Fact]
+    public async void UpdateVideoById_InValidId_WithCorrectInputVideo_ReturnsVideoNotFound()
+    {
+        //setup
+        var updatedMockVideo = new VideoDataDTO{Id = 1, Title = "Hej", Description = "dummy dumdum", GenreId = 1, UserId = 1};
+        _mockMapper.Setup(x=>x.Map<Video>(updatedMockVideo)).Returns(new Video{Id = 1, Title = "Hej", Description = "dummy dumdum", GenreId = 1, UserId = 1});
+
+        _mockdb.Setup(x=>x.Videos.FindAsync(1)).ReturnsAsync((Video)null);
+        
+        //act
+        ActionResult result = await _controller.UpdateVideo(updatedMockVideo);
+
+        //result
+        NotFoundObjectResult notFoundObject = result as NotFoundObjectResult;
+        notFoundObject.Should().BeOfType<NotFoundObjectResult>();
+        notFoundObject.Value.Should().Be("Video not found");
+    }
+    [Fact]
+    public async void UpdateVideoById_InvalidInputVideo_ReturnsNo_valid_video_data_recieved()
+    {
+        //setup
+        var updatedMockVideo = new VideoDataDTO();
+        _mockMapper.Setup(x=>x.Map<Video>(updatedMockVideo)).Returns((Video)null);
+
+        _mockdb.Setup(x=>x.Videos.FindAsync(1)).ReturnsAsync((Video)null);
+        
+        //act
+        ActionResult result = await _controller.UpdateVideo(null);
+
+        //result
+        BadRequestObjectResult badRequestObject = result as BadRequestObjectResult;
+        badRequestObject.Should().BeOfType<BadRequestObjectResult>();
+        badRequestObject.Value.Should().Be("No valid video data recieved");
+    }
 
 }

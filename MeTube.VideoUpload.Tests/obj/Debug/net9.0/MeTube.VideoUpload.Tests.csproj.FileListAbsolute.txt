@@ -488,3 +488,4 @@ C:\Users\Anton\source\repos\MeTubeMicroserviceVersion\MeTube.VideoUpload.Tests\b
 C:\Users\Anton\source\repos\MeTubeMicroserviceVersion\MeTube.VideoUpload.Tests\bin\Debug\net9.0\Swashbuckle.AspNetCore.Swagger.dll
 C:\Users\Anton\source\repos\MeTubeMicroserviceVersion\MeTube.VideoUpload.Tests\bin\Debug\net9.0\Swashbuckle.AspNetCore.SwaggerGen.dll
 C:\Users\Anton\source\repos\MeTubeMicroserviceVersion\MeTube.VideoUpload.Tests\bin\Debug\net9.0\Swashbuckle.AspNetCore.SwaggerUI.dll
+C:\Users\Anton\source\repos\MeTubeMicroserviceVersion\MeTube.VideoUpload.Tests\bin\Debug\net9.0\AutoMapper.dll

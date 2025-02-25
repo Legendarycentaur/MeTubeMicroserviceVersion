@@ -169,6 +169,41 @@ namespace MeTube.VideoUpload.Controllers
             return Ok("Video deleted");
         }
 
+        [HttpPut("{id}")]
+        public async Task<ActionResult> UpdateVideo([FromBody] VideoDataDTO videoData)
+        {
+            var recievedVideo = _mapper.Map<Video>(videoData);
+            if (recievedVideo is null)
+            {
+                return BadRequest("No valid video data recieved");
+            }
+            var video = await _context.Videos.FindAsync(recievedVideo.Id);
+            if (video is null)
+            {
+                return NotFound("Video not found");
+            }
+            if(videoData.UserId != null)
+            {
+                video.UserId = recievedVideo.UserId;
+            }
+            if(videoData.GenreId != null)
+            {
+                video.GenreId = recievedVideo.GenreId;
+            }
+            if(!string.IsNullOrEmpty(videoData.Title))
+            {
+                video.Title = recievedVideo.Title;
+            }
+            if(!string.IsNullOrEmpty(videoData.Description))
+            {
+                video.Description = recievedVideo.Description;
+            }
+            Console.WriteLine(video.ToString());
+            _context.Update(video);
+            await _context.SaveChangesAsync();
+            return Ok("Video updated");
+        }
+
 
 
     }
