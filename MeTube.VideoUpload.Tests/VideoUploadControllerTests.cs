@@ -24,6 +24,7 @@ using Microsoft.Extensions.Options;
 using Moq;
 using Xunit.Abstractions;
 using MeTube.VideoUpload.Services;
+using MeTube.VideoUpload.Entities;
 
 namespace MeTube.VideoUpload.Tests;
 
@@ -31,17 +32,21 @@ public class VideoUploadControllerTests
 {
     private VideoUploadController _controller;
     private Mock<ApplicationDbContext> _mockdb;
+    private readonly Mock<DbSet<Video>> _mockSet;
     private Mock<IUploadService> _mockService;
 
     private readonly string boundary = "--------------------------577957842818544278402434";
     public VideoUploadControllerTests()
     {
+
+        _mockSet = new Mock<DbSet<Video>>();
         var _mockdbcontextoptions = new DbContextOptions<ApplicationDbContext>();
         _mockdb = new Mock<ApplicationDbContext>(_mockdbcontextoptions);
         
         _mockService = new Mock<IUploadService>();
         _controller = new VideoUploadController(_mockService.Object, _mockdb.Object);
 
+        // _mockdb.Setup(x => x.Videos).Returns(_mockSet.Object);
 
         
 
@@ -97,6 +102,9 @@ public class VideoUploadControllerTests
         stream.Position = 0;
         return stream;
     }
+
+
+    /////////////////////////////////////////////////////////UploadVideo/////////////////////////////////////////////////////////////
     [Fact]
     public async Task HealthTest_Valid()
     {
@@ -250,4 +258,51 @@ public class VideoUploadControllerTests
         okObject.Value.Should().Be("No file uploaded");
 
     }
+
+    /////////////////////////////////////////////////////////GetVideo by id/////////////////////////////////////////////////////////////
+    
+    [Fact]
+    public async void GetVideoById_correctIdReturnsVideo()
+    {
+        //setup
+        var mockVideo = new Video{Id = 1, Title = "dummy", Description = "dummy", GenreId = 1, UserId = 1, VideoPath = "dummy.mp4", ImagePath = "dummy.png"};
+        _mockdb.Setup(x=>x.Videos.FindAsync(1)).ReturnsAsync(mockVideo);
+        
+        //act
+        ActionResult result = await _controller.GetVideo(1);
+
+        //result
+        OkObjectResult okObject = result as OkObjectResult;
+        okObject.Should().BeOfType<OkObjectResult>();
+        okObject.Value.Should().Be(mockVideo);
+    }
+
+
+    [Fact]
+    public async void GetVideoById_correctId_ReturnsVideoNotFound()
+    {
+        //setup
+        _mockdb.Setup(x=>x.Videos.FindAsync(1)).ReturnsAsync((Video)null);
+        
+        //act
+        ActionResult result = await _controller.GetVideo(1);
+
+        //result
+        NotFoundObjectResult notFoundObject = result as NotFoundObjectResult;
+        notFoundObject.Should().BeOfType<NotFoundObjectResult>();
+        notFoundObject.Value.Should().Be("Video not found");
+    }
+
+
+    /////////////////////////////////////////////////////////GetAllVideos///////////////////////////////////////////////////////////////
+    ///Probbaly not needed uses just the dbcontext and gets data from database and returns it. 
+
+    
+    
+    /////////////////////////////////////////////////////////Delete Video by id/////////////////////////////////////////////////////////
+    ///Probbaly not needed uses just the dbcontext and gets data from database to delete it.
+
+
+
+
 }

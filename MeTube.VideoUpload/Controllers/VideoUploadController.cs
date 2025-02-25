@@ -6,6 +6,7 @@ using MeTube.VideoUpload.Services.IServices;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.WebUtilities;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Microsoft.Net.Http.Headers;
 
@@ -17,6 +18,9 @@ namespace MeTube.VideoUpload.Controllers
     {
         IUploadService _uploadService;
         ApplicationDbContext _context;
+
+        private int from = 0;
+        private int to = 10;
         public VideoUploadController(IUploadService uploadService, ApplicationDbContext context)
         {
             _uploadService = uploadService;
@@ -86,6 +90,44 @@ namespace MeTube.VideoUpload.Controllers
             return Ok((uploadedFiles, _uploadService.notuploadedFiles));
         }
 
+
+        //Will have to change for streaming probably
+        [HttpGet("{id}")]
+        public async Task<ActionResult> GetVideo(int id)
+        {
+            var video = await _context.Videos.FindAsync(id);
+            if (video is null)
+            {
+                return NotFound("Video not found");
+            }
+            return Ok(video);
+        }
+        
+        [HttpGet("GetFirst10Videos")]
+        public async Task<ActionResult> GetAllVideos()
+        {
+            var videos =  _context.Videos.ToList<Video>();
+            videos = videos.GetRange(from, to);
+            if (videos is null)
+            {
+                return NotFound("No videos found");
+            }
+            return Ok(videos);
+        }
+
+        [HttpDelete("{id}")]
+        public async Task<ActionResult> DeleteVideo(int id)
+        {
+            var video = await _context.Videos.FindAsync(id);
+            if (video is null)
+            {
+                return NotFound("Video not found");
+            }
+            //Need to remove video fro blobstorage too here when blobs are implemented. 
+            _context.Remove(video);
+            await _context.SaveChangesAsync();
+            return Ok("Video deleted");
+        }
 
 
         
