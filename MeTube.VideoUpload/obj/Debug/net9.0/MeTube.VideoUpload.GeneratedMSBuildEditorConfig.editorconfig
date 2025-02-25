@@ -18,7 +18,6 @@ build_property._SupportedPlatformList = Linux,macOS,Windows
 build_property.RootNamespace = MeTube.VideoUpload
 build_property.RootNamespace = MeTube.VideoUpload
 build_property.ProjectDir = C:\Users\Anton\source\repos\MeTubeMicroserviceVersion\MeTube.VideoUpload\
-
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = 
 build_property.RazorLangVersion = 9.0

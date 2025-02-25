@@ -271,15 +271,16 @@ public class VideoUploadControllerTests
     {
         //setup
         var mockVideo = new Video{Id = 1, Title = "dummy", Description = "dummy", GenreId = 1, UserId = 1, VideoPath = "dummy.mp4", ImagePath = "dummy.png"};
+        var recievedVideoDto = new VideoDataDTO{Id = 1, Title = "dummy", Description = "dummy", GenreId = 1, UserId = 1};
         _mockdb.Setup(x=>x.Videos.FindAsync(1)).ReturnsAsync(mockVideo);
-        
+        _mockMapper.Setup(x=>x.Map<VideoDataDTO>(mockVideo)).Returns(recievedVideoDto);
         //act
         ActionResult result = await _controller.GetVideo(1);
 
         //result
         OkObjectResult okObject = result as OkObjectResult;
         okObject.Should().BeOfType<OkObjectResult>();
-        okObject.Value.Should().Be(mockVideo);
+        okObject.Value.Should().Be(recievedVideoDto);
     }
 
 
