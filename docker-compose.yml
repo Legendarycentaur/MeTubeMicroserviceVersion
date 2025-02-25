@@ -8,7 +8,7 @@ services:
       - "5000:5000"
     depends_on:
       - rabbitmq
-      - sqlserver
+      - usersqlserver
     environment:
       - DefaultConnection=${DB_CONNECTION_STRING}
       - RabbitMQ__Host=rabbitmq 
@@ -24,7 +24,7 @@ services:
       - RABBITMQ_DEFAULT_USER=guest
       - RABBITMQ_DEFAULT_PASS=guest
 
-  sqlserver:
+  usersqlserver:
     image: "mcr.microsoft.com/mssql/server"
     environment:
       SA_PASSWORD: "${DB_PASSWORD}"
