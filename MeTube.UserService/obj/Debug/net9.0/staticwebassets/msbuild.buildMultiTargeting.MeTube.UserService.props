@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="..\build\MeTube.UserService.props" />
+</Project>
