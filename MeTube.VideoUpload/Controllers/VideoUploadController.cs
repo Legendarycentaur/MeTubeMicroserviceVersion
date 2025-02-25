@@ -36,7 +36,10 @@ namespace MeTube.VideoUpload.Controllers
         {
             return Ok("Healthy");
         }
-
+/// <summary>
+/// Used to UPLOAD a Video and its image to the server. The request needs parameters "UserId" "GenreId" "Description" "Title" and the files to be uploaded in one stream.
+/// </summary>
+/// <returns></returns>
         [HttpPost]
         public async Task<ActionResult> UploadVideo()
         {
@@ -107,7 +110,7 @@ namespace MeTube.VideoUpload.Controllers
             return Ok(_mapper.Map<VideoDataDTO>(video));
         }
         /// <summary>
-        /// Used to get all videos from the database maybe within a span of specified values
+        /// Used to get all videos from the database maybe within a span of specified values (NOT TESTABLE YET)
         /// </summary>
         /// <param name="start"></param>
         /// <param name="additional"></param>
@@ -154,7 +157,11 @@ namespace MeTube.VideoUpload.Controllers
             }
             return Ok(_mapper.Map<List<VideoDataDTO>>(videos));
         }
-
+/// <summary>
+/// Used to delete a video from the database (NOT TESTABLE YET)
+/// </summary>
+/// <param name="id"></param>
+/// <returns></returns>
         [HttpDelete("{id}")]
         public async Task<ActionResult> DeleteVideo(int id)
         {
@@ -168,7 +175,11 @@ namespace MeTube.VideoUpload.Controllers
             await _context.SaveChangesAsync();
             return Ok("Video deleted");
         }
-
+/// <summary>
+/// Used to update a video in the database 
+/// </summary>
+/// <param name="videoData"></param>
+/// <returns></returns>
         [HttpPut("{id}")]
         public async Task<ActionResult> UpdateVideo([FromBody] VideoDataDTO videoData)
         {
