@@ -1,15 +1,11 @@
 using System;
-using System.ComponentModel.DataAnnotations;
 
-namespace MeTube.UserService.DTOs;
+namespace UserService.Entities;
 
-public class CreateUserDTO
+public class User
 {
-    [Required]
-    [EmailAddress]
+    public int Id { get; set; } = 0;
     public string Email { get; set; } = string.Empty;
-    [Required]
     public string Password { get; set; } = string.Empty;
-    [Required]
     public int RoleId { get; set; } = 2;
 }

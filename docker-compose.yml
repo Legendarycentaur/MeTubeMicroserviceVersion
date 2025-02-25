@@ -3,7 +3,7 @@ services:
   metube-userservice:
     build:
       context: .
-      dockerfile: MeTube.UserService/Dockerfile
+      dockerfile: Metube.UserService/UserService/Dockerfile
     ports:
       - "5000:5000"
     depends_on:

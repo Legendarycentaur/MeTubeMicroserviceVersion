@@ -1,6 +1,6 @@
-using MeTube.UserService;
-using MeTube.UserService.Data;
-using MeTube.UserService.Messages;
+using UserService;
+using UserService.Data;
+using UserService.Messages;
 using Microsoft.EntityFrameworkCore;
 var builder = WebApplication.CreateBuilder(args);
 

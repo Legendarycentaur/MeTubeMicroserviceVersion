@@ -1,8 +1,8 @@
 using System;
-using MeTube.UserService.Entities;
+using UserService.Entities;
 using Microsoft.EntityFrameworkCore;
 
-namespace MeTube.UserService.Data;
+namespace UserService.Data;
 
 public class ApplicationDbContext : DbContext
 {

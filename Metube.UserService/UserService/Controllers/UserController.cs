@@ -1,0 +1,128 @@
+using System.Text;
+using System.Text.Json;
+using System.Threading.Tasks;
+using AutoMapper;
+using UserService.Data;
+using UserService.DTOs;
+using UserService.Entities;
+using UserService.Messages;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using RabbitMQ.Client;
+namespace UserService
+{
+    [Route("[controller]")]
+    [ApiController]
+    public class UserController : ControllerBase
+    {
+        private readonly IMapper _mapper;
+        private ApplicationDbContext _dbContext;
+        private readonly RabbitPublisher _rabbitPublisher;
+
+        public UserController(IMapper mapper, ApplicationDbContext dbContext, RabbitPublisher publisher)
+        {
+            _mapper = mapper;
+            _dbContext = dbContext;
+            _rabbitPublisher = publisher;
+        }
+
+
+        [HttpGet("identifier")]
+        public async Task<ActionResult<UserIdentiferDTO>> GetIdentifierUser(string email, string password)
+        {
+            User? user = _dbContext.Users.FirstOrDefault(x => x.Email == email && x.Password == password);
+
+            if (user is null) return NotFound();
+            UserIdentiferDTO userDto = _mapper.Map<UserIdentiferDTO>(user);
+            return Ok(userDto);
+        }
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="userId"></param>
+        /// <returns>Returns Email</returns>
+        public async Task<ActionResult<BasicUserDTO>> GetBasicUser(int userId)
+        {
+            User? user = _dbContext.Users.FirstOrDefault(x => x.Id == userId);
+            if (user == null) return NotFound();
+            BasicUserDTO userDto = _mapper.Map<BasicUserDTO>(user);
+            return Ok(userDto);
+        }
+
+        /// <summary>
+        /// Returns every user in the database
+        /// </summary>
+        /// <returns></returns>
+        [HttpGet]
+        public async Task<ActionResult> GetAllUsers(int pageNumber = 1)
+        {
+            await _rabbitPublisher.PublishMessage("test");
+            try
+            {
+                List<User> users = await _dbContext.Users
+                .Skip((pageNumber - 1) * 10)
+                .Take(10).ToListAsync();
+
+                return Ok(users);
+            }
+            catch (Exception)
+            {
+                return StatusCode(500);
+            }
+        }
+        public async Task<ActionResult> CreateUser(CreateUserDTO createUserDTO)
+        {
+            try
+            {
+
+                User user = _mapper.Map<User>(createUserDTO);
+                _dbContext.Users.Add(user);
+                await _dbContext.SaveChangesAsync();
+                return Ok();
+            }
+            catch (Exception)
+            {
+                return StatusCode(500);
+            }
+        }
+        public async Task<ActionResult> UpdateUser(CreateUserDTO createUserDTO)
+        {
+            try
+            {
+                User? user = _mapper.Map<User>(createUserDTO);
+                User? existingUser = await _dbContext.Users.FirstOrDefaultAsync(x => x.Email == user.Email && x.Password == user.Password);
+                if (existingUser == null) return NotFound();
+
+                existingUser = user;
+                await _dbContext.SaveChangesAsync();
+                return Ok();
+            }
+            catch (Exception)
+            {
+                return StatusCode(500);
+            }
+        }
+
+        public async Task<ActionResult> DeleteUser(int userId)
+        {
+            try
+            {
+
+                User? existingUser = await _dbContext.Users.FirstOrDefaultAsync(x => x.Id == userId);
+                if (existingUser == null) return NotFound();
+
+                _dbContext.Users.Remove(existingUser);
+                var message = new UserDeletedMessage { Id = userId };
+                await _rabbitPublisher.PublishMessage(message);
+
+                return Ok();
+            }
+            catch (Exception)
+            {
+                return StatusCode(500);
+            }
+        }
+
+    }
+}

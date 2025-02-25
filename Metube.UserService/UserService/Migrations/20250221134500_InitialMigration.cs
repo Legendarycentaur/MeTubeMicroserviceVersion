@@ -4,7 +4,7 @@
 
 #pragma warning disable CA1814 // Prefer jagged arrays over multidimensional
 
-namespace MeTube.UserService.Migrations
+namespace UserService.Migrations
 {
     /// <inheritdoc />
     public partial class InitialMigration : Migration

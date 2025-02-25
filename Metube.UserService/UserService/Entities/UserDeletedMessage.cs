@@ -1,6 +1,6 @@
 using System;
 
-namespace MeTube.UserService.Messages;
+namespace UserService.Messages;
 
 public class UserDeletedMessage
 {

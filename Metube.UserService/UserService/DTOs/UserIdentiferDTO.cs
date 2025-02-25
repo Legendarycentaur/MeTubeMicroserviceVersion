@@ -1,7 +1,7 @@
 using System;
 using System.ComponentModel.DataAnnotations;
 
-namespace MeTube.UserService.DTOs;
+namespace UserService.DTOs;
 
 public class UserIdentiferDTO
 {

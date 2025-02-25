@@ -5,7 +5,7 @@ VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Metube.UserService", "Metube.UserService", "{6F662739-1430-97DC-5597-42D39039EFCA}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MeTube.UserService", "Metube.UserService\MeTube.UserService\MeTube.UserService.csproj", "{CE9EE2F5-24EC-4BE4-B3C5-F81EA82B2D5A}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MeTube.UserService", "Metube.UserService\UserService\MeTube.UserService.csproj", "{CE9EE2F5-24EC-4BE4-B3C5-F81EA82B2D5A}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "MeTube.WebPage", "MeTube.WebPage", "{FC6E4221-7599-62A9-F4D6-2AD5D6C58DF1}"
 EndProject

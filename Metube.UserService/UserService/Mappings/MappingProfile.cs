@@ -1,8 +1,8 @@
 using System;
 using AutoMapper;
-using MeTube.UserService.DTOs;
-using MeTube.UserService.Entities;
-namespace MeTube.UserService.Mappings;
+using UserService.DTOs;
+using UserService.Entities;
+namespace UserService.Mappings;
 
 public class MappingProfile : Profile
 {

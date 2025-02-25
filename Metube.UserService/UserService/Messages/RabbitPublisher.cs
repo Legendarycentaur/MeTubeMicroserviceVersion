@@ -3,7 +3,7 @@ using System.Text;
 using System.Text.Json;
 using RabbitMQ.Client;
 
-namespace MeTube.UserService.Messages;
+namespace UserService.Messages;
 
 public class RabbitPublisher
 {
