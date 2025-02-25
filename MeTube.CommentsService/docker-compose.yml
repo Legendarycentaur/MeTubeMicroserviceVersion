@@ -1,0 +1,22 @@
+version: '3.4'
+
+services:
+  comments:
+    image: comments-service
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      - ConnectionStrings__CommentsDb=Server=sqlserver;Database=CommentsDb;User Id=sa;Password=YourPassword123!;
+    depends_on:
+      - sqlserver
+    ports:
+      - "5003:80"
+
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2019-latest
+    environment:
+      SA_PASSWORD: "YourPassword123!"
+      ACCEPT_EULA: "Y"
+    ports:
+      - "1433:1433"
