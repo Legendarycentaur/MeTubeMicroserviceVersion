@@ -18,7 +18,7 @@ public GenreController(ApplicationDbContext context)
 [HttpGet]
 public async Task<ActionResult<IEnumerable<Genre>>> GetGenres()
 {
-    var genres =  _context.Genres.ToList();
+    var genres = _context.Genres.ToList();
     return Ok(genres);
 }
 }
