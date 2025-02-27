@@ -10,6 +10,7 @@ services:
       - rabbitmq
       - usersqlserver
     environment:
+      - User_Port=5000
       - DefaultConnection=${DB_CONNECTION_STRING}
       - RabbitMQ__Host=rabbitmq 
     env_file:
