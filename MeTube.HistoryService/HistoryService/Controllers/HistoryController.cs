@@ -1,0 +1,67 @@
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using HistoryService.Data;
+using HistoryService.Entities;
+
+namespace HistoryService.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    public class HistoryController : ControllerBase
+    {
+        private readonly HistoryDbContext _context;
+
+        public HistoryController(HistoryDbContext context)
+        {
+            _context = context;
+        }
+
+        // 📌 GET: api/history - Hämta all historik
+        [HttpGet]
+        public async Task<ActionResult<IEnumerable<History>>> GetHistories()
+        {
+            return await _context.Histories.ToListAsync();
+        }
+
+        // 📌 GET: api/history/{id} - Hämta en specifik historikpost
+     [HttpGet("{userId}/{videoId}")]
+public async Task<IActionResult> GetHistory(int userId, int videoId)
+{
+    var history = await _context.Histories
+        .FirstOrDefaultAsync(h => h.UserId == userId && h.VideoId == videoId);
+
+    if (history == null) return NotFound();
+
+    return Ok(history);
+}
+
+
+        // 📌 POST: api/history - Skapa en ny historikpost
+        [HttpPost]
+        public async Task<ActionResult<History>> CreateHistory(History history)
+        {
+            _context.Histories.Add(history);
+            await _context.SaveChangesAsync();
+            return CreatedAtAction(nameof(GetHistory), new { userId = history.UserId, videoId = history.VideoId }, history);
+
+        }
+
+        // 📌 DELETE: api/history/{id} - Ta bort en historikpost
+       [HttpDelete("{userId}/{videoId}")]
+    public async Task<IActionResult> DeleteHistory(int userId, int videoId)
+    {
+    var history = await _context.Histories
+        .FirstOrDefaultAsync(h => h.UserId == userId && h.VideoId == videoId);
+
+    if (history == null)
+    {
+        return NotFound();
+    }
+
+    _context.Histories.Remove(history);
+    await _context.SaveChangesAsync();
+    return NoContent();
+    }
+
+  }
+}
