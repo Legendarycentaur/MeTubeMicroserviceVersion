@@ -11,7 +11,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace MeTube.CommentsService.Migrations
 {
     [DbContext(typeof(CommentsDbContext))]
-    [Migration("20250225150003_InitialCreate")]
+    [Migration("20250227094118_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
