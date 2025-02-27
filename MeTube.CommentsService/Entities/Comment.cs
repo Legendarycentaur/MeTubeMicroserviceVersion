@@ -12,6 +12,9 @@ public class Comment
         this.VideoId = videoId;
     }
 
+    //public User? User { get; set; } = null; 
+    //public Video? Video { get; set; } = null;
+
     public Comment()
     {
     }
