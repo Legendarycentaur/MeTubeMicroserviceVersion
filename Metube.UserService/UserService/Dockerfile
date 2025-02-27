@@ -6,7 +6,7 @@ WORKDIR /app
 COPY Metube.UserService/UserService ./
 
 RUN dotnet publish -c Release -o out
-# Use the ASP.NET runtime image
+# Use the official .NET SDKs runtime image
 FROM mcr.microsoft.com/dotnet/sdk:9.0 AS final
 
 WORKDIR /app
