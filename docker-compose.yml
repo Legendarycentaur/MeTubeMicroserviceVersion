@@ -14,6 +14,23 @@ services:
       - RabbitMQ__Host=rabbitmq 
     env_file:
       - .env
+  metube-videoservice:
+    build:
+      context: .
+      dockerfile: MeTube.VideoService/Dockerfile
+    ports:
+      - 5001:80
+    depends_on:
+      - rabbitmq
+      - usersqlserver
+    environment:
+      - VIDEOSERVICE_PORT=5001
+      - DefaultConnection=${DB_CONNECTION_STRING}
+      - RabbitMQ__Host=rabbitmq '
+    env_file:
+      - video.env
+    
+
 
   rabbitmq:
     image: rabbitmq:4-management
