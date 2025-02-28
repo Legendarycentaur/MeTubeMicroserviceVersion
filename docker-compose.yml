@@ -30,9 +30,17 @@ services:
       - RabbitMQ__Host=rabbitmq '
     env_file:
       - video.env
-    
-
-
+#API Gateway Service
+  metube-apigateway:
+    build:
+      context: .
+      dockerfile: MeTube.ApiGatewayService/ApiGatewayService/Dockerfile
+    ports:
+      - "1234:1234"
+    depends_on:
+      - metube-userservice
+    environment:
+      - User_Port=1234
   rabbitmq:
     image: rabbitmq:4-management
     ports:
