@@ -18,12 +18,6 @@ builder.Services.AddControllers();
 builder.Services.AddAutoMapper(typeof(Program));
 builder.Services.AddSingleton<RabbitPublisher>();
 
-// builder.WebHost.ConfigureKestrel(serverOptions =>
-// {
-//     serverOptions.ListenAnyIP(5000); // Listen on port 5000 on all network interfaces
-// });
-
-
 var app = builder.Build();
 app.MapControllers();
 var consumer = new RabbitReciever();
