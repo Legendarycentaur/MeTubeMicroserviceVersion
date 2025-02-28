@@ -5,6 +5,7 @@ using AzureService.Entities;
 using Microsoft.Net.Http.Headers;
 using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.VisualBasic;
+using Microsoft.Extensions.Options;
 
 namespace AzureService
 {
@@ -21,6 +22,9 @@ namespace AzureService
         // List<(string, string)>  videofiletypes =new List<(string, string)> {(".mp4","66-74-79-70-69-73-6F-6D"),(".mp4","66-74-79-70-4D-53-4E-56") };
         List<string> imagefiletypes = new List<string> {".png", ".jpg", ".jpeg"};
         List<string> videofiletypes = new List<string> {".mp4"};
+
+        string imageContainerName = "imageblobs";
+        string videoContainerName = "videoblobs";
         
         private BlobServiceClient _blobServiceClient;
 
@@ -29,34 +33,11 @@ namespace AzureService
             _blobServiceClient = blobServiceClient;
         }
 
-
-        public async Task<bool> DeleteBlobs(Video video)
-        {
-
-            string imageContainerName = "imageblobs";
-            string videoContainerName = "videoblobs";
-
-            string imageBlobName = video.ImagePath;
-            string videoBlobName = video.VideoPath;
-
-            BlobContainerClient imageContainerClient = _blobServiceClient.GetBlobContainerClient(imageContainerName);
-            BlobContainerClient containerClient = _blobServiceClient.GetBlobContainerClient(videoContainerName);
-
-            bool imageResult = false;
-            bool videoResult = false;
-
-            if (!string.IsNullOrEmpty(videoBlobName) && !string.IsNullOrEmpty(imageBlobName))
-            {
-                BlobClient imageBlobClient = imageContainerClient.GetBlobClient(imageBlobName);
-                BlobClient videoblobClient = containerClient.GetBlobClient(videoBlobName);
-
-                imageResult = await imageBlobClient.DeleteIfExistsAsync();
-                videoResult = await videoblobClient.DeleteIfExistsAsync();
-            }
-
-            if (imageResult && videoResult) return true;
-
-            return false;
+        [HttpDelete]
+        public async Task<bool> Delete([FromForm] string filename)
+        {   
+            string containerName = await ValidateFiletype(filename);
+            return await _blobServiceClient.GetBlobContainerClient(containerName).GetBlobClient(filename).DeleteIfExistsAsync();
         }
 
         [HttpPost]
@@ -68,7 +49,6 @@ namespace AzureService
             MultipartReader multipartReader = new MultipartReader(boundary, Filestream);
             MultipartSection section = await multipartReader.ReadNextSectionAsync();
             FileMultipartSection? file = section.AsFileSection();
-            
 
             if(file is null){
                 return BadRequest("No file uploaded no file was sent");
@@ -83,8 +63,38 @@ namespace AzureService
             await blobclient.UploadBlobAsync(filename, file.FileStream);
             return Ok(filename);
         }
+        /// <summary>
+        /// Checks if the container exists and creates it if it does not
+        /// </summary>
+        /// <param name="containerName"></param>
+        /// <returns>BlobContainerClient</returns>
+        public async Task<BlobContainerClient> CheckIfContainerExists(string containerName)
+        {
+            BlobContainerClient containerClient = _blobServiceClient.GetBlobContainerClient(containerName);
+            await containerClient.CreateIfNotExistsAsync();
+            return containerClient;
+        }
+        
+        /// <summary>
+        /// Validates the file type (Should However also look at the bytes of the file to determine the file type)
+        /// </summary>
+        /// <param name="filename"></param>
+        /// <returns></returns>
+        private async Task<string> ValidateFiletype(string filename){
 
-        // private async Task<string> DetermineFileType(FileMultipartSection file){
+           var extention = Path.GetExtension(filename).ToLower();
+           if(imagefiletypes.Contains(extention)){
+                return imageContainerName;
+           }
+           else if(videofiletypes.Contains(extention)){
+                return videoContainerName; 
+           }
+           else{
+               return string.Empty;
+           }
+        }
+        //This method is used to validate the file type by checking the first few bytes of the file But does not work aneiirely correctly yet...?
+        // private async Task<string> ValidateFiletype(FileMultipartSection file){
         //     BinaryReader binaryReader = new BinaryReader(file.FileStream);
         //     var extention =  Path.GetExtension(file.FileName).ToLower();
         //     // byte[] chkbytes  = binaryReader.ReadBytes(0x10);
@@ -99,26 +109,7 @@ namespace AzureService
         //    }
         //    else return string.Empty;
         // }
-        private async Task<string> ValidateFiletype(string filename){
 
-           var extention = Path.GetExtension(filename).ToLower();
-           if(imagefiletypes.Contains(extention)){
-                return "imageblobs";
-           }
-           else if(videofiletypes.Contains(extention)){
-                return "videoblobs"; 
-           }
-           else{
-               return string.Empty;
-           }
-        }
-
-        public async Task<BlobContainerClient> CheckIfContainerExists(string containerName)
-        {
-
-            BlobContainerClient containerClient = _blobServiceClient.GetBlobContainerClient(containerName);
-            await containerClient.CreateIfNotExistsAsync();
-            return containerClient;
-        }
+        
     }
 }
