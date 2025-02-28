@@ -6,6 +6,7 @@ using Microsoft.Net.Http.Headers;
 using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.VisualBasic;
 using Microsoft.Extensions.Options;
+using System.Linq.Expressions;
 
 namespace AzureService
 {
@@ -45,26 +46,34 @@ namespace AzureService
         /// <returns></returns>
         [HttpPost]
         public async Task<ActionResult> Upload(){
-            Stream? Filestream = Request.Body;
-            string? fileContentType = Request.ContentType;
+            try{
+                Stream? Filestream = Request.Body;
+                string? fileContentType = Request.ContentType;
 
-            string boundary = HeaderUtilities.RemoveQuotes(MediaTypeHeaderValue.Parse(fileContentType).Boundary).Value;
-            MultipartReader multipartReader = new MultipartReader(boundary, Filestream);
-            MultipartSection section = await multipartReader.ReadNextSectionAsync();
-            FileMultipartSection? file = section.AsFileSection();
+                string boundary = HeaderUtilities.RemoveQuotes(MediaTypeHeaderValue.Parse(fileContentType).Boundary).Value;
+                MultipartReader multipartReader = new MultipartReader(boundary, Filestream);
+                MultipartSection section = await multipartReader.ReadNextSectionAsync();
+                FileMultipartSection? file = section.AsFileSection();
 
-            if(file is null){
-                return BadRequest("No file uploaded no file was sent");
+                if(file is null){
+                    return BadRequest("No file uploaded no file was sent");
+                }
+                
+                string containerName = await ValidateFiletype(file.FileName);
+
+                if(containerName == string.Empty){
+                    return BadRequest("Invalid file type");
+                }
+
+                BlobContainerClient blobclient = await CheckIfContainerExists(containerName);
+                string filename = Guid.NewGuid().ToString() + file.FileName;
+                await blobclient.UploadBlobAsync(filename, file.FileStream);
+                return Ok(filename);
+            }
+            catch(Exception e){
+                return BadRequest(e.Message);
             }
             
-            string containerName = await ValidateFiletype(file.FileName);
-            if(containerName == string.Empty){
-                return BadRequest("Invalid file type");
-            }
-            BlobContainerClient blobclient = await CheckIfContainerExists(containerName);
-            string filename = Guid.NewGuid().ToString() + file.FileName;
-            await blobclient.UploadBlobAsync(filename, file.FileStream);
-            return Ok(filename);
         }
         /// <summary>
         /// Checks if the container exists and creates it if it does not
@@ -73,9 +82,14 @@ namespace AzureService
         /// <returns>BlobContainerClient</returns>
         public async Task<BlobContainerClient> CheckIfContainerExists(string containerName)
         {
-            BlobContainerClient containerClient = _blobServiceClient.GetBlobContainerClient(containerName);
-            await containerClient.CreateIfNotExistsAsync();
-            return containerClient;
+            try{
+                BlobContainerClient containerClient = _blobServiceClient.GetBlobContainerClient(containerName);
+                await containerClient.CreateIfNotExistsAsync();
+                return containerClient;
+            }
+            catch(Exception e){
+                throw new Exception(e.Message);
+            }
         }
         
         /// <summary>

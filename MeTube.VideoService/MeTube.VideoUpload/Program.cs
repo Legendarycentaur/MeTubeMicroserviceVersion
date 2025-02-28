@@ -42,9 +42,9 @@ public class Program
         app.UseHttpsRedirection();
         app.MapControllers();
 
-        // int VIDEOSERVICE_PORT = app.Configuration.GetValue<int>("VIDEOSERVICE_PORT");
-        // Console.WriteLine($"VideoService online and listening on port {VIDEOSERVICE_PORT}.");
-        app.Run($"https://*:80");
+        int VIDEOSERVICE_PORT = app.Configuration.GetValue<int>("VIDEOSERVICE_PORT");
+        Console.WriteLine($"VideoService online and listening on port {VIDEOSERVICE_PORT}.");
+        app.Run($"https://*:{VIDEOSERVICE_PORT}");
     }
 }
 
