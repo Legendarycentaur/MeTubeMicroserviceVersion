@@ -1,4 +1,3 @@
-version: "3.8"
 services:
   metube-userservice:
     build:
@@ -20,16 +19,42 @@ services:
       context: .
       dockerfile: MeTube.VideoService/Dockerfile
     ports:
-      - 5001:80
+      - 5001:5001
     depends_on:
       - rabbitmq
       - usersqlserver
     environment:
+      - AZURE_API=http://host.docker.internal:5003/azure
       - VIDEOSERVICE_PORT=5001
       - DefaultConnection=${DB_CONNECTION_STRING}
       - RabbitMQ__Host=rabbitmq '
     env_file:
       - video.env
+
+  metube-azureservice:
+    build:
+      context: .
+      dockerfile: MeTube.AzureService/Dockerfile
+    ports:
+      - 5003:5003
+    depends_on:
+      - azurite
+      - rabbitmq
+    environment:
+      - AZURESERVICE_PORT=5003
+      - DefaultConnection=${DB_CONNECTION_STRING}
+      - RabbitMQ__Host=rabbitmq 
+    env_file:
+      - azure.env
+    
+    
+  azurite:
+    image: mcr.microsoft.com/azure-storage/azurite
+    ports:
+      - "10000:10000"
+      - "10001:10001"
+      - "10002:10002"
+    
     
 
 

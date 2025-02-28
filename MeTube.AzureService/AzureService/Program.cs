@@ -9,7 +9,7 @@ builder.Services.AddOpenApi();
 builder.Services.AddControllers();
 builder.Services.AddAzureClients(clientBuilder =>
             {
-                clientBuilder.AddBlobServiceClient(builder.Configuration.GetConnectionString("BlobStorage")); // will change to env variable
+                clientBuilder.AddBlobServiceClient(Environment.GetEnvironmentVariable("BLOBSTORAGE") ?? throw new Exception("BlobConnectionstring Not found")); // will change to env variable
             });
             
 builder.WebHost.ConfigureKestrel(options => {
@@ -24,10 +24,10 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 
-app.UseHttpsRedirection();
+// app.UseHttpsRedirection();
 
 app.MapControllers();
 
-
-app.Run();
+string port = Environment.GetEnvironmentVariable("AZURESERVICE_PORT") ?? "80";
+app.Run($"http://*:{port}");
 
