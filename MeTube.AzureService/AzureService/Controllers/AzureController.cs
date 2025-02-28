@@ -39,7 +39,10 @@ namespace AzureService
             string containerName = await ValidateFiletype(filename);
             return await _blobServiceClient.GetBlobContainerClient(containerName).GetBlobClient(filename).DeleteIfExistsAsync();
         }
-
+        /// <summary>
+        /// Used for upload images and videos to blobstorage
+        /// </summary>
+        /// <returns></returns>
         [HttpPost]
         public async Task<ActionResult> Upload(){
             Stream? Filestream = Request.Body;

@@ -94,7 +94,7 @@ namespace MeTube.VideoUpload.Controllers
 
 
 
-            return Ok((uploadedFiles, _uploadService.notuploadedFiles));
+            return Ok(uploadedFiles);
         }
 
 
