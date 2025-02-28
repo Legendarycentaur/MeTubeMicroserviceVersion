@@ -1,5 +1,6 @@
 version: "3.8"
 services:
+  #User Service 
   metube-userservice:
     build:
       context: .
@@ -15,6 +16,7 @@ services:
       - RabbitMQ__Host=rabbitmq 
     env_file:
       - .env
+  #Video Service
   metube-videoservice:
     build:
       context: .
@@ -39,8 +41,10 @@ services:
       - "5000:5000"
     depends_on:
       - metube-userservice
+      - metube-videoservice
     environment:
       - User_Port=5000
+  #Rabbit Service
   rabbitmq:
     image: rabbitmq:4-management
     ports:
@@ -49,7 +53,7 @@ services:
     environment:
       - RABBITMQ_DEFAULT_USER=guest
       - RABBITMQ_DEFAULT_PASS=guest
-
+  #SQL Server for Users
   usersqlserver:
     image: "mcr.microsoft.com/mssql/server"
     environment:
