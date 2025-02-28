@@ -130,7 +130,8 @@ namespace MeTube.VideoUpload.Controllers
                 to = from + 10;
             }
 
-            List<Video> videos = new List<Video>();
+            List<Video>? videos = new List<Video>();
+            
             while(videos.Count < to - from + 1)
             {
                 try{
@@ -143,7 +144,11 @@ namespace MeTube.VideoUpload.Controllers
                     }
                     else
                     {
-                        videos.AddRange(await _context.Videos.Skip(from - 1).Take(to - from + 1 - videos.Count).ToListAsync());
+                        if(await _context.Videos.CountAsync() > 0){
+                            videos.AddRange(await _context.Videos.Skip(from - 1).Take(to - from + 1 - videos.Count).ToListAsync());
+                        }
+                        else videos = null; break;
+                        
                     }
                 }
                 catch{
