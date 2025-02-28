@@ -33,8 +33,8 @@ public class Program
             options.Limits.MaxRequestBodySize = long.MaxValue;
         });
 
+        builder.Services.AddHttpClient();
 
-       
         builder.Services.AddScoped<IUploadService,UploadService>();
         builder.Services.AddAutoMapper(typeof(Program));
         
