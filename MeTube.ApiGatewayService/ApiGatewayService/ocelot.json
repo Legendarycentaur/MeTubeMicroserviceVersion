@@ -1,0 +1,45 @@
+{
+    "Routes": [
+        {
+            "DownstreamPathTemplate": "/{everything}",
+            "DownstreamScheme": "http",
+            "DownstreamHostAndPorts": [
+                {
+                    "Host": "metube-videoservice",
+                    "Port": 5001
+                }
+            ],
+            "UpstreamPathTemplate": "/api/{everything}",
+            "UpstreamHttpMethod": ["POST","PUT","GET","DELETE"]
+        },
+
+        {
+            "DownstreamPathTemplate": "/{everything}",
+            "DownstreamScheme": "http",
+            "DownstreamHostAndPorts": [
+                {
+                    "Host": "metube-genreservice",
+                    "Port": 5002
+                }
+            ],
+            "UpstreamPathTemplate": "/api/b/{everything}",
+            "UpstreamHttpMethod": ["POST","PUT","GET","DELETE"]
+        },
+        
+        {
+            "DownstreamPathTemplate": "/{everything}",
+            "DownstreamScheme": "http",
+            "DownstreamHostAndPorts": [
+                {
+                    "Host": "metube-userservice",
+                    "Port": 5004
+                }
+            ],
+            "UpstreamPathTemplate": "/api/c/{everything}",
+            "UpstreamHttpMethod": ["POST","PUT","GET","DELETE"]
+        }
+    ],
+    "GlobalConfiguration": {
+       "BaseUrl" : "http://localhost:5000"
+    }
+}

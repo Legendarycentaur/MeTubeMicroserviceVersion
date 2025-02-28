@@ -1,19 +1,21 @@
 services:
+  #User Service 
   metube-userservice:
     build:
       context: .
       dockerfile: Metube.UserService/UserService/Dockerfile
     ports:
-      - "5000:5000"
+      - "5004:5004"
     depends_on:
       - rabbitmq
       - usersqlserver
     environment:
-      - User_Port=5000
+      - User_Port=5004
       - DefaultConnection=${DB_CONNECTION_STRING}
       - RabbitMQ__Host=rabbitmq 
     env_file:
       - .env
+  #Video Service
   metube-videoservice:
     build:
       context: .
@@ -55,8 +57,20 @@ services:
       - "10001:10001"
       - "10002:10002"
     
-    
 
+#API Gateway Service
+  metube-apigateway:
+    build:
+      context: .
+      dockerfile: MeTube.ApiGatewayService/ApiGatewayService/Dockerfile
+    ports:
+      - "5000:5000"
+    depends_on:
+      - metube-userservice
+      - metube-videoservice
+    environment:
+      - User_Port=5000
+  #Rabbit Service
 
   rabbitmq:
     image: rabbitmq:4-management
@@ -66,7 +80,7 @@ services:
     environment:
       - RABBITMQ_DEFAULT_USER=guest
       - RABBITMQ_DEFAULT_PASS=guest
-
+  #SQL Server for Users
   usersqlserver:
     image: "mcr.microsoft.com/mssql/server"
     environment:
