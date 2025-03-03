@@ -36,6 +36,7 @@ public class Program
         builder.Services.AddHttpClient();
 
         builder.Services.AddScoped<IUploadService,UploadService>();
+        builder.Services.AddScoped<IStreamingService,StreamingService>();
         builder.Services.AddAutoMapper(typeof(Program));
         
         var app = builder.Build();

@@ -10,7 +10,7 @@ using System.Linq.Expressions;
 
 namespace AzureService
 {
-    [Route("[controller]")]
+    [Route("")]
     [ApiController]
     public class AzureController : ControllerBase
     {
@@ -32,6 +32,34 @@ namespace AzureService
         public AzureController(BlobServiceClient blobServiceClient)
         {
             _blobServiceClient = blobServiceClient;
+        }
+
+
+        [HttpGet("{filename}")]
+        public async Task<IResult> GetStream(string filename){
+            string containerName = await ValidateFiletype(filename);
+            if(containerName == string.Empty){
+                return Results.BadRequest();
+            }
+            BlobContainerClient blobcontainer = _blobServiceClient.GetBlobContainerClient(containerName);
+            BlobClient blob = blobcontainer.GetBlobClient(filename);
+            bool result = await blob.ExistsAsync();
+            if(!result){
+                return Results.NotFound();
+            }
+            Stream stream = await blob.OpenReadAsync();
+            if(containerName == imageContainerName){
+                // string filetype = Path.GetExtension(filename).ToLower();
+                // filetype = filetype.Replace(".", "");
+                return Results.Stream(stream, $"image/png");
+            }
+            else if (containerName==videoContainerName){
+                return Results.Stream(stream, "video/mp4", enableRangeProcessing: true);
+            }
+            else{
+                return Results.BadRequest();
+            }
+           
         }
 
         [HttpDelete]
@@ -98,16 +126,22 @@ namespace AzureService
         /// <param name="filename"></param>
         /// <returns></returns>
         private async Task<string> ValidateFiletype(string filename){
-
-           var extention = Path.GetExtension(filename).ToLower();
-           if(imagefiletypes.Contains(extention)){
-                return imageContainerName;
+            try
+            {
+                var extention = Path.GetExtension(filename).ToLower();
+                if(imagefiletypes.Contains(extention)){
+                        return imageContainerName;
+                }
+                else if(videofiletypes.Contains(extention)){
+                        return videoContainerName; 
+                }
+                else{
+                    return string.Empty;
+                }
            }
-           else if(videofiletypes.Contains(extention)){
-                return videoContainerName; 
-           }
-           else{
-               return string.Empty;
+           catch(Exception)
+           {
+               throw new Exception("Error validating file type");
            }
         }
         //This method is used to validate the file type by checking the first few bytes of the file But does not work aneiirely correctly yet...?
