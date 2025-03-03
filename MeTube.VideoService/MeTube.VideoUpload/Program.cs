@@ -33,18 +33,18 @@ public class Program
             options.Limits.MaxRequestBodySize = long.MaxValue;
         });
 
+        builder.Services.AddHttpClient();
 
-       
         builder.Services.AddScoped<IUploadService,UploadService>();
         builder.Services.AddAutoMapper(typeof(Program));
         
         var app = builder.Build();
-        app.UseHttpsRedirection();
+        // app.UseHttpsRedirection();
         app.MapControllers();
 
-        // int VIDEOSERVICE_PORT = app.Configuration.GetValue<int>("VIDEOSERVICE_PORT");
-        // Console.WriteLine($"VideoService online and listening on port {VIDEOSERVICE_PORT}.");
-        app.Run($"https://*:80");
+        int? VIDEOSERVICE_PORT = app.Configuration.GetValue<int?>("VIDEOSERVICE_PORT") ?? 5001;
+        Console.WriteLine($"VideoService online and listening on port {(int)VIDEOSERVICE_PORT}.");
+        app.Run($"http://*:{(int)VIDEOSERVICE_PORT}");
     }
 }
 

@@ -83,7 +83,7 @@ namespace UserService
         [HttpGet]
         public async Task<ActionResult> GetAllUsers(int pageNumber = 1)
         {
-            await _rabbitPublisher.PublishMessage("test");
+            //await _rabbitPublisher.PublishMessage("test");
             try
             {
                 List<User> users = await _dbContext.Users

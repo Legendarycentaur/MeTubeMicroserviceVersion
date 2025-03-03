@@ -1,10 +1,17 @@
 using MeTube.Web.Components;
+using MeTube.Web.Services;
+using MeTube.Web.Services.IServices;
+using MeTube.Web.ViewModels;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
+builder.Services.AddHttpClient("API", options => options.BaseAddress = new Uri("http://localhost:5000/api/"));//should have correct adress for interna docker probably. 
+builder.Services.AddAutoMapper(typeof(Program).Assembly);
+builder.Services.AddScoped<IRestService, RestService>();
+builder.Services.AddScoped<VideoVM>();
 
 var app = builder.Build();
 
