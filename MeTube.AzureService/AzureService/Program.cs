@@ -14,7 +14,7 @@ builder.Services.AddAzureClients(clientBuilder =>
             
 builder.WebHost.ConfigureKestrel(options => {
             options.Limits.MaxRequestBodySize = long.MaxValue;
-        });
+});
 
 var app = builder.Build();
 

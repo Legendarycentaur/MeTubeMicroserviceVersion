@@ -27,7 +27,8 @@ namespace MeTube.Web.Components.Pages
             vm.videoDescription = "Loading...";
             vm.videoAuthor = "Loading ...";
             // vm.Likers = null;
-            await vm.LoadCommentsAsync();
+            // await vm.LoadCommentsAsync();
+            await vm.LoadVideoData();
             await vm.LoadVideoDetails();
             await vm.SaveToUserHistory(videoId);
             await vm.LoadLikes();

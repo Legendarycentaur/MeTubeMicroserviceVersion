@@ -37,6 +37,7 @@ namespace AzureService
 
         [HttpGet("{filename}")]
         public async Task<IResult> GetStream(string filename){
+            try{
             string containerName = await ValidateFiletype(filename);
             if(containerName == string.Empty){
                 return Results.BadRequest();
@@ -49,8 +50,6 @@ namespace AzureService
             }
             Stream stream = await blob.OpenReadAsync();
             if(containerName == imageContainerName){
-                // string filetype = Path.GetExtension(filename).ToLower();
-                // filetype = filetype.Replace(".", "");
                 return Results.Stream(stream, $"image/png");
             }
             else if (containerName==videoContainerName){
@@ -58,6 +57,10 @@ namespace AzureService
             }
             else{
                 return Results.BadRequest();
+            }
+            }
+            catch(Exception e){
+                return Results.BadRequest("Error getting stream");
             }
            
         }

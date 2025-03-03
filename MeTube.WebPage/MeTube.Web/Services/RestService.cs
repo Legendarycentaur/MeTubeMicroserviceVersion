@@ -17,6 +17,12 @@ namespace MeTube.Web.Services
             _httpClient = httpClientFactory.CreateClient("API");
             _baseUrl = configuration["BlobStorage:BaseUrl"] ?? "http://127.0.0.1:10000/devstoreaccount1"; // 🔥 Hämtar från appsettings.json
         }
+
+        public async Task<Stream> GetStreamAsync(string url){
+            var response = await _httpClient.GetAsync(url);
+            response.EnsureSuccessStatusCode();
+            return await response.Content.ReadAsStreamAsync();
+        }
         /// <summary>
         /// Does a Get command to a specific url and returns the data as a specific type T 
         /// </summary>

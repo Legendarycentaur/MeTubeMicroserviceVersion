@@ -5,6 +5,7 @@ namespace MeTube.Web.Services.IServices
 {
     public interface IRestService
     {
+        Task<Stream> GetStreamAsync(string url);
         Task<T> GetAsync<T>(string url);
         //Task GetAsync(string url);
         Task<HttpResponseMessage> PostAsync<T>(string url, T data);
