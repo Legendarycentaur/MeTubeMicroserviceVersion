@@ -11,12 +11,12 @@ public class StreamingService : IStreamingService
         _httpClient = httpClient;
     }
 
-    public async Task<HttpResponseMessage> stream(string filename)
+    public async Task<Stream> stream(string filename)
     {
         HttpResponseMessage streamResult = await _httpClient.GetAsync(Environment.GetEnvironmentVariable("AZURE_API") + $"/{filename}");
         if (streamResult.IsSuccessStatusCode)
         {
-            return streamResult;
+            return await streamResult.Content.ReadAsStreamAsync();
         }
         return null;
     }

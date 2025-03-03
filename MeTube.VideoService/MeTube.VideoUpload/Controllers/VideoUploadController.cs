@@ -123,7 +123,7 @@ namespace MeTube.VideoUpload.Controllers
             {
                 return Results.NotFound("Video Specified Not found");
             }
-            Stream videoStream = (await _streamingService.stream(video.VideoPath)).Content.ReadAsStream();
+            Stream videoStream = await _streamingService.stream(video.VideoPath);
             if(videoStream is null)
             {
                 return Results.NotFound("Video not found");

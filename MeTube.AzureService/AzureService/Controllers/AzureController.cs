@@ -59,7 +59,7 @@ namespace AzureService
                 return Results.BadRequest();
             }
             }
-            catch(Exception e){
+            catch(Exception){
                 return Results.BadRequest("Error getting stream");
             }
            
