@@ -30,8 +30,8 @@ namespace AuthenticationService.Controllers
             {
                 if (user != null)
                 {
-                    //Krashar här!
                     var loginResult = await _authenticationService.AuthenticateAsync(user);
+                    
                     if (loginResult != null)
                     {
                         return Ok(loginResult);
@@ -42,9 +42,9 @@ namespace AuthenticationService.Controllers
                     return BadRequest();
 
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                return StatusCode(500);
+                return StatusCode(500, ex.Message);
             }
         }
     }

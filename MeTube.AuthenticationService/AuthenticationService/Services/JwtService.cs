@@ -21,11 +21,16 @@ public class JwtService : IJwtService
 
     public string GenerateToken(AuthenticatedUser user)
     {
+        System.Console.WriteLine("Generating token....");
         var issuer = _configuration["JwtConfig:Issuer"];
         var audience = _configuration["JwtConfig:Audience"];
         var key = _configuration["JwtConfig:Key"];
-        var tokenValidityMins = int.Parse(_configuration["JwtConfig:Validity"]);
-        var tokenExpieryTimeStamp = DateTime.UtcNow.AddMinutes(tokenValidityMins);
+        System.Console.WriteLine(issuer);
+        System.Console.WriteLine(audience);
+        System.Console.WriteLine(key);
+        System.Console.WriteLine($"Email: {user.Email}");
+        System.Console.WriteLine($"Id: {user.Id}");
+        System.Console.WriteLine($"Role: {user.Role}");
         var tokenDescriptor = new SecurityTokenDescriptor
         {
             Subject = new ClaimsIdentity(new[]
@@ -43,7 +48,7 @@ public class JwtService : IJwtService
         var tokenHandler = new JwtSecurityTokenHandler();
         var securityToken = tokenHandler.CreateToken(tokenDescriptor);
         var accessToken = tokenHandler.WriteToken(securityToken);
-
+        System.Console.WriteLine("Access Token: " + accessToken);
         return accessToken;
     }
 

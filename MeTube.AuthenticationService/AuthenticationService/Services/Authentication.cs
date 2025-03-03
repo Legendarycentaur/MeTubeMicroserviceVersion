@@ -16,19 +16,20 @@ public class Authentication : IAuthentication
     public async Task<AuthenticatedUser?> AuthenticateAsync(User user)
     {
 
-        if (!IsValidEmail(user.Email) || user.Password.Contains("\""))
-        {
-            return null;
-        }
-        string? getUrl = Environment.GetEnvironmentVariable("USER_API");
+        if (!IsValidEmail(user.Email) || user.Password.Contains("\"")) return null;
+        
+        string? userApi = Environment.GetEnvironmentVariable("USER_API");
+        string getUrl = $"{userApi}/identifier?email={user.Email}&password={user.Password}";
         if (getUrl is null) return null;
         using (var client = new HttpClient())
         {
-            var response = await client.GetAsync(getUrl);
+            var response = await client.GetAsync($"{getUrl}");
             var content = await response.Content.ReadAsStringAsync();
-            
-            AuthenticatedUser? userAccount = JsonSerializer.Deserialize<AuthenticatedUser?>(content);
-
+            var options = new JsonSerializerOptions{
+                PropertyNameCaseInsensitive = true
+            };
+            System.Console.WriteLine("Content: " + content);
+            AuthenticatedUser? userAccount = JsonSerializer.Deserialize<AuthenticatedUser?>(content, options);
             if (userAccount is null) return null;
 
             var accessToken = _jwtService.GenerateToken(userAccount);

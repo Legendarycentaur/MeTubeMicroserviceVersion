@@ -10,7 +10,7 @@ services:
     depends_on:
       - usersqlserver
     environment:
-      - USER_API=http://host.docker.internal:5000/users
+      - USER_API=http://host.docker.internal:5000/api/users
       - Auth_Port=5006
 
   #User Service 

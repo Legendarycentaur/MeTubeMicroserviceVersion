@@ -11,7 +11,7 @@ using UserService.Data;
 namespace MeTube.UserService.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20250303112756_InitialMigration")]
+    [Migration("20250303173822_InitialMigration")]
     partial class InitialMigration
     {
         /// <inheritdoc />
@@ -74,6 +74,8 @@ namespace MeTube.UserService.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("RoleId");
+
                     b.ToTable("Users");
 
                     b.HasData(
@@ -91,6 +93,17 @@ namespace MeTube.UserService.Migrations
                             Password = "1",
                             RoleId = 1
                         });
+                });
+
+            modelBuilder.Entity("UserService.Entities.User", b =>
+                {
+                    b.HasOne("MeTube.UserService.Entities.Role", "Role")
+                        .WithMany()
+                        .HasForeignKey("RoleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Role");
                 });
 #pragma warning restore 612, 618
         }

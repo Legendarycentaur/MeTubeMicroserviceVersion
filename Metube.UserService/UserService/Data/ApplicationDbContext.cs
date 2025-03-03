@@ -19,6 +19,17 @@ public class ApplicationDbContext : DbContext
             User.HasKey(e => e.Id);
             User.Property(e => e.Id).ValueGeneratedOnAdd();
         });
+
+        modelBuilder.Entity<User>()
+        .HasOne(u => u.Role)
+        .WithMany()
+        .HasForeignKey(u => u.RoleId);
+        
+        modelBuilder.Entity<Role>(Role =>{
+            Role.HasKey(e => e.Id);
+            Role.Property(e => e.Id).ValueGeneratedOnAdd();
+        });
+
         Seed(modelBuilder);
     }
     private void Seed(ModelBuilder builder)

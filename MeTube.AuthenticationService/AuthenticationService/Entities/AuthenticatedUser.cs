@@ -15,6 +15,7 @@ public class AuthenticatedUser
         this.Email = email;
         this.Token = token;
     }
+    public AuthenticatedUser(){}
 
     public static AuthenticatedUser Create(User user, string token)
     {

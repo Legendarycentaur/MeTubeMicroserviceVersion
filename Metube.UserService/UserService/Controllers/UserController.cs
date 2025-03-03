@@ -32,10 +32,10 @@ namespace UserService
         {
             try
             {
-                User? user = _dbContext.Users.FirstOrDefault(x => x.Email == email && x.Password == password);
+                User? user = _dbContext.Users.Include(x => x.Role).FirstOrDefault(x => x.Email == email && x.Password == password);
                 if (user is null) return NotFound();
-                UserIdentiferDTO userDto = _mapper.Map<UserIdentiferDTO>(user);
-                return Ok(userDto);
+                UserIdentiferDTO userDTO = _mapper.Map<UserIdentiferDTO>(user);
+                return Ok(userDTO);
             }
             catch (Exception)
             {
@@ -61,6 +61,7 @@ namespace UserService
                 return StatusCode(500);
             }
         }
+        [HttpGet("getuser")]
         public async Task<ActionResult> GetFullUser(int userId)
         {
             try
