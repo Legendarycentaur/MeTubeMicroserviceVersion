@@ -1,0 +1,139 @@
+﻿@page "/users"
+@rendermode InteractiveServer
+@using System.Security.Claims
+@using MeTube.UI.ViewModels
+@using System.Runtime.CompilerServices
+@inject UserManagementVM vm
+@* @inject CustomAuthenticationService AuthService *@
+
+<link rel="stylesheet" href="/css/usermanagement.css" />
+<link rel="stylesheet" href="/css/history.css" />
+<PageTitle>Users</PageTitle>
+
+		@* @if (vm.IsAdmin)
+		{ *@
+
+			<div class="page-title">
+
+				<h1>Users</h1>
+				<form class="navbar-form w-75 ms-auto" id="search" role="search" @onsubmit="() => vm.HandleSubmit(SearchTerm)">
+					<div class="input-group">
+						<input type="text" @bind="SearchTerm" @onkeydown="e => vm.HandleKeyInput(e, SearchTerm)" class="form-control border-dark-subtle" placeholder="Search"> @*Filter videos by title*@
+						<button type="button" @onclick="() => vm.HandleSearch(SearchTerm)" class="btn btn-primary">Search</button> @*Execute search filter OR remove and make it search OnPropertyChanged *@
+					</div>
+				</form>
+			</div>
+			<div class="user-items-container">
+				@foreach (var item in vm.FilteredList)
+				{
+					<div class="row user-item align-items-center justify-content-center @(item.IsCollapsed ? "user-item-hidden" : "")">
+						<div class="text-center w-100">
+							<strong class="title">@item.Email</strong>
+							<button class="btn btn-link dropdown-button" @onclick="() => vm.ToggleCollapse(item)">
+								<img src="/Images/dropdown.png" />
+							</button>
+						</div>
+
+						<div class="row bottomSection align-items-center justify-content-center p-0 @(item.IsCollapsed ? "hidden" : "")">
+
+							<div class="input-container">
+								<label for="emailInput" class="static-label">Email</label>
+								<input type="email" class="form-control input-field" id="emailInput" value="@item.Email" @onchange="e => vm.HandleEmailChange(e, item)"/>						
+							</div>
+							<div class="input-container">
+								<label for="passwordInput" class="static-label">Password</label>
+								<input type="text" class="form-control input-field" id="passwordInput" value="@item.Password" @onchange="e => vm.HandlePasswordChange(e, item)" />
+							</div>
+							@* @if (@item.Id != int.Parse(AuthService.CurrentUser?.FindFirst(ClaimTypes.NameIdentifier)?.Value))
+							{ *@
+                            <div class="input-container">
+                                <label for="passwordInput" class="static-label">Role</label>
+                                <InputSelect class="form-control input-field w-100" @bind-Value="vm.Role">
+                                    <option value="">@item.Role</option>
+                                    @* @foreach (var role in vm.Roles)
+                                    {
+                                        <option value="@role.Id">@role.Title</option>
+                                    } *@
+                                </InputSelect>
+                            </div>
+							@* } *@
+							
+							<div class="d-flex flex-column align-items-center">
+								<button type="submit" class="btn btn-primary w-25" @onclick="() => vm.UpdateUser(item)">Save</button>
+								@* @if (@item.Id != int.Parse(AuthService.CurrentUser?.FindFirst(ClaimTypes.NameIdentifier)?.Value))
+								{
+									<button class="btn btn-delete w-25" @onclick="() => vm.DeleteUser(item)">Delete</button>
+								} *@
+							</div>
+						</div>
+					</div>
+				}
+			</div>
+			<div class="create-button-container">
+				<button class="btn btn-primary w-25" @onclick="() => vm.ToggleForm()">Create new User</button>
+			</div>
+
+			@if (vm.ShowForm)
+			{
+				<div class="modal-overlay">
+					<div class="modal-content">
+						<div class="header">
+							<h2>Create New User</h2>
+							<button class="btn btn-link" @onclick="() => vm.ToggleForm()">
+								<img src="Images/exit.png" />
+							</button>
+						</div>
+						@if (vm.ShowMessage)
+						{
+							@if (vm.Error)
+							{
+								<p id="errorMessage">Invalid input</p>
+							}
+							else
+							{
+								<p id="successMessage">User added</p>
+
+							}
+
+						}
+						<form class="w-100">
+
+							<div class="form-fields">
+								<label for="formEmail" class="form-label">Email</label>
+								<input type="email" class="form-control input-field w-100" id="formEmail" @bind="vm.Email" />
+							</div>
+							<div class="form-fields">
+								<label for="formPassword" class="form-label">Password</label>
+								<input type="text" class="form-control input-field w-100" id="formPassword" @bind="vm.Password" />
+							</div>
+
+							<div class="form-fields">
+								<label for="formPassword" class="form-label">Role</label>
+								<InputSelect class="form-control input-field w-100" @bind-Value="vm.Role">
+									<option value="">-- Select Role --</option>
+									@* @foreach (var role in vm.Roles)
+									{
+										<option value="@role.Id">@role.Title</option>
+									} *@
+								</InputSelect>
+							</div>
+
+							<div class="form-actions">
+								<button type="button" @onclick="() => vm.CreateUser()" class="btn btn-primary w-100">Create new User</button>
+							</div>
+						</form>
+					</div>
+
+				</div>
+			}
+		@* }
+		else
+		{
+			<p>Access Denied</p>
+		} *@
+
+	@* </Authorized>
+	<NotAuthorized>
+		<p>You're not signed in.</p>
+	</NotAuthorized>
+</AuthorizeView> *@

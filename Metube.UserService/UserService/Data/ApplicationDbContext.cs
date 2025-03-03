@@ -1,12 +1,14 @@
 using System;
 using UserService.Entities;
 using Microsoft.EntityFrameworkCore;
+using MeTube.UserService.Entities;
 
 namespace UserService.Data;
 
 public class ApplicationDbContext : DbContext
 {
     public virtual DbSet<User> Users { get; set; }
+    public virtual DbSet<Role> Roles { get; set; }
     public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base (options) {}
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)

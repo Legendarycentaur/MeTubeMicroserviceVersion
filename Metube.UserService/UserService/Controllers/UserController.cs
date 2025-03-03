@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore;
 using RabbitMQ.Client;
 namespace UserService
 {
-    [Route("[controller]")]
+    [Route("")]
     [ApiController]
     public class UserController : ControllerBase
     {
@@ -61,7 +61,6 @@ namespace UserService
                 return StatusCode(500);
             }
         }
-
         public async Task<ActionResult> GetFullUser(int userId)
         {
             try
@@ -97,6 +96,7 @@ namespace UserService
                 return StatusCode(500);
             }
         }
+        [HttpPost]
         public async Task<ActionResult> CreateUser(CreateUserDTO createUserDTO)
         {
             try
@@ -112,6 +112,7 @@ namespace UserService
                 return StatusCode(500);
             }
         }
+        [HttpPut]
         public async Task<ActionResult> UpdateUser(CreateUserDTO createUserDTO)
         {
             try
@@ -129,7 +130,7 @@ namespace UserService
                 return StatusCode(500);
             }
         }
-
+        [HttpDelete]
         public async Task<ActionResult> DeleteUser(int userId)
         {
             try

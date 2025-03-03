@@ -1,3 +1,4 @@
+using MeTube.UI.ViewModels.UserManagement;
 using MeTube.Web.Components;
 using MeTube.Web.Services;
 using MeTube.Web.Services.IServices;
@@ -12,6 +13,7 @@ builder.Services.AddHttpClient("API", options => options.BaseAddress = new Uri("
 builder.Services.AddAutoMapper(typeof(Program).Assembly);
 builder.Services.AddScoped<IRestService, RestService>();
 builder.Services.AddScoped<VideoVM>();
+builder.Services.AddScoped<UserManagementVM>();
 
 var app = builder.Build();
 
