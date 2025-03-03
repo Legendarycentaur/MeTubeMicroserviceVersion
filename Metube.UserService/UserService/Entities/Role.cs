@@ -2,7 +2,8 @@ using System;
 
 namespace MeTube.UserService.Entities;
 
-public class Rol
+public class Role
 {
-
+    public int Id { get; set; }
+    public string Title { get; set; } = string.Empty;
 }

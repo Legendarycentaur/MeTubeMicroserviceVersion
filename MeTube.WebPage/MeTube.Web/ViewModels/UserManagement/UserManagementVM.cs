@@ -23,7 +23,7 @@ namespace MeTube.UI.ViewModels.UserManagement
 
         public ObservableCollection<User> FilteredList { get; set; } = new();
 
-        // public ObservableCollection<Role> Roles { get; set; } = new();
+        public ObservableCollection<Role> Roles { get; set; } = new();
 
         private List<User> _users = new();
         private Dictionary<(int, char), bool> editStates = new();

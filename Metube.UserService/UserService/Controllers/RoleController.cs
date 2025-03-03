@@ -25,7 +25,7 @@ namespace MeTube.UserService.Controllers
             //await _rabbitPublisher.PublishMessage("test");
             try
             {
-                List<Role> roles = await _dbContext.Role.ToListAsync();
+                List<Role> roles = await _dbContext.Roles.ToListAsync();
 
                 return Ok(roles);
             }

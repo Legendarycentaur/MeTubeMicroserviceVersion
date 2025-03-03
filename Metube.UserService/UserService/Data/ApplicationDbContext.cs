@@ -25,6 +25,9 @@ public class ApplicationDbContext : DbContext
     {
         var user1 = new User { Email = "jorgen.sockerkaka@gmail.com", Password = "1", RoleId = 1, Id = 1 };
         var user2 = new User { Email = "john.dough@gmail.com", Password = "1", RoleId = 1, Id = 2 };
+        var role1 = new Role { Id = 1, Title = "Admin"};
+        var role2 = new Role { Id = 2, Title = "User"};
         builder.Entity<User>().HasData(user1, user2);
+        builder.Entity<Role>().HasData(role1, role2);
     }
 }

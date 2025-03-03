@@ -1,6 +1,6 @@
 using System;
 
-namespace MeTube.UserService.Entities;
+namespace MeTube.Web.Entities;
 
 public class Role
 {

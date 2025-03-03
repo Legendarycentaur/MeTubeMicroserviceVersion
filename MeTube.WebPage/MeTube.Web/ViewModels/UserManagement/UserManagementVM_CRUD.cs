@@ -91,8 +91,8 @@ namespace MeTube.UI.ViewModels.UserManagement
         /// <returns></returns>
         public async Task GetRoles()
         {
-            string getUrl = $"role";
-            // Roles = new ObservableCollection<Role>(await _restService.GetAsync<List<Role>>(getUrl));
+            string getUrl = $"users/roles";
+            Roles = new ObservableCollection<Role>(await _restService.GetAsync<List<Role>>(getUrl));
         }
     }
 }
