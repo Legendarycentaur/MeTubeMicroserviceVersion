@@ -4,7 +4,7 @@ using MeTube.GenreService.Entities;
 using Microsoft.AspNetCore.Mvc;
 
 namespace MeTube.GenreService.Controllers;
- [Route("[controller]")]
+ [Route("")]
  [ApiController]
 public class GenreController : ControllerBase
 {
