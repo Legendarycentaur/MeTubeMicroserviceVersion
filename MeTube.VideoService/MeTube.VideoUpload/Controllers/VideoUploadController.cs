@@ -13,7 +13,7 @@ using Microsoft.Net.Http.Headers;
 
 namespace MeTube.VideoUpload.Controllers
 {
-    [Route("[controller]")]
+    [Route("")]
     [ApiController]
     public class VideoUploadController : ControllerBase
     {
@@ -94,7 +94,7 @@ namespace MeTube.VideoUpload.Controllers
 
 
 
-            return Ok((uploadedFiles, _uploadService.notuploadedFiles));
+            return Ok(uploadedFiles);
         }
 
 
@@ -108,6 +108,18 @@ namespace MeTube.VideoUpload.Controllers
                 return NotFound("Video not found");
             }
             return Ok(_mapper.Map<VideoDataDTO>(video));
+        }
+
+        [HttpGet("stream/{id}")]
+        public async Task<ActionResult> GetVideoStream(int id)
+        {
+
+            var video = await _context.Videos.FindAsync(id);
+            if (video is null)
+            {
+                return NotFound("Video not found");
+            }
+            return Ok(video);
         }
         /// <summary>
         /// Used to get all videos from the database maybe within a span of specified values (NOT TESTABLE YET)
@@ -130,7 +142,8 @@ namespace MeTube.VideoUpload.Controllers
                 to = from + 10;
             }
 
-            List<Video> videos = new List<Video>();
+            List<Video>? videos = new List<Video>();
+            
             while(videos.Count < to - from + 1)
             {
                 try{
@@ -143,7 +156,11 @@ namespace MeTube.VideoUpload.Controllers
                     }
                     else
                     {
-                        videos.AddRange(await _context.Videos.Skip(from - 1).Take(to - from + 1 - videos.Count).ToListAsync());
+                        if(await _context.Videos.CountAsync() > 0){
+                            videos.AddRange(await _context.Videos.Skip(from - 1).Take(to - from + 1 - videos.Count).ToListAsync());
+                        }
+                        else videos = null; break;
+                        
                     }
                 }
                 catch{

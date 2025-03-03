@@ -25,22 +25,26 @@ public class Program
         builder.Services.AddControllers();
         builder.Services.AddEndpointsApiExplorer(); 
         builder.Services.AddOpenApi();
-        // var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+        var connectionString = Environment.GetEnvironmentVariable("DB_CONNECTION_STRING") ?? builder.Configuration.GetConnectionString("DefaultConnection");
 
-        builder.Services.AddDbContext<ApplicationDbContext>(options=> options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+        builder.Services.AddDbContext<ApplicationDbContext>(options=> options.UseSqlServer(connectionString));
 
         builder.WebHost.ConfigureKestrel(options => {
             options.Limits.MaxRequestBodySize = long.MaxValue;
         });
 
-       
+        builder.Services.AddHttpClient();
+
         builder.Services.AddScoped<IUploadService,UploadService>();
         builder.Services.AddAutoMapper(typeof(Program));
         
         var app = builder.Build();
-
+        // app.UseHttpsRedirection();
         app.MapControllers();
-        app.Run();
+
+        int? VIDEOSERVICE_PORT = app.Configuration.GetValue<int?>("VIDEOSERVICE_PORT") ?? 5001;
+        Console.WriteLine($"VideoService online and listening on port {(int)VIDEOSERVICE_PORT}.");
+        app.Run($"http://*:{(int)VIDEOSERVICE_PORT}");
     }
 }
 
