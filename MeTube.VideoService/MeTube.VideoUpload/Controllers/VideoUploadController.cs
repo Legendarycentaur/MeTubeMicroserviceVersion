@@ -13,7 +13,7 @@ using Microsoft.Net.Http.Headers;
 
 namespace MeTube.VideoUpload.Controllers
 {
-    [Route("[controller]")]
+    [Route("")]
     [ApiController]
     public class VideoUploadController : ControllerBase
     {
@@ -108,6 +108,18 @@ namespace MeTube.VideoUpload.Controllers
                 return NotFound("Video not found");
             }
             return Ok(_mapper.Map<VideoDataDTO>(video));
+        }
+
+        [HttpGet("stream/{id}")]
+        public async Task<ActionResult> GetVideoStream(int id)
+        {
+
+            var video = await _context.Videos.FindAsync(id);
+            if (video is null)
+            {
+                return NotFound("Video not found");
+            }
+            return Ok(video);
         }
         /// <summary>
         /// Used to get all videos from the database maybe within a span of specified values (NOT TESTABLE YET)
