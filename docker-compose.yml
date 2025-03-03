@@ -1,5 +1,18 @@
 
 services:
+  #Authentication Service 
+  metube-authenticationservice:
+    build:
+      context: .
+      dockerfile: MeTube.AuthenticationService/AuthenticationService/Dockerfile
+    ports:
+      - "5006:5006"
+    depends_on:
+      - usersqlserver
+    environment:
+      - USER_API=http://host.docker.internal:5000/users
+      - Auth_Port=5006
+
   #User Service 
   metube-userservice:
     build:

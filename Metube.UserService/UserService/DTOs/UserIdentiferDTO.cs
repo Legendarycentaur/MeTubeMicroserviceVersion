@@ -8,5 +8,7 @@ public class UserIdentiferDTO
     [Required]
     public int Id { get; set; } = 0;
     [Required]
-    public int RoleId { get; set; } = 0;
+    public string Email { get; set; } = string.Empty;
+    [Required]
+    public string Role { get; set; } = string.Empty;
 }
