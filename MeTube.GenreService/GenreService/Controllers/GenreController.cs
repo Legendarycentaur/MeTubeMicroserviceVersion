@@ -4,7 +4,7 @@ using MeTube.GenreService.Entities;
 using Microsoft.AspNetCore.Mvc;
 
 namespace MeTube.GenreService.Controllers;
- [Route("[controller]")]
+ [Route("")]
  [ApiController]
 public class GenreController : ControllerBase
 {
@@ -18,7 +18,7 @@ public GenreController(ApplicationDbContext context)
 [HttpGet]
 public async Task<ActionResult<IEnumerable<Genre>>> GetGenres()
 {
-    var genres =  _context.Genres.ToList();
+    var genres = _context.Genres.ToList();
     return Ok(genres);
 }
 }
