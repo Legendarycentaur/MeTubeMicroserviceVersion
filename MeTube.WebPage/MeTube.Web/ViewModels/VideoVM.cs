@@ -82,8 +82,7 @@ namespace MeTube.Web.ViewModels
         public async Task LoadVideoData() // det görs en getsom då returnerar en video fil enligt apiet men den används inte... ???
         {
             Console.WriteLine("LoadVideoData Started");
-            // videoUrl =  Environment.GetEnvironmentVariable("VIDEO_API_URL") + $"stream/{videoId}";
-            videoUrl = $"http://172.30.80.1:5000/api/videos/stream/{videoId}";
+            videoUrl =  Environment.GetEnvironmentVariable("VIDEO_API_URL") + $"/stream/{videoId}";
             Console.WriteLine(videoUrl);
             Console.WriteLine("LoadVideoData Ended");
             //if (response.IsSuccessStatusCode)
