@@ -22,9 +22,13 @@ namespace MeTube.Web.ViewModels{
         public async Task LoginUser() //method that logs in user using the loginController in API
         {
             _errormessage = string.Empty;
-            if (string.IsNullOrEmpty(_email) || string.IsNullOrEmpty(_password)) _errormessage = "Valid Fields Required";
+            if (string.IsNullOrEmpty(_email) || string.IsNullOrEmpty(_password)){
+                _errormessage = "Valid Fields Required";
+                return;
+            }
             User user = new User { Email = _email, Password = _password};
             var result = await _restService.PostAsync("auth", user);
+            System.Console.WriteLine("Result: " + result.ToString());
             if ((int)result.StatusCode == 200)
             {
                 Navigation.NavigateTo("/", forceLoad:true);

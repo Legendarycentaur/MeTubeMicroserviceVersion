@@ -17,7 +17,7 @@ public class Authentication : IAuthentication
     {
 
         if (!IsValidEmail(user.Email) || user.Password.Contains("\"")) return null;
-        
+
         string? userApi = Environment.GetEnvironmentVariable("USER_API");
         string getUrl = $"{userApi}/identifier?email={user.Email}&password={user.Password}";
         if (getUrl is null) return null;
@@ -25,13 +25,17 @@ public class Authentication : IAuthentication
         {
             var response = await client.GetAsync($"{getUrl}");
             var content = await response.Content.ReadAsStringAsync();
-            var options = new JsonSerializerOptions{
+            var options = new JsonSerializerOptions
+            {
                 PropertyNameCaseInsensitive = true
             };
-            System.Console.WriteLine("Content: " + content);
+            Console.WriteLine("Content: " + content);
+            JsonDocument doc = JsonDocument.Parse(content);
+            int status = doc.RootElement.GetProperty("status").GetInt32();
+            if(status == 404) return null;
+
             AuthenticatedUser? userAccount = JsonSerializer.Deserialize<AuthenticatedUser?>(content, options);
             if (userAccount is null) return null;
-
             var accessToken = _jwtService.GenerateToken(userAccount);
             userAccount.Token = accessToken;
             return userAccount;

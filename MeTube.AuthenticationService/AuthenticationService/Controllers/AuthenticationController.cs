@@ -26,7 +26,6 @@ namespace AuthenticationService.Controllers
         [HttpPost]
         public async Task<IActionResult> LoginUser([FromBody] User? user)
         {
-            System.Console.WriteLine("ENTERED METHOD");
             try
             {
                 if (user != null)
