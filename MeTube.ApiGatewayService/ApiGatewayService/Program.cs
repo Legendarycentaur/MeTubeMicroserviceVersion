@@ -4,6 +4,9 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
+builder.WebHost.ConfigureKestrel(options => {
+            options.Limits.MaxRequestBodySize = long.MaxValue;
+});
 builder.Services.AddOpenApi();
 builder.Configuration.AddJsonFile("ocelot.json", optional:false);
 builder.Services.AddOcelot(builder.Configuration);

@@ -10,7 +10,8 @@
                 }
             ],
             "UpstreamPathTemplate": "/api/videos/{everything}",
-            "UpstreamHttpMethod": ["POST","PUT","GET","DELETE"]
+            "UpstreamHttpMethod": ["POST","PUT","GET","DELETE"],
+            "Timeout": 300
         },
 
         {
@@ -25,6 +26,18 @@
             "UpstreamPathTemplate": "/api/genres/{everything}",
             "UpstreamHttpMethod": ["POST","PUT","GET","DELETE"]
         },
+        {
+            "DownstreamPathTemplate": "/{everything}",
+            "DownstreamScheme": "http",
+            "DownstreamHostAndPorts": [
+                {
+                    "Host": "metube-azureservice",
+                    "Port": 5003
+                }
+            ],
+            "UpstreamPathTemplate": "/api/azure/{everything}",
+            "UpstreamHttpMethod": ["POST","GET","DELETE"]
+        },
         
         {
             "DownstreamPathTemplate": "/{everything}",
@@ -37,7 +50,7 @@
             ],
             "UpstreamPathTemplate": "/api/users/{everything}",
             "UpstreamHttpMethod": ["POST","PUT","GET","DELETE"]
-        }
+        } 
     ],
     "GlobalConfiguration": {
        "BaseUrl" : "http://localhost:5000"

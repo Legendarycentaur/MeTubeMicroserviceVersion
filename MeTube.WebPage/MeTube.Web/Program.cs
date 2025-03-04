@@ -8,7 +8,13 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
-builder.Services.AddHttpClient("API", options => options.BaseAddress = new Uri("http://localhost:5000/api/"));//should have correct adress for interna docker probably. 
+
+builder.WebHost.ConfigureKestrel(options => {
+            options.Limits.MaxRequestBodySize = long.MaxValue;
+            options.Limits.RequestHeadersTimeout = TimeSpan.FromMinutes(2);
+        });
+
+builder.Services.AddHttpClient("API", options => {options.BaseAddress = new Uri("http://host.docker.internal:5000/api/"); options.Timeout = TimeSpan.FromMinutes(2);options.MaxResponseContentBufferSize = int.MaxValue;});//should have correct adress for interna docker probably. 
 builder.Services.AddAutoMapper(typeof(Program).Assembly);
 builder.Services.AddScoped<IRestService, RestService>();
 builder.Services.AddScoped<VideoVM>();
@@ -20,16 +26,17 @@ if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Error", createScopeForErrors: true);
     // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
-    app.UseHsts();
+    // app.UseHsts();
 }
 
 app.UseHttpsRedirection();
-
-
+app.UseRouting();
 app.UseAntiforgery();
 
 app.MapStaticAssets();
 app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode();
 
-app.Run();
+string WEBPAGE_PORT = Environment.GetEnvironmentVariable("WEBPAGE_PORT") ?? "5114";
+Console.WriteLine($"VideoService online and listening on port {WEBPAGE_PORT}.");
+app.Run($"http://*:{WEBPAGE_PORT}");

@@ -41,8 +41,9 @@ services:
     depends_on:
       - rabbitmq
       - usersqlserver
+      - metube-azureservice
     environment:
-      - AZURE_API=http://host.docker.internal:5003/azure
+      - AZURE_API=http://metube-apigateway:5000/
       - VIDEOSERVICE_PORT=5001
       - DefaultConnection=${DB_CONNECTION_STRING}
       - RabbitMQ__Host=rabbitmq '
@@ -64,6 +65,22 @@ services:
       - RabbitMQ__Host=rabbitmq 
     env_file:
       - azure.env
+
+  metube-webpage:
+    build:
+      context: .
+      dockerfile: MeTube.WebPage/Dockerfile
+    ports:
+      - 5114:5114
+    depends_on:
+      - azurite
+      - rabbitmq
+      - metube-apigateway
+    environment:
+      - WEBPAGE_PORT=5114
+      - VIDEO_API_URL=http://host.docker.internal:5000/api/video/
+      - DefaultConnection=${DB_CONNECTION_STRING}
+      - RabbitMQ__Host=rabbitmq
     
     
   azurite:

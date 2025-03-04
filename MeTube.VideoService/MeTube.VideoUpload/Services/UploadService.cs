@@ -100,13 +100,9 @@ public class UploadService : IUploadService
                 return 0;
             }
 
-            //////////////////////////////////////////////this will have to change for blob storage upload. //////////////////////////////////////////////
-            Directory.CreateDirectory(directoryName);
-            var filepath = Path.Combine(directoryName, filesection.FileName);
             MultipartFormDataContent content = new MultipartFormDataContent();
             content.Add(new StreamContent(filesection.FileStream), "file", filesection.FileName);
             
-            Console.WriteLine(Environment.GetEnvironmentVariable("AZURE_API"));
             var result = await _httpClient.PostAsync(Environment.GetEnvironmentVariable("AZURE_API"), content);
 
             filepaths.Add(result.Content.ReadAsStringAsync().Result);
