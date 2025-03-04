@@ -8,7 +8,7 @@ public interface ILoginService
 {
     Task<HttpStatusCode> PostLogin(BasicUserIdentifier userIdentifier);
     //Task<int> PostCreateUser(LoginUser user);
-    //Task LogoutUser();
+    Task LogoutUser();
     Task CheckForExistingUser();
     //Task<AuthenticatedUser>? GetAuthenticatedUser();
 }

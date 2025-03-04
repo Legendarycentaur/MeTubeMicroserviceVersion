@@ -31,11 +31,10 @@ namespace UserService
         [HttpGet("identifier")]
         public async Task<ActionResult<UserIdentiferDTO>> GetIdentifierUser(string email, string password)
         {
-            var cancellationTokenSource = new CancellationTokenSource(TimeSpan.FromSeconds(4));
-            var cancellationToken = cancellationTokenSource.Token;
+        
             try
             {
-                User? user = await _dbContext.Users.Include(x => x.Role).FirstOrDefaultAsync(x => x.Email == email && x.Password == password, cancellationToken);
+                User? user = await _dbContext.Users.Include(x => x.Role).FirstOrDefaultAsync(x => x.Email == email && x.Password == password);
                 if (user is null) return Unauthorized("Invalid Credentials");
                 UserIdentiferDTO userDTO = _mapper.Map<UserIdentiferDTO>(user);
                 return Ok(userDTO);

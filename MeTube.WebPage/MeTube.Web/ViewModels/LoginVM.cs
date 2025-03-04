@@ -62,10 +62,10 @@ namespace MeTube.Web.ViewModels
                 _errormessage = "Internal Server error";
             }
         }
-        // public async Task LogoutUser() // used for login out user and thus deleting the token from the browser storage
-        // {
-        //     await _loginService.LogoutUser();
-        // }
+        public async Task LogoutUser() // used for login out user and thus deleting the token from the browser storage
+        {
+            await _loginService.LogoutUser();
+        }
 
         // public async Task CreateUser(){ // used for creating a user when the signup is used. 
         //      if (!string.IsNullOrEmpty(_email) && !string.IsNullOrEmpty(_password)) 

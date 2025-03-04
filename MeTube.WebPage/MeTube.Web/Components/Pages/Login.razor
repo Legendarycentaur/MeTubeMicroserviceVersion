@@ -10,7 +10,7 @@
 <AuthorizeView>
 	<Authorized>
 		<h1>Hello authorized @context.User.Identity?.Name </h1>
-		@* <button class="btn btn-primary" @onclick="@vm.LogoutUser">LogOut</button> *@
+		<button class="btn btn-primary" @onclick="@vm.LogoutUser">LogOut</button> 
 	</Authorized>
 	<NotAuthorized>
 		<input type="email" placeholder="Email" @bind="@vm._email">

@@ -24,17 +24,17 @@ public class LoginService : ILoginService
         {
             //var response = await _httpClient.PostAsJsonAsync("https://localhost:5001/user/", new MeTube.Entity.DTOs.UserDTO { Email = email, Password = password }); // Här vill vi använda automapper för att göra om till UserDTO
             var response = await _restService.PostAsync("auth", userIdentifier);
-            var apiResponse = await response.Content.ReadFromJsonAsync<AuthenticatedUser>();
+            var apiResponse = await response.Content.ReadFromJsonAsync<AuthResult>();
 
             if (((int)response.StatusCode) == 200 && apiResponse != null)
             {
-                await _restService.AddAuthentication(apiResponse.Token);
+                await _restService.AddAuthentication(apiResponse.User.Token);
                 _authService.CurrentUser = new System.Security.Claims.ClaimsPrincipal(new ClaimsIdentity(new[]
                 {
-                  new Claim(ClaimTypes.Name, apiResponse.Email),
-                  new Claim(ClaimTypes.NameIdentifier, apiResponse.Id.ToString()),
-                  new Claim(ClaimTypes.Role, apiResponse.Role.ToString()),
-                  new Claim("Token", apiResponse.Token),
+                  new Claim(ClaimTypes.Name, apiResponse.User.Email),
+                  new Claim(ClaimTypes.NameIdentifier, apiResponse.User.Id.ToString()),
+                  new Claim(ClaimTypes.Role, apiResponse.User.Role.ToString()),
+                  new Claim("Token", apiResponse.User.Token),
               }, "Custom Authentication"));
                 await _protectedLocalStorage.SetAsync("AuthUser", apiResponse);
             }
@@ -42,49 +42,49 @@ public class LoginService : ILoginService
         }
         catch (Exception ex)
         {
-            Console.WriteLine(ex.Message);
+            Console.WriteLine("ERROR: " + ex.Message);
             return HttpStatusCode.InternalServerError;
         }
     }
 
-    // public async Task LogoutUser()
-    // {
-    //     var user = await _protectedLocalStorage.GetAsync<UserLoginReturn>("AuthUser");
-    //     try
-    //     {
-    //         if (_service.CurrentUser.Identity?.IsAuthenticated == true || user.Value != null)
-    //         {
-    //             await _protectedLocalStorage.DeleteAsync("AuthUser");
-    //             _service.CurrentUser = new ClaimsPrincipal(new ClaimsIdentity());
-    //         }
-    //     }
-    //     catch (Exception) { }
-    // }
+    public async Task LogoutUser()
+    {
+        var user = await _protectedLocalStorage.GetAsync<AuthenticatedUser>("AuthUser");
+        try
+        {
+            if (_authService.CurrentUser.Identity?.IsAuthenticated == true || user.Value != null)
+            {
+                await _protectedLocalStorage.DeleteAsync("AuthUser");
+                _authService.CurrentUser = new ClaimsPrincipal(new ClaimsIdentity());
+            }
+        }
+        catch (Exception) { }
+    }
 
     public async Task CheckForExistingUser()
     {
         try
         {
-            var authenticationUser = await _protectedLocalStorage.GetAsync<AuthenticatedUser>("AuthUser");
+            var authenticationUser = await _protectedLocalStorage.GetAsync<AuthResult>("AuthUser");
 
 
             if (authenticationUser.Success)
             {
                 _authService.CurrentUser = new System.Security.Claims.ClaimsPrincipal(new ClaimsIdentity(new[]
                     {
-                 new Claim(ClaimTypes.Name, authenticationUser.Value.Email),
-                 new Claim(ClaimTypes.NameIdentifier, authenticationUser.Value.Id.ToString()),
-                 new Claim(ClaimTypes.Role, authenticationUser.Value.Role),
-                 new Claim("Token", authenticationUser.Value.Token),
+                 new Claim(ClaimTypes.Name, authenticationUser.Value.User.Email),
+                 new Claim(ClaimTypes.NameIdentifier, authenticationUser.Value.User.Id.ToString()),
+                 new Claim(ClaimTypes.Role, authenticationUser.Value.User.Role),
+                 new Claim("Token", authenticationUser.Value.User.Token),
              }, "Custom Authentication"));
 
 
                 //_httpClient.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", authenticationUser.Value?.Token);
-                await _restService.AddAuthentication(authenticationUser.Value?.Token);
+                await _restService.AddAuthentication(authenticationUser.Value?.User.Token);
                 var result = await _restService.GetAsync<HttpResponseMessage>("/user/validity/");
                 if ((int)result.StatusCode != 200)
                 {
-                    //await LogoutUser();
+                    await LogoutUser();
                 }
                 else
                 {
@@ -92,9 +92,9 @@ public class LoginService : ILoginService
                 }
             }
         }
-        catch
+        catch(Exception ex)
         {
-
+            System.Console.WriteLine("Error: " + ex.Message);
         }
     }
 

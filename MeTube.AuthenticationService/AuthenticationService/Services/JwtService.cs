@@ -25,12 +25,6 @@ public class JwtService : IJwtService
         var issuer = _configuration["JwtConfig:Issuer"];
         var audience = _configuration["JwtConfig:Audience"];
         var key = _configuration["JwtConfig:Key"];
-        System.Console.WriteLine(issuer);
-        System.Console.WriteLine(audience);
-        System.Console.WriteLine(key);
-        System.Console.WriteLine($"Email: {user.Email}");
-        System.Console.WriteLine($"Id: {user.Id}");
-        System.Console.WriteLine($"Role: {user.Role}");
         var tokenDescriptor = new SecurityTokenDescriptor
         {
             Subject = new ClaimsIdentity(new[]
@@ -48,7 +42,6 @@ public class JwtService : IJwtService
         var tokenHandler = new JwtSecurityTokenHandler();
         var securityToken = tokenHandler.CreateToken(tokenDescriptor);
         var accessToken = tokenHandler.WriteToken(securityToken);
-        System.Console.WriteLine("Access Token: " + accessToken);
         return accessToken;
     }
 

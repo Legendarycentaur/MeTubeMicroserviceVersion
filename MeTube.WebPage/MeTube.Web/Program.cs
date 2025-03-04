@@ -13,6 +13,9 @@ builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 builder.Services.AddHttpClient("API", options => options.BaseAddress = new Uri("http://localhost:5000/api/"));//should have correct adress for interna docker probably. 
 builder.Services.AddAutoMapper(typeof(Program).Assembly);
+builder.Services.AddAuthorization();
+builder.Services.AddCascadingAuthenticationState();
+
 
 //Services
 builder.Services.AddScoped<IRestService, RestService>();

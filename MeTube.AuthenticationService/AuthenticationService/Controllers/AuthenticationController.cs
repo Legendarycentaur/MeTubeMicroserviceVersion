@@ -28,7 +28,10 @@ namespace AuthenticationService.Controllers
                 if (user == null) return BadRequest();
 
                 AuthResult? loginResult = await _authenticationService.AuthenticateAsync(user);
-
+                System.Console.WriteLine("StatusCode: " + loginResult.StatusCode);
+                System.Console.WriteLine("Email: " + loginResult.User.Email);
+                System.Console.WriteLine("Token: " + loginResult.User.Token);
+                System.Console.WriteLine("ID: " + loginResult.User.Id);
                 if (loginResult.StatusCode != HttpStatusCode.OK)  return StatusCode((int)loginResult.StatusCode);
 
                 return Ok(loginResult);
