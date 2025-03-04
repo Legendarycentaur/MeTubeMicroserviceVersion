@@ -78,7 +78,7 @@ services:
       - metube-apigateway
     environment:
       - WEBPAGE_PORT=5114
-      - VIDEO_API_URL=http://host.docker.internal:5000/api/video/
+      - VIDEO_API_URL=http://172.30.80.1:5000/api/videos
       - DefaultConnection=${DB_CONNECTION_STRING}
       - RabbitMQ__Host=rabbitmq
     
