@@ -1,4 +1,5 @@
 using AutoMapper;
+using MeTube.Web.Services.IServices;
 using MeTube.Web.ViewModels;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
@@ -8,21 +9,23 @@ namespace MeTube.Web.Components.Pages
 {
     public partial class Login
     {
-        ViewModels.LoginVM vm { get; set; }
+        LoginVM vm { get; set; }
+        ILoginService _loginService;
 
 
         public string user;
 
-        public Login(LoginVM viewmodel)
+        public Login(LoginVM viewmodel, ILoginService loginService)
         {
             vm = viewmodel;
+            _loginService = loginService;
         }
         protected override async Task OnAfterRenderAsync(bool firstRender)
         {
-            // if (firstRender)
-            // {
-            //     await _userService.CheckForExistingUser(); //logsin user if token is present in browserstorage
-            // }
+            if (firstRender)
+            {
+                await _loginService.CheckForExistingUser(); //logsin user if token is present in browserstorage
+            }
         }
     }
 }

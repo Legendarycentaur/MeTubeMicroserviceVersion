@@ -16,11 +16,13 @@ namespace MeTube.Web.ViewModels
         public string? _password { get; set; }
         public string? _errormessage { get; set; }
         private readonly IRestService _restService;
+        private readonly ILoginService _loginService;
         private NavigationManager Navigation;
-        public LoginVM(IRestService restService, NavigationManager navigation)
+        public LoginVM(IRestService restService, ILoginService loginService, NavigationManager navigation)
         {
             _restService = restService;
             Navigation = navigation;
+            _loginService = loginService;
         }
 
         public bool IsValidEmail(string email)
@@ -43,13 +45,15 @@ namespace MeTube.Web.ViewModels
                 return;
             }
             BasicUserIdentifier user = BasicUserIdentifier.Create(_email, _password);
-            var result = await _restService.PostAsync("auth", user);
 
-            if (result.StatusCode == HttpStatusCode.OK)
+            var result = await _loginService.PostLogin(user);
+            // var result = await _restService.PostAsync("auth", user);
+
+            if (result == HttpStatusCode.OK)
             {
                 Navigation.NavigateTo("/", forceLoad: true);
             }
-            else if (result.StatusCode == HttpStatusCode.Unauthorized)
+            else if (result == HttpStatusCode.Unauthorized)
             {
                 _errormessage = "Invalid Credentials";
             }
