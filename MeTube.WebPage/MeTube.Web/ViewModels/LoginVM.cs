@@ -1,13 +1,16 @@
 using System;
+using System.Net;
+using System.Text.RegularExpressions;
 using MeTube.Web.Entities;
 using MeTube.Web.Services.IServices;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
-namespace MeTube.Web.ViewModels{
+namespace MeTube.Web.ViewModels
+{
 
-    public class LoginVM 
+    public class LoginVM
     {
         public string? _email { get; set; }
         public string? _password { get; set; }
@@ -19,27 +22,36 @@ namespace MeTube.Web.ViewModels{
             _restService = restService;
             Navigation = navigation;
         }
+
+        public bool IsValidEmail(string email)
+        {
+            return Regex.IsMatch(email,
+                @"^[^@\s]+@[^@\s]+\.[^@\s]+$",
+                RegexOptions.IgnoreCase, TimeSpan.FromMilliseconds(250));
+        }
         public async Task LoginUser() //method that logs in user using the loginController in API
         {
             _errormessage = string.Empty;
-            if (string.IsNullOrEmpty(_email) || string.IsNullOrEmpty(_password)){
+            if (string.IsNullOrEmpty(_email) || string.IsNullOrEmpty(_password))
+            {
                 _errormessage = "Valid Fields Required";
                 return;
             }
-            User user = new User { Email = _email, Password = _password};
+            else if (!IsValidEmail(_email))
+            {
+                _errormessage = "Valid Email Required";
+                return;
+            }
+            BasicUserIdentifier user = BasicUserIdentifier.Create(_email, _password);
             var result = await _restService.PostAsync("auth", user);
-            System.Console.WriteLine("Result: " + result.ToString());
-            if ((int)result.StatusCode == 200)
+
+            if (result.StatusCode == HttpStatusCode.OK)
             {
-                Navigation.NavigateTo("/", forceLoad:true);
+                Navigation.NavigateTo("/", forceLoad: true);
             }
-            else if ((int)result.StatusCode == 404)
+            else if (result.StatusCode == HttpStatusCode.Unauthorized)
             {
-                _errormessage = "User Not found";
-            }
-            else if ((int)result.StatusCode == 400)
-            {
-                _errormessage = "Valid Fields Required";
+                _errormessage = "Invalid Credentials";
             }
             else
             {

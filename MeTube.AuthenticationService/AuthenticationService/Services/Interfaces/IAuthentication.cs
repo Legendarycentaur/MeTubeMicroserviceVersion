@@ -5,5 +5,5 @@ namespace AuthenticationService.Services.Interfaces;
 
 public interface IAuthentication
 {
-    Task<AuthenticatedUser?> AuthenticateAsync(User loginRequest);
+    Task<AuthResult?> AuthenticateAsync(User loginRequest);
 }

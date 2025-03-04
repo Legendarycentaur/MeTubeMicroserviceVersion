@@ -1,3 +1,4 @@
+using System.Net;
 using AuthenticationService.Entities;
 using AuthenticationService.Services.Interfaces;
 using Microsoft.AspNetCore.Http;
@@ -14,10 +15,6 @@ namespace AuthenticationService.Controllers
         {
             _authenticationService = authenticationService;
         }
-        [HttpGet]
-        public async Task<ActionResult> Get(){
-            return Ok("Working");
-        }
         /// <summary>
         /// Used for logging in a user
         /// </summary>
@@ -28,19 +25,13 @@ namespace AuthenticationService.Controllers
         {
             try
             {
-                if (user != null)
-                {
-                    var loginResult = await _authenticationService.AuthenticateAsync(user);
-                    
-                    if (loginResult != null)
-                    {
-                        return Ok(loginResult);
-                    }
-                    return NotFound();
-                }
-                else
-                    return BadRequest();
+                if (user == null) return BadRequest();
 
+                AuthResult? loginResult = await _authenticationService.AuthenticateAsync(user);
+
+                if (loginResult.StatusCode != HttpStatusCode.OK)  return StatusCode((int)loginResult.StatusCode);
+
+                return Ok(loginResult);
             }
             catch (Exception ex)
             {

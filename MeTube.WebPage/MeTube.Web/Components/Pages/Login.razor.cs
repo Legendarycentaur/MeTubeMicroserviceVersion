@@ -1,12 +1,9 @@
-using System.Net.Http.Json;
-using System.Text.Json.Serialization;
-using System.Text.Json;
-using Microsoft.AspNetCore.Components;
-using Microsoft.AspNetCore.Mvc;
-using System.ComponentModel;
-using System.Runtime.CompilerServices;
+using AutoMapper;
 using MeTube.Web.ViewModels;
-
+using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components.Authorization;
+using Microsoft.AspNetCore.Components.Server.ProtectedBrowserStorage;
+using System.Security.Claims;
 namespace MeTube.Web.Components.Pages
 {
     public partial class Login
@@ -16,10 +13,9 @@ namespace MeTube.Web.Components.Pages
 
         public string user;
 
-        public Login(LoginVM viewmodel/*, CustomAuthenticationService AuthService*/)
+        public Login(LoginVM viewmodel)
         {
             vm = viewmodel;
-            //_authService = AuthService;
         }
         protected override async Task OnAfterRenderAsync(bool firstRender)
         {

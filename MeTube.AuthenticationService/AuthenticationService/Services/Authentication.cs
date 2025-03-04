@@ -1,4 +1,5 @@
 using System;
+using System.Net;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using AuthenticationService.Entities;
@@ -13,14 +14,15 @@ public class Authentication : IAuthentication
     {
         _jwtService = jwtService;
     }
-    public async Task<AuthenticatedUser?> AuthenticateAsync(User user)
+    public async Task<AuthResult?> AuthenticateAsync(User user)
     {
 
-        if (!IsValidEmail(user.Email) || user.Password.Contains("\"")) return null;
+        if (user.Password.Contains("\"")) return null;
 
         string? userApi = Environment.GetEnvironmentVariable("USER_API");
+        if (userApi is null) return null;
         string getUrl = $"{userApi}/identifier?email={user.Email}&password={user.Password}";
-        if (getUrl is null) return null;
+
         using (var client = new HttpClient())
         {
             var response = await client.GetAsync($"{getUrl}");
@@ -29,23 +31,16 @@ public class Authentication : IAuthentication
             {
                 PropertyNameCaseInsensitive = true
             };
-            Console.WriteLine("Content: " + content);
-            JsonDocument doc = JsonDocument.Parse(content);
-            int status = doc.RootElement.GetProperty("status").GetInt32();
-            if(status == 404) return null;
+
+            if(response.StatusCode != HttpStatusCode.OK) return AuthResult.Create(response.StatusCode);
 
             AuthenticatedUser? userAccount = JsonSerializer.Deserialize<AuthenticatedUser?>(content, options);
             if (userAccount is null) return null;
-            var accessToken = _jwtService.GenerateToken(userAccount);
-            userAccount.Token = accessToken;
-            return userAccount;
+            userAccount.Token = _jwtService.GenerateToken(userAccount);
+
+            return AuthResult.Create(response.StatusCode, userAccount);
         }
     }
 
-    public bool IsValidEmail(string email)
-    {
-        return Regex.IsMatch(email,
-            @"^[^@\s]+@[^@\s]+\.[^@\s]+$",
-            RegexOptions.IgnoreCase, TimeSpan.FromMilliseconds(250));
-    }
+   
 }

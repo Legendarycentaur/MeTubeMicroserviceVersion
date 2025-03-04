@@ -33,7 +33,7 @@ namespace UserService
             try
             {
                 User? user = _dbContext.Users.Include(x => x.Role).FirstOrDefault(x => x.Email == email && x.Password == password);
-                if (user is null) return NotFound();
+                if (user is null) return Unauthorized("Invalid Credentials");
                 UserIdentiferDTO userDTO = _mapper.Map<UserIdentiferDTO>(user);
                 return Ok(userDTO);
             }
