@@ -10,6 +10,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using RabbitMQ.Client;
+using System.Diagnostics;
 namespace UserService
 {
     [Route("")]
@@ -30,12 +31,18 @@ namespace UserService
         [HttpGet("identifier")]
         public async Task<ActionResult<UserIdentiferDTO>> GetIdentifierUser(string email, string password)
         {
+            var cancellationTokenSource = new CancellationTokenSource(TimeSpan.FromSeconds(2));
+            var cancellationToken = cancellationTokenSource.Token;
             try
             {
-                User? user = _dbContext.Users.Include(x => x.Role).FirstOrDefault(x => x.Email == email && x.Password == password);
+                User? user = await _dbContext.Users.Include(x => x.Role).FirstOrDefaultAsync(x => x.Email == email && x.Password == password, cancellationToken);
                 if (user is null) return Unauthorized("Invalid Credentials");
                 UserIdentiferDTO userDTO = _mapper.Map<UserIdentiferDTO>(user);
                 return Ok(userDTO);
+            }
+            catch (OperationCanceledException)
+            {
+                return StatusCode(504);
             }
             catch (Exception)
             {
