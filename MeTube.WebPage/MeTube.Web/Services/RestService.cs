@@ -19,6 +19,8 @@ namespace MeTube.Web.Services
         }
 
         public async Task<Stream> GetStreamAsync(string url){
+            Console.WriteLine("RestService Started");
+            Console.WriteLine(url);
             var response = await _httpClient.GetAsync(url);
             response.EnsureSuccessStatusCode();
             return await response.Content.ReadAsStreamAsync();

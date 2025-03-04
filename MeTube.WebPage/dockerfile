@@ -1,6 +1,7 @@
 FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
 
 WORKDIR /app
+EXPOSE 80
 COPY MeTube.WebPage/MeTube.Web ./
 
 RUN dotnet publish -c Release -o out
@@ -11,7 +12,7 @@ WORKDIR /app
 
 COPY --from=build /app/out . 
 COPY MeTube.WebPage/MeTube.Web ./
-
+EXPOSE 80
 RUN dotnet tool install --global dotnet-ef
 ENV PATH="${PATH}:/root/.dotnet/tools"
 #dotnet ef database update &&

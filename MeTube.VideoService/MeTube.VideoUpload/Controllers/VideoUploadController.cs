@@ -100,16 +100,16 @@ namespace MeTube.VideoUpload.Controllers
 
 
         //Will have to change for streaming probably
-        [HttpGet("{id}")]
-        public async Task<ActionResult> GetVideo(int id)
-        {
-            var video = await _context.Videos.FindAsync(id);
-            if (video is null)
-            {
-                return NotFound("Video not found");
-            }
-            return Ok(_mapper.Map<VideoDataDTO>(video));
-        }
+        // [HttpGet("{id}")]
+        // public async Task<ActionResult> GetVideo(int id)
+        // {
+        //     var video = await _context.Videos.FindAsync(id);
+        //     if (video is null)
+        //     {
+        //         return NotFound("Video not found");
+        //     }
+        //     return Ok(_mapper.Map<VideoDataDTO>(video));
+        // }
 /// <summary>
 /// Used for getting a video stream. 
 /// </summary>
@@ -119,11 +119,13 @@ namespace MeTube.VideoUpload.Controllers
         public async Task<IResult> GetVideoStream(int id)
         {
             var video = await _context.Videos.FindAsync(id);
+            Console.WriteLine(video);
             if (video is null)
             {
                 return Results.NotFound("Video Specified Not found");
             }
             Stream videoStream = await _streamingService.stream(video.VideoPath);
+            Console.WriteLine(videoStream.CanRead);
             if(videoStream is null)
             {
                 return Results.NotFound("Video not found");
@@ -182,7 +184,8 @@ namespace MeTube.VideoUpload.Controllers
             {
                 return NotFound("No videos found");
             }
-            return Ok(_mapper.Map<List<VideoDataDTO>>(videos));
+            return Ok(videos);
+            // return Ok(_mapper.Map<List<VideoDataDTO>>(videos));
         }
 /// <summary>
 /// Used to delete a video from the database (NOT TESTABLE YET)

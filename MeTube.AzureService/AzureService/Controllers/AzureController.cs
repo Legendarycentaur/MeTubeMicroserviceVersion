@@ -37,6 +37,7 @@ namespace AzureService
 
         [HttpGet("{filename}")]
         public async Task<IResult> GetStream(string filename){
+            Console.WriteLine("GetStream Startedc");
             try{
             string containerName = await ValidateFiletype(filename);
             if(containerName == string.Empty){
@@ -44,22 +45,24 @@ namespace AzureService
             }
             BlobContainerClient blobcontainer = _blobServiceClient.GetBlobContainerClient(containerName);
             BlobClient blob = blobcontainer.GetBlobClient(filename);
-            bool result = await blob.ExistsAsync();
-            if(!result){
-                return Results.NotFound();
-            }
+            // bool result = await blob.ExistsAsync();
+            // if(!result){
+            //     return Results.NotFound();
+            // }
             Stream stream = await blob.OpenReadAsync();
             if(containerName == imageContainerName){
+                Console.WriteLine("GetStream Ended in image");
                 return Results.Stream(stream, $"image/png");
             }
             else if (containerName==videoContainerName){
+                Console.WriteLine("GetStream Ended in video");
                 return Results.Stream(stream, "video/mp4", enableRangeProcessing: true);
             }
-            else{
-                return Results.BadRequest();
+            Console.WriteLine("GetStream Ended in else tag");
+            return Results.BadRequest("Error getting stream");
             }
-            }
-            catch(Exception){
+            catch(Exception ex){
+                Console.WriteLine("GetStream Ended in error"+ex.Message);
                 return Results.BadRequest("Error getting stream");
             }
            

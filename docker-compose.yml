@@ -43,7 +43,7 @@ services:
       - usersqlserver
       - metube-azureservice
     environment:
-      - AZURE_API=http://host.docker.internal:5000/api/azure
+      - AZURE_API=http://metube-apigateway:5000/
       - VIDEOSERVICE_PORT=5001
       - DefaultConnection=${DB_CONNECTION_STRING}
       - RabbitMQ__Host=rabbitmq '

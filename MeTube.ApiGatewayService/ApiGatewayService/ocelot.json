@@ -10,7 +10,8 @@
                 }
             ],
             "UpstreamPathTemplate": "/api/videos/{everything}",
-            "UpstreamHttpMethod": ["POST","PUT","GET","DELETE"]
+            "UpstreamHttpMethod": ["POST","PUT","GET","DELETE"],
+            "Timeout": 300
         },
 
         {
