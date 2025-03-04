@@ -1,0 +1,18 @@
+FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
+
+WORKDIR /app
+COPY MeTube.WebPage/MeTube.Web ./
+
+RUN dotnet publish -c Release -o out
+# Use the ASP.NET runtime image
+FROM mcr.microsoft.com/dotnet/sdk:9.0 AS final
+
+WORKDIR /app
+
+COPY --from=build /app/out . 
+COPY MeTube.WebPage/MeTube.Web ./
+
+RUN dotnet tool install --global dotnet-ef
+ENV PATH="${PATH}:/root/.dotnet/tools"
+#dotnet ef database update &&
+ENTRYPOINT ["/bin/bash", "-c", "dotnet dev-certs https --trust && dotnet MeTube.Web.dll"]

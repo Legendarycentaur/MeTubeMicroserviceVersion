@@ -23,7 +23,7 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
-app.UseHttpsRedirection();
+// app.UseHttpsRedirection();
 
 
 app.UseAntiforgery();
@@ -32,4 +32,6 @@ app.MapStaticAssets();
 app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode();
 
-app.Run();
+int? WEBPAGE_PORT = app.Configuration.GetValue<int?>("WEBPAGE_PORT") ?? 5114;
+Console.WriteLine($"VideoService online and listening on port {(int)WEBPAGE_PORT}.");
+app.Run($"http://*:{(int)WEBPAGE_PORT}");

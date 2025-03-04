@@ -5,7 +5,7 @@
             "DownstreamScheme": "http",
             "DownstreamHostAndPorts": [
                 {
-                    "Host": "localhost",
+                    "Host": "metube-videoservice",
                     "Port": 5001
                 }
             ],
@@ -30,7 +30,7 @@
             "DownstreamScheme": "http",
             "DownstreamHostAndPorts": [
                 {
-                    "Host": "localhost",
+                    "Host": "metube-azureservice",
                     "Port": 5003
                 }
             ],
