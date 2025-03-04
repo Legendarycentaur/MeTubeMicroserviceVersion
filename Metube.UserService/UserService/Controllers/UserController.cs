@@ -31,7 +31,7 @@ namespace UserService
         [HttpGet("identifier")]
         public async Task<ActionResult<UserIdentiferDTO>> GetIdentifierUser(string email, string password)
         {
-            var cancellationTokenSource = new CancellationTokenSource(TimeSpan.FromSeconds(2));
+            var cancellationTokenSource = new CancellationTokenSource(TimeSpan.FromSeconds(4));
             var cancellationToken = cancellationTokenSource.Token;
             try
             {
