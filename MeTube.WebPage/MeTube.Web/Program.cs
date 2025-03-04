@@ -14,6 +14,7 @@ builder.Services.AddAutoMapper(typeof(Program).Assembly);
 builder.Services.AddScoped<IRestService, RestService>();
 builder.Services.AddScoped<VideoVM>();
 builder.Services.AddScoped<UserManagementVM>();
+builder.Services.AddScoped<LoginVM>();
 
 var app = builder.Build();
 
