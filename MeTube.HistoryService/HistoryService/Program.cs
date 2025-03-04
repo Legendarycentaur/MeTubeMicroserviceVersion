@@ -1,25 +1,46 @@
 using Microsoft.EntityFrameworkCore;
 using HistoryService.Data;
+using MeTube.HistoryService.Profiles;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Lägg till DbContext och koppla den till SQL Server
+// Get connection string from environment variable or appsettings.json
+var connectionString = Environment.GetEnvironmentVariable("DefaultConnection")
+    ?? builder.Configuration.GetConnectionString("DefaultConnection");
+
 builder.Services.AddDbContext<HistoryDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+    options.UseSqlServer(connectionString));
 
-// Lägg till controllers
+builder.WebHost.ConfigureKestrel(serverOptions =>
+{
+    serverOptions.ListenAnyIP(5005); // Ensure the service listens on the correct port
+});
+
+// Add controllers and AutoMapper
 builder.Services.AddControllers();
-
-// Lägg till AutoMapper
 builder.Services.AddAutoMapper(typeof(MappingProfile));
+
+// Add CORS so other services can call this API
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowAll", policy =>
+        policy.AllowAnyOrigin()
+              .AllowAnyMethod()
+              .AllowAnyHeader());
+});
 
 var app = builder.Build();
 
+// Run database migrations at startup (if needed)
+using (var scope = app.Services.CreateScope())
+{
+    var dbContext = scope.ServiceProvider.GetRequiredService<HistoryDbContext>();
+    dbContext.Database.Migrate();
+}
+
 app.UseHttpsRedirection();
-app.MapControllers(); //  Gör att våra controllers fungerar!
+app.UseCors("AllowAll");
+
+app.MapControllers();
 
 app.Run();
-
-
-
-

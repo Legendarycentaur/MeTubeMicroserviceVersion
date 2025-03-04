@@ -5,7 +5,7 @@ using HistoryService.Entities;
 
 namespace HistoryService.Controllers
 {
-    [Route()]
+    [Route("")]
     [ApiController]
     public class HistoryController : ControllerBase
     {
