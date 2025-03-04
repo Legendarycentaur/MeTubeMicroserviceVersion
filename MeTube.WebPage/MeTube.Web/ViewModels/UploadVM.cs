@@ -2,6 +2,7 @@
 using System.Net.Http.Headers;
 using MeTube.Web.Services.IServices;
 using MeTube.Web.Entities;
+using MeTube.Web.Helpers;
 
 
 namespace MeTube.UI.ViewModels
@@ -9,14 +10,14 @@ namespace MeTube.UI.ViewModels
     public class UploadVM
     {
         private readonly IRestService _restService;
-        //private readonly IFileValidator _fileValidator;
+        private readonly IFileValidator _fileValidator;
         //private readonly CustomAuthenticationService _customAuthenticationService;
    
-        public UploadVM(IRestService restService /*, CustomAuthenticationService customAuthenticationService, IFileValidator fileValidator*/)
+        public UploadVM(IRestService restService, /*CustomAuthenticationService customAuthenticationService,*/ IFileValidator fileValidator)
         {
             _restService = restService;
             //_customAuthenticationService = customAuthenticationService;
-            //_fileValidator = fileValidator;
+            _fileValidator = fileValidator;
         }
 
         public IBrowserFile? VideoFile { get; set; } 
@@ -43,7 +44,7 @@ namespace MeTube.UI.ViewModels
             Genres = await _restService.GetAsync<List<Genre>>("5002/genre/");
         }
 
-       /* public void HandleVideoFileSelected(InputFileChangeEventArgs e)
+        public void HandleVideoFileSelected(InputFileChangeEventArgs e)
         {
             var file = e.File;
             string errorMessage;
@@ -79,7 +80,7 @@ namespace MeTube.UI.ViewModels
             }
         }
 
-        */
+        
 
         public async Task UploadVideo()
         {
