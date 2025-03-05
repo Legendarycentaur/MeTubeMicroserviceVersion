@@ -10,9 +10,10 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using RabbitMQ.Client;
+using System.Diagnostics;
 namespace UserService
 {
-    [Route("[controller]")]
+    [Route("")]
     [ApiController]
     public class UserController : ControllerBase
     {
@@ -30,12 +31,17 @@ namespace UserService
         [HttpGet("identifier")]
         public async Task<ActionResult<UserIdentiferDTO>> GetIdentifierUser(string email, string password)
         {
+
             try
             {
-                User? user = _dbContext.Users.FirstOrDefault(x => x.Email == email && x.Password == password);
-                if (user is null) return NotFound();
-                UserIdentiferDTO userDto = _mapper.Map<UserIdentiferDTO>(user);
-                return Ok(userDto);
+                User? user = await _dbContext.Users.Include(x => x.Role).FirstOrDefaultAsync(x => x.Email == email && x.Password == password);
+                if (user is null) return Unauthorized("Invalid Credentials");
+                UserIdentiferDTO userDTO = _mapper.Map<UserIdentiferDTO>(user);
+                return Ok(userDTO);
+            }
+            catch (OperationCanceledException)
+            {
+                return StatusCode(504);
             }
             catch (Exception)
             {
@@ -61,7 +67,7 @@ namespace UserService
                 return StatusCode(500);
             }
         }
-
+        [HttpGet("getuser")]
         public async Task<ActionResult> GetFullUser(int userId)
         {
             try
@@ -97,21 +103,40 @@ namespace UserService
                 return StatusCode(500);
             }
         }
-        public async Task<ActionResult> CreateUser(CreateUserDTO createUserDTO)
+
+        /// <summary>
+        /// Used to create a user
+        /// </summary>
+        /// <param name="user"></param>
+        /// <returns>If it worked or not </returns>
+        [HttpPost]
+        public async Task<IActionResult> CreateUser([FromBody] CreateUserDTO? userDto) // creates users with given details. 
         {
             try
             {
+                if (userDto != null)
+                {
+                    bool userExists = await _dbContext.Users.AnyAsync(x => x.Email == userDto.Email);
+                    User user = _mapper.Map<User>(userDto);
+                    if (!userExists)
+                    {
+                        user.Role = null;
+                        var result = await _dbContext.Users.AddAsync(user);
+                        await _dbContext.SaveChangesAsync();
+                        return Ok(result.Entity);
+                    }
 
-                User user = _mapper.Map<User>(createUserDTO);
-                _dbContext.Users.Add(user);
-                await _dbContext.SaveChangesAsync();
-                return Ok();
+                }
+                return BadRequest();
             }
             catch (Exception)
             {
                 return StatusCode(500);
             }
+
         }
+      
+        [HttpPut]
         public async Task<ActionResult> UpdateUser(CreateUserDTO createUserDTO)
         {
             try
@@ -129,7 +154,7 @@ namespace UserService
                 return StatusCode(500);
             }
         }
-
+        [HttpDelete]
         public async Task<ActionResult> DeleteUser(int userId)
         {
             try
