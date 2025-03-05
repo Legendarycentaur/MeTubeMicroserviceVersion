@@ -7,8 +7,8 @@ namespace MeTube.Web.Services.IServices;
 public interface ILoginService
 {
     Task<HttpStatusCode> PostLogin(BasicUserIdentifier userIdentifier);
-    //Task<int> PostCreateUser(LoginUser user);
     Task LogoutUser();
     Task CheckForExistingUser();
+    Task<int> PostCreateUser(BasicUserIdentifier user);
     //Task<AuthenticatedUser>? GetAuthenticatedUser();
 }

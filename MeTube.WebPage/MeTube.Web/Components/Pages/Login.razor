@@ -13,11 +13,11 @@
 		<button class="btn btn-primary" @onclick="@vm.LogoutUser">LogOut</button> 
 	</Authorized>
 	<NotAuthorized>
-		<input type="email" placeholder="Email" @bind="@vm._email">
+		@* <input type="email" placeholder="Email" @bind="@vm._email">
 		<input type="password" placeholder="Password" @bind="@vm._password" />
 		<p>@vm._errormessage</p>
 		<button class="btn btn-primary" @onclick="@vm.LoginUser">Login</button>
-		@* <button class="btn btn-warning" @onclick="@vm.CreateUser">Register</button> *@ 
+		<button class="btn btn-warning" @onclick="@vm.CreateUser">Register</button> *@
 
 
 		<div class="d-flex justify-content-center">
@@ -39,7 +39,7 @@
 
 				<div class="d-grid gap-3">
 					<button class="btn btn-primary" @onclick="vm.LoginUser">Login</button>
-					@*<button class="btn btn-outline-secondary" @onclick="vm.CreateUser">Sign Up</button> *@
+					<button class="btn btn-outline-secondary" @onclick="vm.CreateUser">Sign Up</button> 
 				</div>
 			</div>
 		</div>

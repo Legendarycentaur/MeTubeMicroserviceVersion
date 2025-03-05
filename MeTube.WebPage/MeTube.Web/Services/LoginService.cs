@@ -60,6 +60,22 @@ public class LoginService : ILoginService
         catch (Exception) { }
     }
 
+    public async Task<int> PostCreateUser(BasicUserIdentifier user)
+    {
+        if (user == null)
+            throw new ArgumentNullException(nameof(user));
+
+        try
+        {
+            var response = await _restService.PostAsync("users", user);
+            return (int)response.StatusCode;
+        }
+        catch (Exception)
+        {
+            return 500;
+        }
+    }
+
     public async Task CheckForExistingUser()
     {
         try

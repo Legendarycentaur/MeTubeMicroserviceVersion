@@ -67,20 +67,21 @@ namespace MeTube.Web.ViewModels
             await _loginService.LogoutUser();
         }
 
-        // public async Task CreateUser(){ // used for creating a user when the signup is used. 
-        //      if (!string.IsNullOrEmpty(_email) && !string.IsNullOrEmpty(_password)) 
-        //      {
-        //         int result = await _loginService.PostCreateUser(new LoginUser(){Email = _email, Password = _password});
-        //         if(result == 200){
-        //             await LoginUser();
-        //         }
-        //         else if(result == 400){
-        //             _errormessage = "User already exists";
-        //         }
-        //         else{
-        //             _errormessage = "Internal server error";
-        //         }
-        //      }
-        // }
+        public async Task CreateUser(){ // used for creating a user when the signup is used. 
+             if (!string.IsNullOrEmpty(_email) && !string.IsNullOrEmpty(_password)) 
+             {
+                BasicUserIdentifier user = BasicUserIdentifier.Create(_email, _password);
+                int result = await _loginService.PostCreateUser(user);
+                if(result == 200){
+                    await LoginUser();
+                }
+                else if(result == 400){
+                    _errormessage = "User already exists";
+                }
+                else{
+                    _errormessage = "Internal server error";
+                }
+             }
+        }
     }
 }

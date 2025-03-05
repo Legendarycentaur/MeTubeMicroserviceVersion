@@ -31,7 +31,7 @@ namespace UserService
         [HttpGet("identifier")]
         public async Task<ActionResult<UserIdentiferDTO>> GetIdentifierUser(string email, string password)
         {
-        
+
             try
             {
                 User? user = await _dbContext.Users.Include(x => x.Role).FirstOrDefaultAsync(x => x.Email == email && x.Password == password);
@@ -103,22 +103,39 @@ namespace UserService
                 return StatusCode(500);
             }
         }
+
+        /// <summary>
+        /// Used to create a user
+        /// </summary>
+        /// <param name="user"></param>
+        /// <returns>If it worked or not </returns>
         [HttpPost]
-        public async Task<ActionResult> CreateUser(CreateUserDTO createUserDTO)
+        public async Task<IActionResult> CreateUser([FromBody] CreateUserDTO? userDto) // creates users with given details. 
         {
             try
             {
+                if (userDto != null)
+                {
+                    bool userExists = await _dbContext.Users.AnyAsync(x => x.Email == userDto.Email);
+                    User user = _mapper.Map<User>(userDto);
+                    if (!userExists)
+                    {
+                        user.Role = null;
+                        var result = await _dbContext.Users.AddAsync(user);
+                        await _dbContext.SaveChangesAsync();
+                        return Ok(result.Entity);
+                    }
 
-                User user = _mapper.Map<User>(createUserDTO);
-                _dbContext.Users.Add(user);
-                await _dbContext.SaveChangesAsync();
-                return Ok();
+                }
+                return BadRequest();
             }
             catch (Exception)
             {
                 return StatusCode(500);
             }
+
         }
+      
         [HttpPut]
         public async Task<ActionResult> UpdateUser(CreateUserDTO createUserDTO)
         {
