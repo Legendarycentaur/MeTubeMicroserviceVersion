@@ -4,7 +4,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Database connection
 builder.Services.AddDbContext<CommentsDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("sqlDatabase")));
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 // Repositories
 builder.Services.AddScoped<ICommentRepository, CommentRepository>();
@@ -16,4 +16,6 @@ var app = builder.Build();
 
 app.UseAuthorization();
 app.MapControllers();
-app.Run();
+string WEBPAGE_PORT = Environment.GetEnvironmentVariable("COMMENTSSERVICE_PORT") ?? "5005";
+Console.WriteLine($"VideoService online and listening on port {WEBPAGE_PORT}.");
+app.Run($"http://*:{COMMENTSSERVICE_PORT}");
