@@ -22,14 +22,13 @@ public class LoginService : ILoginService
     {
         try
         {
-            //var response = await _httpClient.PostAsJsonAsync("https://localhost:5001/user/", new MeTube.Entity.DTOs.UserDTO { Email = email, Password = password }); // Här vill vi använda automapper för att göra om till UserDTO
             var response = await _restService.PostAsync("auth", userIdentifier);
             var apiResponse = await response.Content.ReadFromJsonAsync<AuthResult>();
 
             if (((int)response.StatusCode) == 200 && apiResponse != null)
             {
                 await _restService.AddAuthentication(apiResponse.User.Token);
-                _authService.CurrentUser = new System.Security.Claims.ClaimsPrincipal(new ClaimsIdentity(new[]
+                _authService.CurrentUser = new ClaimsPrincipal(new ClaimsIdentity(new[]
                 {
                   new Claim(ClaimTypes.Name, apiResponse.User.Email),
                   new Claim(ClaimTypes.NameIdentifier, apiResponse.User.Id.ToString()),
@@ -70,16 +69,14 @@ public class LoginService : ILoginService
 
             if (authenticationUser.Success)
             {
-                _authService.CurrentUser = new System.Security.Claims.ClaimsPrincipal(new ClaimsIdentity(new[]
-                    {
+                _authService.CurrentUser = new ClaimsPrincipal(new ClaimsIdentity(new[]
+                {
                  new Claim(ClaimTypes.Name, authenticationUser.Value.User.Email),
                  new Claim(ClaimTypes.NameIdentifier, authenticationUser.Value.User.Id.ToString()),
                  new Claim(ClaimTypes.Role, authenticationUser.Value.User.Role),
                  new Claim("Token", authenticationUser.Value.User.Token),
-             }, "Custom Authentication"));
+                }, "Custom Authentication"));
 
-
-                //_httpClient.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", authenticationUser.Value?.Token);
                 await _restService.AddAuthentication(authenticationUser.Value?.User.Token);
                 var result = await _restService.GetAsync<HttpResponseMessage>("/user/validity/");
                 if ((int)result.StatusCode != 200)
@@ -92,7 +89,7 @@ public class LoginService : ILoginService
                 }
             }
         }
-        catch(Exception ex)
+        catch (Exception ex)
         {
             System.Console.WriteLine("Error: " + ex.Message);
         }
