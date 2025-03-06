@@ -14,6 +14,22 @@ services:
     env_file:
       - genre.env
 
+#History Service
+  metube-historyservice:
+    build:
+      context: .
+      dockerfile: MeTube.HistoryService/HistoryService/Dockerfile
+    ports:
+      - "5005:5005"
+    depends_on:
+      - historysqlserver
+    environment:
+      - DefaultConnection=${DB_CONNECTION_STRINGW}
+    env_file:
+      - .env
+
+
+  #User Service 
   #Authentication Service 
   metube-authenticationservice:
     build:
@@ -43,6 +59,7 @@ services:
       - RabbitMQ__Host=rabbitmq 
     env_file:
       - .env
+
   #Video Service
   metube-videoservice:
     build:
@@ -61,6 +78,8 @@ services:
       - RabbitMQ__Host=rabbitmq
     env_file:
       - .env
+
+      
 
   metube-azureservice:
     build:
@@ -154,6 +173,13 @@ services:
     ports:
       - "4998:1433"
 
+  historysqlserver:
+    image: "mcr.microsoft.com/mssql/server"
+    environment:
+      - ACCEPT_EULA=Y
+      - SA_PASSWORD=YourStrong!Passw0rd
+    ports:
+      - "4997:1433"
   videosqlserver:
     image: "mcr.microsoft.com/mssql/server"
     environment:
