@@ -147,6 +147,9 @@ namespace UserService
 
                 existingUser = user;
                 await _dbContext.SaveChangesAsync();
+                var message = new UserDeletedMessage { Id = existingUser.Id };
+                await _rabbitPublisher.PublishMessage("updated", message);
+
                 return Ok();
             }
             catch (Exception)
@@ -164,7 +167,7 @@ namespace UserService
 
                 _dbContext.Users.Remove(existingUser);
                 var message = new UserDeletedMessage { Id = userId };
-                await _rabbitPublisher.PublishMessage(message);
+                await _rabbitPublisher.PublishMessage("deleted", message);
 
                 return Ok();
             }

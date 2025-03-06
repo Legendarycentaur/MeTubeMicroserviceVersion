@@ -10,10 +10,10 @@ services:
     depends_on:
       - genresqlserver
     environment:
-      - DefaultConnection=${DB_CONNECTION_STRING}
+      - DefaultConnection=${DB_CONNECTION_STRING_GENRE}
     env_file:
-      - genre.env
 
+      - .env
 #History Service
   metube-historyservice:
     build:
@@ -27,9 +27,7 @@ services:
       - DefaultConnection=${DB_CONNECTION_STRINGW}
     env_file:
       - .env
-
-
-  #User Service 
+    
   #Authentication Service 
   metube-authenticationservice:
     build:
@@ -55,7 +53,7 @@ services:
       - usersqlserver
     environment:
       - User_Port=5004
-      - DefaultConnection=${DB_CONNECTION_STRING}
+      - DefaultConnection=${DB_CONNECTION_STRING_USER}
       - RabbitMQ__Host=rabbitmq 
     env_file:
       - .env
@@ -160,11 +158,11 @@ services:
   usersqlserver:
     image: "mcr.microsoft.com/mssql/server"
     environment:
-      SA_PASSWORD: "${DB_PASSWORD}"
+      SA_PASSWORD: YourStrong!Passw0rd
       ACCEPT_EULA: "Y"
     ports:
-      - "1433:1433"
-  #SQL Server for Genres
+      - "4999:1433"
+
   genresqlserver:
     image: "mcr.microsoft.com/mssql/server"
     environment:
