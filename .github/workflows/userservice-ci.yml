@@ -1,4 +1,4 @@
-name: Builder and Publish User Image to Docker Hub
+name: Builder and Publish image to Docker Hub
 on: 
   [workflow_dispatch]
 
@@ -8,12 +8,15 @@ jobs:
     steps:
       - name: checkout
         uses: actions/checkout@v4
-      - name: List Files/Folders
-        run: ls
       - name: build images
-        run: docker build ./Metube.UserService/ -t noelstark/metubemicroserviceversion-metube-userservice:latest
+        uses: docker/setup-buildx-action@v3
+
+      - name: Install Docker Compose
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y docker-compose
           
-      - name: Login & Push Image to DockerHub
+      - name: Login to DockerHub
         run: |
           docker login -u noelstark -p ${{secrets.DOCKER_HUB_TOKEN}}
-          docker push noelstark/metubemicroserviceversion-metube-userservice:latest
+          docker-compose -f Metube.UserService/docker-compose.yml up --build -d
