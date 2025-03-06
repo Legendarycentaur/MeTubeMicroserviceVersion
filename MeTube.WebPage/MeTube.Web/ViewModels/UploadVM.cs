@@ -5,7 +5,7 @@ using MeTube.Web.Entities;
 using MeTube.Web.Helpers;
 
 
-namespace MeTube.UI.ViewModels
+namespace MeTube.Web.ViewModels
 {
     public class UploadVM
     {
@@ -41,7 +41,7 @@ namespace MeTube.UI.ViewModels
 
         public async Task LoadGenresAsync()
         {
-            Genres = await _restService.GetAsync<List<Genre>>("5002/genre/");
+            Genres = await _restService.GetAsync<List<Genre>>("api/genres/");
         }
 
         public void HandleVideoFileSelected(InputFileChangeEventArgs e)

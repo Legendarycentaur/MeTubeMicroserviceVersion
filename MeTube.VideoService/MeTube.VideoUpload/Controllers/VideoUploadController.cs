@@ -70,16 +70,16 @@ namespace MeTube.VideoUpload.Controllers
                         }
                         if ( _uploadService.GenreId == 0)
                         {
-                            return BadRequest("No genreId given");
+                            return BadRequest("No GenreId given");
                         }
                         if (string.IsNullOrEmpty(_uploadService.Description))
                         {
-                            return BadRequest("No description given");
+                            return BadRequest("No Description given");
                         }
 
                         if (string.IsNullOrEmpty(_uploadService.Title))
                         {
-                            return BadRequest("No title given");
+                            return BadRequest("No Title given");
                         }
                         _context.Add(Video.Create(_uploadService.UserId, _uploadService.GenreId, _uploadService.Title, _uploadService.Description, videopath, imagepath));
                     }

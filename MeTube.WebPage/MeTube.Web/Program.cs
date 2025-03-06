@@ -12,6 +12,7 @@ builder.Services.AddHttpClient("API", options => options.BaseAddress = new Uri("
 builder.Services.AddAutoMapper(typeof(Program).Assembly);
 builder.Services.AddScoped<IRestService, RestService>();
 builder.Services.AddScoped<VideoVM>();
+builder.Services.AddScoped<UploadVM>();
 
 var app = builder.Build();
 
