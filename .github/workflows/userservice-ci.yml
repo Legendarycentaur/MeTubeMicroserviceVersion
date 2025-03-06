@@ -19,4 +19,4 @@ jobs:
       - name: Login to DockerHub
         run: |
           docker login -u noelstark -p ${{secrets.DOCKER_HUB_TOKEN}}
-          docker-compose -f Metube.UserService/docker-compose.yml up --build -d
+          docker-compose -f UserService/docker-compose.yml up --build -d
