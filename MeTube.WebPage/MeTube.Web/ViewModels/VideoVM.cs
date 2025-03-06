@@ -41,7 +41,7 @@ namespace MeTube.Web.ViewModels
         public string addLikeAsAdminText { get; set; }
         public bool showLikers { get; set; } = false;
 
-
+        public Stream videoStream { get; set; }
         public int videoId { get; set; }
         public string videoTitle = "Loading...";
         public string videoDescription = "Loading...";
@@ -81,7 +81,10 @@ namespace MeTube.Web.ViewModels
         }
         public async Task LoadVideoData() // det görs en getsom då returnerar en video fil enligt apiet men den används inte... ???
         {
-            var response = await _restService.GetAsync<VideoDataDTO>($"videos/videoupload/{videoId}");
+            Console.WriteLine("LoadVideoData Started");
+            videoUrl =  Environment.GetEnvironmentVariable("VIDEO_API_URL") + $"/stream/{videoId}";
+            Console.WriteLine(videoUrl);
+            Console.WriteLine("LoadVideoData Ended");
             //if (response.IsSuccessStatusCode)
             //{
             //    videoUrl = $"https://localhost:5001/video/{videoId}";
@@ -91,15 +94,15 @@ namespace MeTube.Web.ViewModels
 
         public async Task LoadVideoDetails()
         {
-            VideoDetails = await _restService.GetAsync<Entities.Video>($"videos/videoupload/stream/{videoId}");
-            if (VideoDetails != null)
-            {
-                videoTitle = VideoDetails.Title;
-                videoDescription = VideoDetails.Description;
-                videoAuthor = "Unknown"; // will have to change. 
-                var response = await _restService.GetAsync<HttpResponseMessage>($"video/{videoId}");
-                if (response != default && response.IsSuccessStatusCode) videoUrl = $"https://localhost:5001/video/{videoId}";
-            }
+            // VideoDetails = await _restService.GetAsync<Entities.Video>($"videos/videoupload/stream/{videoId}");
+            // if (VideoDetails != null)
+            // {
+            //     videoTitle = VideoDetails.Title;
+            //     videoDescription = VideoDetails.Description;
+            //     videoAuthor = "Unknown"; // will have to change. 
+            //     var response = await _restService.GetAsync<HttpResponseMessage>($"video/{videoId}");
+            //     if (response != default && response.IsSuccessStatusCode) videoUrl = $"https://localhost:5001/video/{videoId}";
+            // }
         }
 
         public async Task SaveToUserHistory(int videoId)
