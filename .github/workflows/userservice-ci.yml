@@ -8,6 +8,8 @@ jobs:
     steps:
       - name: checkout
         uses: actions/checkout@v4
+      - name: List Files/Folders
+        run: ls
       - name: build images
         run: docker build ./Metube.UserService/UserService/ -t noelstark/metubemicroserviceversion-metube-userservice:latest
           
