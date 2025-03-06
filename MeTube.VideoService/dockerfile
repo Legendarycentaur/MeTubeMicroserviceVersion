@@ -10,11 +10,11 @@ FROM mcr.microsoft.com/dotnet/sdk:9.0 AS final
 
 WORKDIR /app
 
-COPY --from=build /app/out . 
+COPY --from=build /app/out .
 COPY MeTube.VideoService/MeTube.VideoUpload ./
 EXPOSE 80
 
 RUN dotnet tool install --global dotnet-ef
 ENV PATH="${PATH}:/root/.dotnet/tools"
 #dotnet ef database update &&
-ENTRYPOINT ["/bin/bash", "-c", "dotnet dev-certs https --trust && dotnet MeTube.VideoUpload.dll"]
+ENTRYPOINT ["/bin/bash", "-c", "dotnet dev-certs https --trust && dotnet ef database update && dotnet MeTube.VideoUpload.dll"]

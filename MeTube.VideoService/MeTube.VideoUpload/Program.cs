@@ -23,9 +23,9 @@ public class Program
         // Environment.SetEnvironmentVariable("DOTNET_SYSTEM_GLOBALIZATION_INVARIANT", "false");
         var builder = WebApplication.CreateBuilder(args);
         builder.Services.AddControllers();
-        builder.Services.AddEndpointsApiExplorer(); 
+        builder.Services.AddEndpointsApiExplorer();
         builder.Services.AddOpenApi();
-        var connectionString = Environment.GetEnvironmentVariable("DB_CONNECTION_STRING") ?? builder.Configuration.GetConnectionString("DefaultConnection");
+        var connectionString = Environment.GetEnvironmentVariable("DefaultConnection_VIDEO") ?? builder.Configuration.GetConnectionString("DefaultConnection");
 
         builder.Services.AddDbContext<ApplicationDbContext>(options=> options.UseSqlServer(connectionString));
 
