@@ -12,6 +12,10 @@ jobs:
         uses: docker/setup-buildx-action@v3
       - name: Files/Folders
         run: ls 
+      - name: Install Docker Compose
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y docker-compose
       - name: Login to DockerHub
         run: |
           docker login -u noelstark -p ${{secrets.DOCKER_HUB_TOKEN}}
