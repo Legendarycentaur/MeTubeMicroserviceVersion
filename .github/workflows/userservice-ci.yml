@@ -10,17 +10,13 @@ jobs:
         uses: actions/checkout@v4
       - name: build images
         uses: docker/setup-buildx-action@v3
-      - name: Files/Folders
-        run: |
-          ls
-          cd Metube.UserService
-          ls
-
       - name: Install Docker Compose
         run: |
           sudo apt-get update
           sudo apt-get install -y docker-compose
       - name: Login to DockerHub
         run: |
+          cd Metube.UserService
+          ls
           docker login -u noelstark -p ${{secrets.DOCKER_HUB_TOKEN}}
-          docker-compose -f docker-compose.yml up --build -d
+          docker-compose -f docker-compose-user.yml up --build -d
