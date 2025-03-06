@@ -49,7 +49,9 @@ public class VideoUploadControllerTests
         _mockService = new Mock<IUploadService>();
 
          _mockMapper = new Mock<IMapper>();
-        _controller = new VideoUploadController(_mockService.Object, _mockdb.Object, _mockMapper.Object);
+
+         var _mockStreamingService = new Mock<IStreamingService>();
+        _controller = new VideoUploadController(_mockService.Object, _mockdb.Object, _mockMapper.Object, _mockStreamingService.Object);
 
         // _mockdb.Setup(x => x.Videos).Returns(_mockSet.Object);
 
@@ -142,10 +144,9 @@ public class VideoUploadControllerTests
         ActionResult result = await _controller.UploadVideo();
         OkObjectResult okObject = result as OkObjectResult;
         okObject.Should().BeOfType<OkObjectResult>();
-        okObject.Value.Should().BeOfType<(List<string>, List<string>)>();
-        (List<string>, List<string>) resultValue = ((List<string>, List<string>))okObject.Value;
-        resultValue.Item1.Should().Contain("dummy1.mp4").And.Contain("dummy2.png");
-        resultValue.Item2.Should().BeNullOrEmpty();
+        okObject.Value.Should().BeOfType<List<string>>();
+        List<string> resultValue =  (List<string>)okObject.Value;
+        resultValue.Should().Contain("dummy1.mp4").And.Contain("dummy2.png");
     }
 
     
@@ -275,7 +276,7 @@ public class VideoUploadControllerTests
         _mockdb.Setup(x=>x.Videos.FindAsync(1)).ReturnsAsync(mockVideo);
         _mockMapper.Setup(x=>x.Map<VideoDataDTO>(mockVideo)).Returns(recievedVideoDto);
         //act
-        ActionResult result = await _controller.GetVideo(1);
+        IResult result = await _controller.GetVideoStream(1);
 
         //result
         OkObjectResult okObject = result as OkObjectResult;
@@ -291,7 +292,7 @@ public class VideoUploadControllerTests
         _mockdb.Setup(x=>x.Videos.FindAsync(1)).ReturnsAsync((Video)null);
         
         //act
-        ActionResult result = await _controller.GetVideo(1);
+        IResult result = await _controller.GetVideoStream(1);
 
         //result
         NotFoundObjectResult notFoundObject = result as NotFoundObjectResult;
