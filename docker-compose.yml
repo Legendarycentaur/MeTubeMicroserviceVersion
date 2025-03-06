@@ -130,7 +130,7 @@ services:
   metube-commentsservice:
     build:
       context: .
-      dockerfile: Metube.CommentsService/CommentsService/Dockerfile
+      dockerfile: MeTube.CommentsService/CommentsService/Dockerfile
     ports:
       - "5007:5007"
     depends_on:
