@@ -1,0 +1,16 @@
+name: Builder and Publish image to Docker Hub
+on: 
+  [workflow_dispatch]
+
+jobs:
+  publish_images:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+      - name: build images
+        uses: docker/setup-buildx-action@v3
+      - name: Login to DockerHub  # Optional: Only needed if pushing images
+        run: |
+          docker login -u noelstark -p ${{secrets.DOCKER_HUB_TOKEN}}
+          docker-compose -f docker-compose.yml up --build -d
