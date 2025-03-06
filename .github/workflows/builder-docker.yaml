@@ -10,7 +10,13 @@ jobs:
         uses: actions/checkout@v4
       - name: build images
         uses: docker/setup-buildx-action@v3
-      - name: Login to DockerHub  # Optional: Only needed if pushing images
+
+      - name: Install Docker Compose
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y docker-compose
+          
+      - name: Login to DockerHub
         run: |
           docker login -u noelstark -p ${{secrets.DOCKER_HUB_TOKEN}}
           docker-compose -f docker-compose.yml up --build -d
