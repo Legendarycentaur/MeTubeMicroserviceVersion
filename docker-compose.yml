@@ -14,6 +14,19 @@ services:
     env_file:
       - genre.env
 
+  #Authentication Service 
+  metube-authenticationservice:
+    build:
+      context: .
+      dockerfile: MeTube.AuthenticationService/AuthenticationService/Dockerfile
+    ports:
+      - "5006:5006"
+    depends_on:
+      - usersqlserver
+    environment:
+      - USER_API=http://host.docker.internal:5000/api/users
+      - Auth_Port=5006
+
   #User Service 
   metube-userservice:
     build:
@@ -30,6 +43,79 @@ services:
       - RabbitMQ__Host=rabbitmq 
     env_file:
       - .env
+  #Video Service
+  metube-videoservice:
+    build:
+      context: .
+      dockerfile: MeTube.VideoService/Dockerfile
+    ports:
+      - 5001:5001
+    depends_on:
+      - rabbitmq
+      - usersqlserver
+      - metube-azureservice
+    environment:
+      - AZURE_API=http://metube-apigateway:5000/
+      - VIDEOSERVICE_PORT=5001
+      - DefaultConnection=${DB_CONNECTION_STRING}
+      - RabbitMQ__Host=rabbitmq '
+    env_file:
+      - video.env
+
+  metube-azureservice:
+    build:
+      context: .
+      dockerfile: MeTube.AzureService/Dockerfile
+    ports:
+      - 5003:5003
+    depends_on:
+      - azurite
+      - rabbitmq
+    environment:
+      - AZURESERVICE_PORT=5003
+      - DefaultConnection=${DB_CONNECTION_STRING}
+      - RabbitMQ__Host=rabbitmq 
+    env_file:
+      - azure.env
+
+  metube-webpage:
+    build:
+      context: .
+      dockerfile: MeTube.WebPage/Dockerfile
+    ports:
+      - 5114:5114
+    depends_on:
+      - azurite
+      - rabbitmq
+      - metube-apigateway
+    environment:
+      - WEBPAGE_PORT=5114
+      - VIDEO_API_URL=http://172.30.80.1:5000/api/videos
+      - DefaultConnection=${DB_CONNECTION_STRING}
+      - RabbitMQ__Host=rabbitmq
+    
+    
+  azurite:
+    image: mcr.microsoft.com/azure-storage/azurite
+    ports:
+      - "10000:10000"
+      - "10001:10001"
+      - "10002:10002"
+    
+
+#API Gateway Service
+  metube-apigateway:
+    build:
+      context: .
+      dockerfile: MeTube.ApiGatewayService/ApiGatewayService/Dockerfile
+    ports:
+      - "5000:5000"
+    depends_on:
+      - metube-userservice
+      - metube-videoservice
+    environment:
+      - User_Port=5000
+  #Rabbit Service
 
       #Comments Service 
   metube-commentsservice:

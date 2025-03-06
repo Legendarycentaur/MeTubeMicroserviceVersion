@@ -1,0 +1,151 @@
+﻿@page "/video/{videoId:int}"
+@rendermode InteractiveServer
+@using System.Security.Claims
+@using MeTube.Web.Components
+@using MeTube.Web.ViewModels
+@* @inject CustomAuthenticationService AuthService *@
+@inject HttpClient Http
+@inject NavigationManager NavigationManager
+@inject IJSRuntime JS
+
+
+
+
+<PageTitle>Video</PageTitle>
+
+<div class="d-flex h-100 flex-column flex-xxl-row">
+    <div class="bg-body-secondary position-relative col-12 col-xxl-8">
+        <video class="m-auto w-100 bg-black justify-content-center" style="max-height:70vh" src="@vm.videoUrl" type="video/mp4" controls autoplay>
+            Your browser does not support the video tag.
+        </video>
+        <h1 class="p-3 fw-bold">@vm.videoTitle</h1>
+        <hr />
+        <div class="d-flex flex-row justify-content-between">
+            <p class="p-3">@vm.videoDescription</p>
+            <p class="p-3 text-end">Author: @vm.videoAuthor</p>
+        </div>
+        <hr />
+        <div class="d-flex flex-row justify-content-between ">
+            <div class="p-3">
+                <p>
+                    @vm.likes Likes
+                </p>
+                <button class="btn @(vm.isLiked? "btn-primary": "btn-outline-primary")" @onclick="OnLikeClicked">
+                    @(vm.isLiked ? "👍 Liked" : "👍 Like")
+                </button>
+            </div>
+            @* <AuthorizeView Roles="1">
+                <Authorized>
+                <div class="p-3 d-flex flex-column">
+                    <button class="btn btn-danger mb-3" @onclick="async () => { await ConfirmAndDeleteVideo(videoId);}">Delete video</button>
+                    <button class="btn btn-primary" @onclick="async () => await vm.OpenEditModal(vm.VideoDetails)">Edit</button>
+                </div>
+                </Authorized>
+            </AuthorizeView> *@
+        </div>
+        
+
+        @* <AuthorizeView Roles="1">
+            <Authorized>
+                <hr />
+                <div class="p-3">
+                    <div class="d-flex flex-column flex-xxl-row ">
+                        <div class="p-3">
+                            <input class="form-control border-dark-subtle mb-3" type="email" @bind="@vm.selectedUserEmail" placeholder="Email" />
+                            <button class="btn btn-success w-100" @onclick="async () => {await vm.AddLikeForUser(); await vm.LoadLikes(); StateHasChanged();}">Add Like for User</button>
+                            <p class="p-3">@vm.addLikeAsAdminText</p>
+                        </div>
+                        <div class="flex-fill p-3">
+                            <button class="btn btn-link dropdown-button justify-content-center w-100" @onclick="() => {vm.ToggleCollapse(); vm.LoadLikes(); StateHasChanged();}">Show Likers</button> <!-- this should be redone in the future since this will slow everything down eventually -->
+                            <div class="overflow-y-scroll p-3 border-black border-1" style="min-height:200px; max-height: 200px;">
+                                <table class="w-100">
+                                    @if (vm.Likers != null && vm.showLikers)
+                                    {
+                                        @foreach (var liker in vm.Likers)
+                                        {
+                                            <tr class="justify-content-center">
+                                                <td><p>@liker.Email</p></td>
+                                                <button class="btn btn-danger w-100" @onclick="async ()=>{await vm.RemoveLike(liker.UserId); await vm.LoadLikes(); StateHasChanged();}">Remove Like</button>
+                                            </tr>
+                                        }
+                                    }
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </Authorized>
+        </AuthorizeView> *@
+    </div>
+
+    <div class="bg-body col-12 col-xxl-4 m-xxl-3">
+        <div class="p-2">
+            <h4>Comments</h4>
+        </div>
+
+        @* <AuthorizeView>
+            <Authorized>
+                <div class="card mb-3">
+                    <textarea class="form-control card-body" @bind="vm.newComment" placeholder="Write a comment..."></textarea>
+                    <button class="btn btn-primary mt-2" @onclick="vm.PostComment">Post Comment</button>
+                </div>
+            </Authorized>
+        </AuthorizeView> *@
+
+        @* <table class="card">
+            @foreach (var comment in vm.comments)
+            {
+                <tr class="card-body d-flex align-items-center">
+                    <td class="text-truncate"><strong>@comment.User.Email:</strong></td>
+                    <td class="flex-grow-1 mx-3">@comment.Content</td>
+                    <AuthorizeView Roles="1">
+                        <Authorized>
+                            <td class="flex-shrink-0 ms-auto">
+                                <button class="btn btn-danger" @onclick="async () => {await vm.DeleteComment(comment.Id); StateHasChanged();}">Delete</button>
+                            </td>
+                        </Authorized>
+                    </AuthorizeView>
+                </tr>
+            }
+        </table> *@
+    </div>
+
+</div>
+
+@* @if (vm.IsEditModalOpen)
+{
+    <div class="modal fade show d-block" tabindex="-1" role="dialog" style="background-color: rgba(0,0,0,0.5);">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Update Video Metadata</h5>
+                    <button type="button" class="btn-close" aria-label="Close" @onclick="vm.CloseModal"></button>
+                </div>
+                <div class="modal-body">
+                    <label>Title:</label>
+                    <input @bind="vm.EditTitle" class="form-control" />
+
+                    <label>Description:</label>
+                    <input @bind="vm.EditDescription" class="form-control" />
+
+                    <label style="font-weight: bold; margin-bottom: 5px;">Genre:</label>
+                    <InputSelect style="padding: 8px; border-radius: 5px; border: 1px solid #ccc;" @bind-Value="vm.EditGenreId">
+                        <option value="">-- Select Genre --</option>
+                        @foreach (var genre in vm.Genres)
+                        {
+                            <option value="@genre.Id">@genre.Name</option>
+                        }
+                    </InputSelect>
+
+                    <button class="btn btn-primary mt-3" @onclick="vm.UpdateVideoMetadata">Save</button>
+
+                    @if (vm.EditMessage != null)
+                    {
+                        <p class="mt-2 text-success">@vm.EditMessage</p>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+} *@
+

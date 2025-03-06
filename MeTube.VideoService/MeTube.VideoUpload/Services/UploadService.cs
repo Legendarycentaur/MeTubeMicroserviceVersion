@@ -24,7 +24,11 @@ public class UploadService : IUploadService
     public string? Description {get;set;} = null;
     public string? Title {get;set;} = null;
 
-    public UploadService(){}
+    private HttpClient _httpClient;
+
+    public UploadService(HttpClient httpClient){
+        _httpClient = httpClient;
+    }
 
 /// <summary>
 /// Used to Upload files to the server Request The request needs parameters "UserId" "GenreId" "Description" "Title" and the files to be uploaded in one stream. 
@@ -70,7 +74,11 @@ public class UploadService : IUploadService
             }
 
     }
-
+/// <summary>
+/// Used to save file or send over to azureblobstorage api
+/// </summary>
+/// <param name="filesection"></param>
+/// <returns></returns>
     private async Task<long> SaveFile(FileMultipartSection filesection)
         {
             var extention  = Path.GetExtension(filesection.FileName).ToLower();
@@ -92,13 +100,12 @@ public class UploadService : IUploadService
                 return 0;
             }
 
-            //////////////////////////////////////////////this will have to change for blob storage upload. //////////////////////////////////////////////
-            Directory.CreateDirectory(directoryName);
-            var filepath = Path.Combine(directoryName, filesection.FileName);
-            await using var stream  = new FileStream(filepath, FileMode.Create, FileAccess.Write, FileShare.Read, 1024);
-            await filesection.FileStream.CopyToAsync(stream);
+            MultipartFormDataContent content = new MultipartFormDataContent();
+            content.Add(new StreamContent(filesection.FileStream), "file", filesection.FileName);
+            
+            var result = await _httpClient.PostAsync(Environment.GetEnvironmentVariable("AZURE_API"), content);
 
-            filepaths.Add(Path.Combine(Directory.GetCurrentDirectory(), directoryName, filesection.FileName));
+            filepaths.Add(result.Content.ReadAsStringAsync().Result);
             return filesection.FileStream.Length;
         }
 }

@@ -25,22 +25,27 @@ public class Program
         builder.Services.AddControllers();
         builder.Services.AddEndpointsApiExplorer(); 
         builder.Services.AddOpenApi();
-        // var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+        var connectionString = Environment.GetEnvironmentVariable("DB_CONNECTION_STRING") ?? builder.Configuration.GetConnectionString("DefaultConnection");
 
-        builder.Services.AddDbContext<ApplicationDbContext>(options=> options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+        builder.Services.AddDbContext<ApplicationDbContext>(options=> options.UseSqlServer(connectionString));
 
         builder.WebHost.ConfigureKestrel(options => {
             options.Limits.MaxRequestBodySize = long.MaxValue;
         });
 
-       
+        builder.Services.AddHttpClient("API", options => {options.BaseAddress = new Uri(Environment.GetEnvironmentVariable("AZURE_API") ?? "http://host.docker.internal:5000/api/"); options.Timeout = TimeSpan.FromMinutes(2); options.MaxResponseContentBufferSize = int.MaxValue;});
+
         builder.Services.AddScoped<IUploadService,UploadService>();
+        builder.Services.AddScoped<IStreamingService,StreamingService>();
         builder.Services.AddAutoMapper(typeof(Program));
         
         var app = builder.Build();
-
+        // app.UseHttpsRedirection();
         app.MapControllers();
-        app.Run();
+
+        string VIDEOSERVICE_PORT = Environment.GetEnvironmentVariable("VIDEOSERVICE_PORT") ?? "5001";
+        Console.WriteLine($"VideoService online and listening on port {VIDEOSERVICE_PORT}.");
+        app.Run($"http://*:{VIDEOSERVICE_PORT}");
     }
 }
 
