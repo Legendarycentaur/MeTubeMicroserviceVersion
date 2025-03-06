@@ -1,0 +1,6 @@
+@MeTube.CommentsService_HostAddress = http://localhost:5043
+
+GET {{MeTube.CommentsService_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

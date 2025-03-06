@@ -14,7 +14,7 @@ builder.Services.AddAzureClients(clientBuilder =>
             
 builder.WebHost.ConfigureKestrel(options => {
             options.Limits.MaxRequestBodySize = long.MaxValue;
-        });
+});
 
 var app = builder.Build();
 
@@ -28,6 +28,6 @@ if (app.Environment.IsDevelopment())
 
 app.MapControllers();
 
-string port = Environment.GetEnvironmentVariable("AZURESERVICE_PORT") ?? "80";
+string port = Environment.GetEnvironmentVariable("AZURESERVICE_PORT") ?? "5003";
 app.Run($"http://*:{port}");
 

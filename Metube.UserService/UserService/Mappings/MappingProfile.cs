@@ -8,7 +8,8 @@ public class MappingProfile : Profile
 {
     public MappingProfile()
     {
-        CreateMap<User, UserIdentiferDTO>().ReverseMap();
+        CreateMap<User, UserIdentiferDTO>()
+        .ForMember(dest => dest.Role, opt => opt.MapFrom(src => src.Role.Title)).ReverseMap();
         CreateMap<User, BasicUserDTO>().ReverseMap();
         CreateMap<User, CreateUserDTO>().ReverseMap();
     }

@@ -1,0 +1,51 @@
+* {
+    
+}
+
+.history-item {
+    padding: 20px 0;
+    border-bottom: 1px solid #ddd;
+    margin: 0 auto;
+    max-width: 1200px;
+    justify-content: space-between;
+    transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+}
+
+.col-md-3 {
+    padding-left: 0;
+}
+
+.more-container {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    align-self: flex-start;
+    padding-top: 10px;
+    width: auto;
+    align-items: center;
+    gap: 25px;
+}
+
+.page-title {
+    display: flex;
+    align-items: center;
+    padding-top: 15px;
+    padding-bottom: 15px;
+    margin: 0 auto;
+    max-width: 1200px;
+    padding-left: 0;
+    border-bottom: 1px solid #ddd;
+}
+
+    .page-title h1 {
+        font-weight: bold;
+    }
+
+#deleteIcon {
+    width: 20px;
+    height: auto;
+}
+
+.fade-out {
+    opacity: 0;
+}

@@ -19,16 +19,17 @@ namespace MeTube.VideoUpload.Controllers
     {
         IUploadService _uploadService;
         ApplicationDbContext _context;
-
+        IStreamingService _streamingService;
         private IMapper _mapper;
 
         private int from = 1;
         private int to = 10;
-        public VideoUploadController(IUploadService uploadService, ApplicationDbContext context, IMapper mapper)
+        public VideoUploadController(IUploadService uploadService, ApplicationDbContext context, IMapper mapper, IStreamingService streamingService)
         {
             _uploadService = uploadService;
             _context = context;
             _mapper = mapper;
+            _streamingService = streamingService;
         }
 
         [HttpGet]
@@ -99,27 +100,38 @@ namespace MeTube.VideoUpload.Controllers
 
 
         //Will have to change for streaming probably
-        [HttpGet("{id}")]
-        public async Task<ActionResult> GetVideo(int id)
-        {
-            var video = await _context.Videos.FindAsync(id);
-            if (video is null)
-            {
-                return NotFound("Video not found");
-            }
-            return Ok(_mapper.Map<VideoDataDTO>(video));
-        }
-
+        // [HttpGet("{id}")]
+        // public async Task<ActionResult> GetVideo(int id)
+        // {
+        //     var video = await _context.Videos.FindAsync(id);
+        //     if (video is null)
+        //     {
+        //         return NotFound("Video not found");
+        //     }
+        //     return Ok(_mapper.Map<VideoDataDTO>(video));
+        // }
+/// <summary>
+/// Used for getting a video stream. 
+/// </summary>
+/// <param name="id"></param>
+/// <returns>Stream</returns>
         [HttpGet("stream/{id}")]
-        public async Task<ActionResult> GetVideoStream(int id)
+        public async Task<IResult> GetVideoStream(int id)
         {
-
             var video = await _context.Videos.FindAsync(id);
+            Console.WriteLine(video);
             if (video is null)
             {
-                return NotFound("Video not found");
+                return Results.NotFound("Video Specified Not found");
             }
-            return Ok(video);
+            Stream videoStream = await _streamingService.stream(video.VideoPath);
+            Console.WriteLine(videoStream.CanRead);
+            if(videoStream is null)
+            {
+                return Results.NotFound("Video not found");
+            }
+            return Results.Stream(videoStream, "video/mp4", enableRangeProcessing: true);
+            
         }
         /// <summary>
         /// Used to get all videos from the database maybe within a span of specified values (NOT TESTABLE YET)
@@ -172,7 +184,8 @@ namespace MeTube.VideoUpload.Controllers
             {
                 return NotFound("No videos found");
             }
-            return Ok(_mapper.Map<List<VideoDataDTO>>(videos));
+            return Ok(videos);
+            // return Ok(_mapper.Map<List<VideoDataDTO>>(videos));
         }
 /// <summary>
 /// Used to delete a video from the database (NOT TESTABLE YET)

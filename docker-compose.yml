@@ -1,6 +1,7 @@
 
 services:
 
+#Genre Service
   metube-genreservice:
     build:
       context: .
@@ -10,12 +11,38 @@ services:
     depends_on:
       - genresqlserver
     environment:
-      - DefaultConnection=${DB_CONNECTION_STRING}
+      - DefaultConnection=${DB_CONNECTION_STRING_GENRE}
     env_file:
-      - genre.env
 
-  #User Service 
+      - .env
+#History Service
+  metube-historyservice:
+    build:
+      context: .
+      dockerfile: MeTube.HistoryService/HistoryService/Dockerfile
+    ports:
+      - "5005:5005"
+    depends_on:
+      - historysqlserver
+    environment:
+      - DefaultConnection=${DB_CONNECTION_STRING_HISTORY}
+    env_file:
+      - .env
+    
+#Authentication Service 
+  metube-authenticationservice:
+    build:
+      context: .
+      dockerfile: MeTube.AuthenticationService/AuthenticationService/Dockerfile
+    ports:
+      - "5006:5006"
+    depends_on:
+      - usersqlserver
+    environment:
+      - USER_API=http://host.docker.internal:5000/api/users
+      - Auth_Port=5006
 
+#User Service 
   metube-userservice:
     build:
       context: .
@@ -27,11 +54,12 @@ services:
       - usersqlserver
     environment:
       - User_Port=5004
-      - DefaultConnection=${DB_CONNECTION_STRING}
+      - DefaultConnection=${DB_CONNECTION_STRING_USER}
       - RabbitMQ__Host=rabbitmq 
     env_file:
       - .env
-  #Video Service
+
+#Video Service
   metube-videoservice:
     build:
       context: .
@@ -40,15 +68,18 @@ services:
       - 5001:5001
     depends_on:
       - rabbitmq
-      - usersqlserver
+      - metube-azureservice
+      - videosqlserver
     environment:
-      - AZURE_API=http://host.docker.internal:5003/azure
+      - AZURE_API=http://metube-apigateway:5000/
       - VIDEOSERVICE_PORT=5001
-      - DefaultConnection=${DB_CONNECTION_STRING}
-      - RabbitMQ__Host=rabbitmq '
+      - DefaultConnection_VIDEO=${DB_CONNECTION_STRING_VIDEO}
+      - RabbitMQ__Host=rabbitmq
     env_file:
-      - video.env
+      - .env
 
+      
+#Azure Service
   metube-azureservice:
     build:
       context: .
@@ -60,19 +91,24 @@ services:
       - rabbitmq
     environment:
       - AZURESERVICE_PORT=5003
-      - DefaultConnection=${DB_CONNECTION_STRING}
       - RabbitMQ__Host=rabbitmq 
     env_file:
       - azure.env
-    
-    
-  azurite:
-    image: mcr.microsoft.com/azure-storage/azurite
+#Web Page
+  metube-webpage:
+    build:
+      context: .
+      dockerfile: MeTube.WebPage/Dockerfile
     ports:
-      - "10000:10000"
-      - "10001:10001"
-      - "10002:10002"
-    
+      - 5114:5114
+    depends_on:
+      - azurite
+      - rabbitmq
+      - metube-apigateway
+    environment:
+      - WEBPAGE_PORT=5114
+      - VIDEO_API_URL=http://172.30.80.1:5000/api/videos
+      - RabbitMQ__Host=rabbitmq
 
 #API Gateway Service
   metube-apigateway:
@@ -84,10 +120,30 @@ services:
     depends_on:
       - metube-userservice
       - metube-videoservice
+      - metube-commentsservice
+      - metube-authenticationservice
+      - metube-genreservice
     environment:
       - User_Port=5000
-  #Rabbit Service
 
+#Comments Service 
+  metube-commentsservice:
+    build:
+      context: .
+      dockerfile: Metube.CommentsService/CommentsService/Dockerfile
+    ports:
+      - "5007:5007"
+    depends_on:
+      - rabbitmq
+      - commentsqlserver
+    environment:
+      - COMMENTSSERVICE_PORT=5007
+      - DefaultConnection=${DB_CONNECTION_STRING_COMMENT}
+      - RabbitMQ__Host=rabbitmq 
+    env_file:
+      - .env
+
+  #Rabbit Service
   rabbitmq:
     image: rabbitmq:4-management
     ports:
@@ -103,12 +159,54 @@ services:
       SA_PASSWORD: "${DB_PASSWORD}"
       ACCEPT_EULA: "Y"
     ports:
-      - "1433:1433"
+      - "4999:1433"
 
+#SQL Server for Genres
   genresqlserver:
     image: "mcr.microsoft.com/mssql/server"
     environment:
-      - ACCEPT_EULA=Y
-      - SA_PASSWORD=YourStrong!Passw0rd
+      ACCEPT_EULA: "Y"
+      SA_PASSWORD: "${DB_PASSWORD}"
     ports:
       - "4998:1433"
+    env_file:
+      - .env
+
+#SQL Server for History
+  historysqlserver:
+    image: "mcr.microsoft.com/mssql/server"
+    environment:
+      ACCEPT_EULA: "Y"
+      SA_PASSWORD: "${DB_PASSWORD}"
+    ports:
+      - "4997:1433"
+    env_file:
+      - .env
+#SQL Server for Videos
+  videosqlserver:
+    image: "mcr.microsoft.com/mssql/server"
+    environment:
+      SA_PASSWORD: "${DB_PASSWORD}"
+      ACCEPT_EULA: "Y"
+    ports:
+      - "1432:1433"
+    env_file:
+      - .env
+
+      #SQL Server for Videos
+  commentsqlserver:
+    image: "mcr.microsoft.com/mssql/server"
+    environment:
+      SA_PASSWORD: "${DB_PASSWORD}"
+      ACCEPT_EULA: "Y"
+    ports:
+      - "4996:1433"
+    env_file:
+      - .env
+  #Azurite Service
+  azurite:
+    image: mcr.microsoft.com/azure-storage/azurite
+    ports:
+      - "10000:10000"
+      - "10001:10001"
+      - "10002:10002"

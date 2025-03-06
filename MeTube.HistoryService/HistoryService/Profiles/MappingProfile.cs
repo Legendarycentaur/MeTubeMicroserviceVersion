@@ -1,9 +1,9 @@
 using AutoMapper;
 using HistoryService.Entities;
 
-namespace HistoryService.Profiles
+namespace MeTube.HistoryService.Profiles
 {
-    public class MappingProfile : Profile
+    public class MappingProfile : AutoMapper.Profile
     {
         public MappingProfile()
         {
@@ -11,3 +11,4 @@ namespace HistoryService.Profiles
         }
     }
 }
+

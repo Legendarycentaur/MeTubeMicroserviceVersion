@@ -19,13 +19,13 @@ public class RabbitPublisher
             Password = "guest"  // Default password
         };
     }
-    public async Task PublishMessage<T>(T message)
+    public async Task PublishMessage<T>(string queue, T message)
     {
         using (var connection = await _factory.CreateConnectionAsync())
         using (var channel = await connection.CreateChannelAsync())
         {
 
-            string queueName = "deleted_users_queue";
+            string queueName = $"{queue}_users_queue";
 
             await channel.ExchangeDeclareAsync(exchange: "logs", type: ExchangeType.Fanout);
 

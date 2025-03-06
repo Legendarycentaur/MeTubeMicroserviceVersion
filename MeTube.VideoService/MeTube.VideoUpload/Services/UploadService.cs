@@ -26,8 +26,8 @@ public class UploadService : IUploadService
 
     private HttpClient _httpClient;
 
-    public UploadService(HttpClient httpClient){
-        _httpClient = httpClient;
+    public UploadService(IHttpClientFactory httpClientFactory){
+        _httpClient = httpClientFactory.CreateClient("API");
     }
 
 /// <summary>
@@ -100,14 +100,10 @@ public class UploadService : IUploadService
                 return 0;
             }
 
-            //////////////////////////////////////////////this will have to change for blob storage upload. //////////////////////////////////////////////
-            Directory.CreateDirectory(directoryName);
-            var filepath = Path.Combine(directoryName, filesection.FileName);
             MultipartFormDataContent content = new MultipartFormDataContent();
             content.Add(new StreamContent(filesection.FileStream), "file", filesection.FileName);
             
-            Console.WriteLine(Environment.GetEnvironmentVariable("AZURE_API"));
-            var result = await _httpClient.PostAsync(Environment.GetEnvironmentVariable("AZURE_API"), content);
+            var result = await _httpClient.PostAsync(Environment.GetEnvironmentVariable("AZURE_API")+"api/azure", content);
 
             filepaths.Add(result.Content.ReadAsStringAsync().Result);
             return filesection.FileStream.Length;
