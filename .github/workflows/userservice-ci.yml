@@ -23,3 +23,7 @@ jobs:
           cd Metube.UserService
           docker login -u noelstark -p ${{secrets.DOCKER_HUB_TOKEN}}
           docker-compose -f docker-compose-user.yml up --build -d
+      - name: Publish Image to Hub
+        run: |
+          cd Metube.UserService
+          docker-compose -f docker-compose-user.yml push
