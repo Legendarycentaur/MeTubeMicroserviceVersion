@@ -34,8 +34,12 @@ builder.Services.AddScoped<AuthenticationStateProvider>(provider => provider.Get
 
 //ViewModels
 builder.Services.AddScoped<VideoVM>();
+
+builder.Services.AddScoped<UploadVM>();
+
 builder.Services.AddScoped<UserManagementVM>();
 builder.Services.AddScoped<LoginVM>();
+
 
 var app = builder.Build();
 

@@ -1,0 +1,61 @@
+@rendermode InteractiveServer
+@using System.Security.Claims
+@using MeTube.Web.ViewModels
+@page "/upload"
+@inject UploadVM ViewModel
+
+        <div style="max-width: 500px; margin: auto; padding: 20px; background: #f9f9f9; border-radius: 10px; box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);">
+            <h3 style="text-align: center;">Upload Video</h3>
+
+            @if (!string.IsNullOrEmpty(ViewModel.UploadMessage))
+            {
+                <p style="color: @(ViewModel.IsUploadSuccess ? "green" : "red"); text-align: center;">
+                    @ViewModel.UploadMessage
+                </p>
+            }
+
+            <div style="margin-bottom: 15px; display: flex; flex-direction: column;">
+                <label style="font-weight: bold; margin-bottom: 5px;">Title:</label>
+                <InputText style="padding: 8px; border-radius: 5px; border: 1px solid #ccc;" @bind-Value="ViewModel.Title" />
+            </div>
+
+            <div style="margin-bottom: 15px; display: flex; flex-direction: column;">
+                <label style="font-weight: bold; margin-bottom: 5px;">Description:</label>
+                <InputTextArea style="padding: 8px; border-radius: 5px; border: 1px solid #ccc;" @bind-Value="ViewModel.Description" />
+            </div>
+
+            <div style="margin-bottom: 15px; display: flex; flex-direction: column;">
+                <label style="font-weight: bold; margin-bottom: 5px;">Genre:</label>
+                <InputSelect style="padding: 8px; border-radius: 5px; border: 1px solid #ccc;" @bind-Value="ViewModel.GenreId">
+                    <option value="">-- Select Genre --</option>
+                    @foreach (var genre in ViewModel.Genres)
+                    {
+                        <option value="@genre.Id">@genre.Name</option>
+                    }
+                </InputSelect>
+            </div>
+
+            <div style="margin-bottom: 15px; display: flex; flex-direction: column;">
+                <label style="font-weight: bold; margin-bottom: 5px;">Video File:</label>
+                <InputFile style="padding: 8px; border-radius: 5px; border: 1px solid #ccc;" OnChange="@((e) => ViewModel.HandleVideoFileSelected(e))" accept=".mp4" />
+                @if (!string.IsNullOrEmpty(ViewModel.VideoFileName))
+                {
+                    <p style="font-size: 14px; color: #333; margin-top: 5px;">Selected: @ViewModel.VideoFileName</p>
+                }
+            </div>
+
+            <div style="margin-bottom: 15px; display: flex; flex-direction: column;">
+                <label style="font-weight: bold; margin-bottom: 5px;">Image file:</label>
+                <InputFile style="padding: 8px; border-radius: 5px; border: 1px solid #ccc;" OnChange="@((e) => ViewModel.HandleImageFileSelected(e))" accept=".png" />
+                @if (!string.IsNullOrEmpty(ViewModel.ImageFileName))
+                {
+                    <p style="font-size: 14px; color: #333; margin-top: 5px;">Selected: @ViewModel.ImageFileName</p>
+                }
+            </div>
+
+            <button style="background-color: purple; color: white; padding: 10px 15px; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; transition: background 0.3s;"
+                    @onclick="ViewModel.UploadVideo"
+                    disabled="@(!ViewModel.IsFormValid)">
+                Upload Video
+            </button>
+        </div>

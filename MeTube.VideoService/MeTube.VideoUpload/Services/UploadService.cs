@@ -54,17 +54,17 @@ public class UploadService : IUploadService
                 else
                 {
                     var OtherContent = section.AsFormDataSection();
-                    switch(OtherContent.Name){
-                        case "UserId":
+                    switch(OtherContent.Name.ToLower()){
+                        case "userid":
                             UserId = int.Parse(OtherContent.GetValueAsync().Result.ToString());
                             break;
-                        case "GenreId":
+                        case "genreid":
                             GenreId = int.Parse(OtherContent.GetValueAsync().Result.ToString());
                             break;
-                        case "Description":
+                        case "description":
                             Description = OtherContent.GetValueAsync().Result.ToString();
                             break;
-                        case "Title":
+                        case "title":
                             Title = OtherContent.GetValueAsync().Result.ToString();
                             break;
                     }
