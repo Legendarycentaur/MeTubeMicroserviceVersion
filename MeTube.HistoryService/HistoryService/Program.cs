@@ -7,6 +7,7 @@ var builder = WebApplication.CreateBuilder(args);
 // Get connection string from environment variable or appsettings.json
 var connectionString = Environment.GetEnvironmentVariable("DefaultConnection")
     ?? builder.Configuration.GetConnectionString("DefaultConnection");
+Console.WriteLine($"Connection string: {connectionString}");
 
 builder.Services.AddDbContext<HistoryDbContext>(options =>
     options.UseSqlServer(connectionString));

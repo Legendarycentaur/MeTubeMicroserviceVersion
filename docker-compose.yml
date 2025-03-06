@@ -24,10 +24,9 @@ services:
     depends_on:
       - historysqlserver
     environment:
-      - ASPNETCORE_ENVIRONMENT=Production
-      - DefaultConnection=${DB_CONNECTION_STRING}
+      - DefaultConnection=${DB_CONNECTION_STRINGW}
     env_file:
-      - history.env
+      - .env
 
 
   #User Service 
