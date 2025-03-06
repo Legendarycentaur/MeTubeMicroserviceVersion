@@ -2,7 +2,7 @@ FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
 
 WORKDIR /app
 EXPOSE 80
-COPY MeTube.CommentsService ./
+COPY MeTube.CommentsService/CommentsService ./
 
 RUN dotnet publish -c Release -o out
 # Use the ASP.NET runtime image
