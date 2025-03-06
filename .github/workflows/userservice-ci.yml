@@ -9,7 +9,7 @@ jobs:
       - name: checkout
         uses: actions/checkout@v4
       - name: build images
-        run: docker build ./Metube.UserService/ -t noelstark/metubemicroserviceversion-metube-userservice:latest
+        run: docker build ./Metube.UserService/UserService -t noelstark/metubemicroserviceversion-metube-userservice:latest
           
       - name: Login & Push Image to DockerHub
         run: |
