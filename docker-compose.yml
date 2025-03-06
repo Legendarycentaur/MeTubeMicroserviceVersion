@@ -1,6 +1,7 @@
 
 services:
 
+#Genre Service
   metube-genreservice:
     build:
       context: .
@@ -24,11 +25,11 @@ services:
     depends_on:
       - historysqlserver
     environment:
-      - DefaultConnection=${DB_CONNECTION_STRINGW}
+      - DefaultConnection=${DB_CONNECTION_STRING_HISTORY}
     env_file:
       - .env
     
-  #Authentication Service 
+#Authentication Service 
   metube-authenticationservice:
     build:
       context: .
@@ -41,7 +42,7 @@ services:
       - USER_API=http://host.docker.internal:5000/api/users
       - Auth_Port=5006
 
-  #User Service 
+#User Service 
   metube-userservice:
     build:
       context: .
@@ -58,7 +59,7 @@ services:
     env_file:
       - .env
 
-  #Video Service
+#Video Service
   metube-videoservice:
     build:
       context: .
@@ -78,7 +79,7 @@ services:
       - .env
 
       
-
+#Azure Service
   metube-azureservice:
     build:
       context: .
@@ -90,11 +91,10 @@ services:
       - rabbitmq
     environment:
       - AZURESERVICE_PORT=5003
-      - DefaultConnection=${DB_CONNECTION_STRING}
       - RabbitMQ__Host=rabbitmq 
     env_file:
       - azure.env
-
+#Web Page
   metube-webpage:
     build:
       context: .
@@ -108,7 +108,6 @@ services:
     environment:
       - WEBPAGE_PORT=5114
       - VIDEO_API_URL=http://172.30.80.1:5000/api/videos
-      - DefaultConnection=${DB_CONNECTION_STRING}
       - RabbitMQ__Host=rabbitmq
 
 #API Gateway Service
@@ -127,20 +126,19 @@ services:
     environment:
       - User_Port=5000
 
-
-      #Comments Service 
+#Comments Service 
   metube-commentsservice:
     build:
       context: .
       dockerfile: Metube.CommentsService/CommentsService/Dockerfile
     ports:
-      - "5005:5005"
+      - "5007:5007"
     depends_on:
       - rabbitmq
-      - usersqlserver
+      - commentsqlserver
     environment:
-      - COMMENTSSERVICE_PORT=5005
-      - DefaultConnection=${DB_CONNECTION_STRING}
+      - COMMENTSSERVICE_PORT=5007
+      - DefaultConnection=${DB_CONNECTION_STRING_COMMENT}
       - RabbitMQ__Host=rabbitmq 
     env_file:
       - .env
@@ -158,33 +156,51 @@ services:
   usersqlserver:
     image: "mcr.microsoft.com/mssql/server"
     environment:
-      SA_PASSWORD: YourStrong!Passw0rd
+      SA_PASSWORD: "${DB_PASSWORD}"
       ACCEPT_EULA: "Y"
     ports:
       - "4999:1433"
 
+#SQL Server for Genres
   genresqlserver:
     image: "mcr.microsoft.com/mssql/server"
     environment:
-      - ACCEPT_EULA=Y
-      - SA_PASSWORD=YourStrong!Passw0rd
+      ACCEPT_EULA: "Y"
+      SA_PASSWORD: "${DB_PASSWORD}"
     ports:
       - "4998:1433"
+    env_file:
+      - .env
 
+#SQL Server for History
   historysqlserver:
     image: "mcr.microsoft.com/mssql/server"
     environment:
-      - ACCEPT_EULA=Y
-      - SA_PASSWORD=YourStrong!Passw0rd
+      ACCEPT_EULA: "Y"
+      SA_PASSWORD: "${DB_PASSWORD}"
     ports:
       - "4997:1433"
+    env_file:
+      - .env
+#SQL Server for Videos
   videosqlserver:
     image: "mcr.microsoft.com/mssql/server"
     environment:
-      SA_PASSWORD: "${DB_PASSWORD_Video}"
+      SA_PASSWORD: "${DB_PASSWORD}"
       ACCEPT_EULA: "Y"
     ports:
       - "1432:1433"
+    env_file:
+      - .env
+
+      #SQL Server for Videos
+  commentsqlserver:
+    image: "mcr.microsoft.com/mssql/server"
+    environment:
+      SA_PASSWORD: "${DB_PASSWORD}"
+      ACCEPT_EULA: "Y"
+    ports:
+      - "4996:1433"
     env_file:
       - .env
   #Azurite Service
