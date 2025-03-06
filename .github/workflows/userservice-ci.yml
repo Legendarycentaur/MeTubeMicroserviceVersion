@@ -10,13 +10,15 @@ jobs:
         uses: actions/checkout@v4
       - name: build images
         uses: docker/setup-buildx-action@v3
+        with:
+          name: noelstark/metube
+          username: noelstark
+          password: ${{ secrets.DOCKER_HUB_TOKEN }}
       - name: Install Docker Compose
         run: |
           sudo apt-get update
           sudo apt-get install -y docker-compose
       - name: Login to DockerHub
         run: |
-          cd Metube.UserService
-          ls
           docker login -u noelstark -p ${{secrets.DOCKER_HUB_TOKEN}}
           docker-compose -f docker-compose-user.yml up --build -d
