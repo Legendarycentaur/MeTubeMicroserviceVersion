@@ -20,5 +20,6 @@ jobs:
           sudo apt-get install -y docker-compose
       - name: Login to DockerHub
         run: |
+          cd Metube.UserService
           docker login -u noelstark -p ${{secrets.DOCKER_HUB_TOKEN}}
           docker-compose -f docker-compose-user.yml up --build -d
