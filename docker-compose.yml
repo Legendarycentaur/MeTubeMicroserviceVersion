@@ -27,7 +27,6 @@ services:
       - Auth_Port=5006
 
   #User Service 
-
   metube-userservice:
     build:
       context: .
@@ -52,15 +51,15 @@ services:
       - 5001:5001
     depends_on:
       - rabbitmq
-      - usersqlserver
       - metube-azureservice
+      - videosqlserver
     environment:
       - AZURE_API=http://metube-apigateway:5000/
       - VIDEOSERVICE_PORT=5001
-      - DefaultConnection=${DB_CONNECTION_STRING}
-      - RabbitMQ__Host=rabbitmq '
+      - DefaultConnection_VIDEO=${DB_CONNECTION_STRING_VIDEO}
+      - RabbitMQ__Host=rabbitmq
     env_file:
-      - video.env
+      - .env
 
   metube-azureservice:
     build:
@@ -93,15 +92,6 @@ services:
       - VIDEO_API_URL=http://172.30.80.1:5000/api/videos
       - DefaultConnection=${DB_CONNECTION_STRING}
       - RabbitMQ__Host=rabbitmq
-    
-    
-  azurite:
-    image: mcr.microsoft.com/azure-storage/azurite
-    ports:
-      - "10000:10000"
-      - "10001:10001"
-      - "10002:10002"
-    
 
 #API Gateway Service
   metube-apigateway:
@@ -113,10 +103,31 @@ services:
     depends_on:
       - metube-userservice
       - metube-videoservice
+      - metube-commentsservice
+      - metube-authenticationservice
+      - metube-genreservice
     environment:
       - User_Port=5000
-  #Rabbit Service
 
+
+      #Comments Service 
+  metube-commentsservice:
+    build:
+      context: .
+      dockerfile: Metube.CommentsService/CommentsService/Dockerfile
+    ports:
+      - "5005:5005"
+    depends_on:
+      - rabbitmq
+      - usersqlserver
+    environment:
+      - COMMENTSSERVICE_PORT=5005
+      - DefaultConnection=${DB_CONNECTION_STRING}
+      - RabbitMQ__Host=rabbitmq 
+    env_file:
+      - .env
+
+  #Rabbit Service
   rabbitmq:
     image: rabbitmq:4-management
     ports:
@@ -141,3 +152,20 @@ services:
       - SA_PASSWORD=YourStrong!Passw0rd
     ports:
       - "4998:1433"
+
+  videosqlserver:
+    image: "mcr.microsoft.com/mssql/server"
+    environment:
+      SA_PASSWORD: "${DB_PASSWORD_Video}"
+      ACCEPT_EULA: "Y"
+    ports:
+      - "1432:1433"
+    env_file:
+      - .env
+  #Azurite Service
+  azurite:
+    image: mcr.microsoft.com/azure-storage/azurite
+    ports:
+      - "10000:10000"
+      - "10001:10001"
+      - "10002:10002"
