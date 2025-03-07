@@ -22,8 +22,8 @@ jobs:
       - name: Build and push Docker image
         run: |
           cd Metube.UserService
-          docker build -t noelstark/metube-user-service:${{ github.sha }} .
-          docker push noelstark/metube-user-service:${{ github.sha }}
+          docker build -t noelstark/metube-user-service:latest
+          docker push noelstark/metube-user-service:latest
 
   deploy-to-kubernetes:
     runs-on: ubuntu-latest
