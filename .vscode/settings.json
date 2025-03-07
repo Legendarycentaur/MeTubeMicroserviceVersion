@@ -1,3 +1,6 @@
 {
-    "dotnet.defaultSolution": "MeTube.sln"
+    "dotnet.defaultSolution": "MeTube.sln",
+    "yaml.schemas": {
+        "kubernetes://schema/v1%40service": "file:///c%3A/Users/noelk/source/repos/MeTubeMicroserviceVersion/Metube.UserService/UserService/manifest.yml"
+    }
 }

@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: userservice
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: userservice
+  template:
+    metadata:
+      labels:
+        app: userservice
+    spec:
+      containers: 
+      - name: userservice
+        image: noelstark/metubemicroserviceversion-metube-userservice:latest
+        imagePullPolicy: Never
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+          limits:
+            cpu: 500m
+            memory: 2Gi
+        env:
+        - name: DefaultConnection
+          valueFrom:
+            secretKeyRef:
+              name: userservice-secret
+              key: DB_CONNECTION_STRING_USER
+            
+        - name: User_Port
+          value: "5004"
+        ports:
+        - containerPort: 5004
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: userservice
+spec:
+  selector:
+    app: userservice
+  type: LoadBalancer
+  ports:
+    - protocol: TCP
+      port: 5004
+      targetPort: 5004
