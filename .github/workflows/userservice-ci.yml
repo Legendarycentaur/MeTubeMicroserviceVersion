@@ -23,8 +23,8 @@ jobs:
         run: |
           cd Metube.UserService
           ls
-          docker build -t noelstark/metubemicroserviceversion-metube-userservice:latest .
-          docker push noelstark/metubemicroserviceversion-metube-userservice:latest .
+          docker build -t noelstark/metubemicroserviceversion-metube-userservice:latest ./UserService
+          docker push noelstark/metubemicroserviceversion-metube-userservice:latest 
 
   deploy-to-kubernetes:
     runs-on: ubuntu-latest
