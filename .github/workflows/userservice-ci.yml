@@ -45,8 +45,7 @@ jobs:
 
       - name: Apply Kubernetes manifests
         run: |
-          kubectl apply -f deployment.yaml
-          kubectl apply -f service.yaml
+          kubectl apply -f manifest.yml
 
       - name: Verify Deployment
         run: |
