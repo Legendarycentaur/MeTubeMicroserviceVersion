@@ -22,8 +22,9 @@ jobs:
       - name: Build and push Docker image
         run: |
           cd Metube.UserService
-          docker build -t noelstark/metube-user-service:latest ./UserService
-          docker push noelstark/metube-user-service:latest ./UserService
+          ls
+          docker build -t noelstark/metubemicroserviceversion-metube-userservice:latest
+          docker push noelstark/metubemicroserviceversion-metube-userservice:latest
 
   deploy-to-kubernetes:
     runs-on: ubuntu-latest
