@@ -1,17 +1,55 @@
-name: Builder and Publish User Image to Docker Hub
-on: 
+name: Build, Push, and Deploy to Kubernetes
+
+on:
   [workflow_dispatch]
 
 jobs:
-  publish_images:
+  build-and-push:
     runs-on: ubuntu-latest
     steps:
-      - name: checkout
+      - name: Checkout code
         uses: actions/checkout@v4
-      - name: build images
-        run: docker build ./Metube.UserService/ -t noelstark/metubemicroserviceversion-metube-userservice:latest
-          
-      - name: Login & Push Image to DockerHub
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Login to Docker Hub
+        uses: docker/login-action@v2
+        with:
+          username: noelstark
+          password: ${{ secrets.DOCKER_HUB_TOKEN }}
+
+      - name: Build and push Docker image
         run: |
-          docker login -u noelstark -p ${{secrets.DOCKER_HUB_TOKEN}}
-          docker push noelstark/metubemicroserviceversion-metube-userservice:latest
+          cd Metube.UserService
+          ls
+          docker build -t noelstark/metubemicroserviceversion-metube-userservice:latest ./UserService
+          docker push noelstark/metubemicroserviceversion-metube-userservice:latest 
+
+  deploy-to-kubernetes:
+    runs-on: ubuntu-latest
+    needs: build-and-push
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up kubectl
+        uses: azure/setup-kubectl@v3
+        with:
+          version: 'v1.28.0'
+
+      - name: Configure Kubernetes credentials
+        run: |
+          echo "${{ secrets.KUBE_CONFIG }}" | base64 -d > kubeconfig.yaml
+          export KUBECONFIG=$(pwd)/kubeconfig.yaml
+
+      - name: Apply Kubernetes manifests
+        run: |
+          export KUBECONFIG=$(pwd)/kubeconfig.yaml
+          kubectl apply -f manifest.yml
+
+      - name: Verify Deployment
+        run: |
+          export KUBECONFIG=$(pwd)/kubeconfig.yaml
+          kubectl rollout status deployment/userservice
+          kubectl get service userservice
