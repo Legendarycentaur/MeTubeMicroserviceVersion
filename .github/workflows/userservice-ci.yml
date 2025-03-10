@@ -26,7 +26,7 @@ jobs:
           docker build -t noelstark/metubemicroserviceversion-metube-userservice:latest ./UserService
           docker push noelstark/metubemicroserviceversion-metube-userservice:latest 
 
-  deploy-to-kubernetes:
+  deploy-to-argo:
     runs-on: ubuntu-latest
     needs: build-and-push
     steps:
@@ -42,14 +42,5 @@ jobs:
         run: |
           echo "${{ secrets.KUBE_CONFIG }}" | base64 -d > kubeconfig.yaml
           export KUBECONFIG=$(pwd)/kubeconfig.yaml
-
-      - name: Apply Kubernetes manifests
-        run: |
-          export KUBECONFIG=$(pwd)/kubeconfig.yaml
-          kubectl apply -f manifest.yml
-
-      - name: Verify Deployment
-        run: |
-          export KUBECONFIG=$(pwd)/kubeconfig.yaml
-          kubectl rollout status deployment/userservice
-          kubectl get service userservice
+      - name: Sync with ArgoCD
+        run : argocd app sync userservice
