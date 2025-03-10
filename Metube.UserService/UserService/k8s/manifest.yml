@@ -14,7 +14,7 @@ spec:
     spec:
       containers: 
       - name: userservice
-        image: noelstark/metubemicroserviceversion-metube-userservice:latest
+        image: metubeuserservice-metube-userservice:latest
         imagePullPolicy: Never
         resources:
           requests:
@@ -42,9 +42,8 @@ metadata:
 spec:
   selector:
     app: userservice
-    app.kubernetes.io/name: argocd-server 
   type: LoadBalancer
   ports:
-    - port: 443
-      targetPort: 443
+    - port: 5004
+      targetPort: 5004
     
