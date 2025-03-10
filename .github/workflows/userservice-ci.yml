@@ -50,7 +50,7 @@ jobs:
             sudo chmod +x /usr/local/bin/argocd
       - name: Login to Argo CD
         run: |
-          argocd login argocd-server:443 --username admin --password ${{ secrets.ARGOCD_PASSWORD }} --insecure
+          argocd login 10.101.194.87:443 --username admin --password ${{ secrets.ARGOCD_PASSWORD }} --insecure
       
       - name: Sync with ArgoCD
         run : argocd app sync userservice

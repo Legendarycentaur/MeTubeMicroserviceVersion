@@ -42,9 +42,8 @@ metadata:
 spec:
   selector:
     app: userservice
-    app.kubernetes.io/name: userservice
   type: LoadBalancer
   ports:
-    - port: 443
-      targetPort: 443
+    - port: 5004
+      targetPort: 5004
     
