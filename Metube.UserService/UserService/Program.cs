@@ -19,6 +19,12 @@ builder.Services.AddSingleton<RabbitPublisher>();
 
 var app = builder.Build();
 app.MapControllers();
+
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+    db.Database.Migrate(); // Apply migrations          
+}
 var consumer = new RabbitReciever();
 await consumer.GetRecieverAsync();
 // Configure the HTTP request pipeline.

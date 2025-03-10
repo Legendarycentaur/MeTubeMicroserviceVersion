@@ -48,7 +48,7 @@ jobs:
             sudo mkdir -p /usr/local/bin
             curl -sSL https://github.com/argoproj/argo-cd/releases/download/v2.8.0/argocd-linux-amd64 -o /usr/local/bin/argocd
             sudo chmod +x /usr/local/bin/argocd
-      - name: Log in to Argo CD
+      - name: Login to Argo CD
         run: |
           argocd login argocd-server:443 --username admin --password ${{ secrets.ARGOCD_PASSWORD }} --insecure
       
