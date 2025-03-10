@@ -1,0 +1,52 @@
+name: Build, Push, and Deploy to Kubernetes
+
+on:
+  [workflow_dispatch]
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Login to Docker Hub
+        uses: docker/login-action@v2
+        with:
+          username: noelstark
+          password: ${{ secrets.DOCKER_HUB_TOKEN }}
+
+      - name: Build and push Docker image
+        run: |
+          cd Metube.UserService
+          ls
+          docker build -t noelstark/metubemicroserviceversion-metube-userservice:latest ./UserService
+          docker push noelstark/metubemicroserviceversion-metube-userservice:latest 
+
+  deploy-to-argo:
+    runs-on: ubuntu-latest
+    needs: build-and-push
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up kubectl
+        uses: azure/setup-kubectl@v3
+        with:
+          version: 'v1.28.0'
+
+      - name: Configure Kubernetes credentials
+        run: |
+          echo "${{ secrets.KUBE_CONFIG }}" | base64 -d > kubeconfig.yaml
+          export KUBECONFIG=$(pwd)/kubeconfig.yaml
+
+      - name: Install argocd CLI
+        run: |
+          curl -sSL https://github.com/argoproj/argo-cd/releases/download/v2.8.0/argocd-linux-amd64 -o /usr/local/bin/argocd
+          chmod +x /usr/local/bin/argoc
+      
+      - name: Sync with ArgoCD
+        run : argocd app sync userservice

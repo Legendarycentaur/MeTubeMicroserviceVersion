@@ -1,0 +1,36 @@
+services:
+#User Service 
+  metube-userservice:
+    build:
+      context: .
+      dockerfile: UserService/Dockerfile
+    ports:
+      - "5004:5004"
+    depends_on:
+      - rabbitmq
+      - usersqlserver
+    environment:
+      - User_Port=5004
+      - DefaultConnection=${DB_CONNECTION_STRING_USER}
+      - RabbitMQ__Host=rabbitmq 
+    env_file:
+      - .env
+  
+#Rabbit Service
+  rabbitmq:
+    image: rabbitmq:4-management
+    ports:
+      - "5672:5672"
+      - "8079:15672"
+    environment:
+      - RABBITMQ_DEFAULT_USER=guest
+      - RABBITMQ_DEFAULT_PASS=guest
+  
+  
+  usersqlserver:
+    image: "mcr.microsoft.com/mssql/server"
+    environment:
+      SA_PASSWORD: "${DB_PASSWORD}"
+      ACCEPT_EULA: "Y"
+    ports:
+      - "4999:1433"
