@@ -14,7 +14,7 @@ spec:
     spec:
       containers: 
       - name: userservice
-        image: metubeuserservice-metube-userservice:latest
+        image: noelstark/metubeuserservice-metube-userservice:latest
         imagePullPolicy: Never
         resources:
           requests:
