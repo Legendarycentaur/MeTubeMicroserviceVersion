@@ -3,6 +3,7 @@ using System.Net.Http.Headers;
 using MeTube.Web.Services.IServices;
 using MeTube.Web.Entities;
 using MeTube.Web.Helpers;
+using MeTube.Web.Services;
 
 
 namespace MeTube.Web.ViewModels
@@ -11,12 +12,12 @@ namespace MeTube.Web.ViewModels
     {
         private readonly IRestService _restService;
         private readonly IFileValidator _fileValidator;
-        //private readonly CustomAuthenticationService _customAuthenticationService;
+        private readonly CustomAuthenticationService _customAuthenticationService;
    
-        public UploadVM(IRestService restService, /*CustomAuthenticationService customAuthenticationService,*/ IFileValidator fileValidator)
+        public UploadVM(IRestService restService, CustomAuthenticationService customAuthenticationService, IFileValidator fileValidator)
         {
             _restService = restService;
-            //_customAuthenticationService = customAuthenticationService;
+            _customAuthenticationService = customAuthenticationService;
             _fileValidator = fileValidator;
         }
 
