@@ -55,7 +55,7 @@ namespace UserService
             }
         }
         /// <summary>
-        /// 
+        /// Testing
         /// </summary>
         /// <param name="userId"></param>
         /// <returns>Returns Email</returns>
