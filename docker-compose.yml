@@ -29,35 +29,7 @@ services:
     env_file:
       - .env
     
-#Authentication Service 
-  metube-authenticationservice:
-    build:
-      context: .
-      dockerfile: MeTube.AuthenticationService/AuthenticationService/Dockerfile
-    ports:
-      - "5006:5006"
-    depends_on:
-      - usersqlserver
-    environment:
-      - USER_API=http://host.docker.internal:5000/api/users
-      - Auth_Port=5006
 
-#User Service 
-  metube-userservice:
-    build:
-      context: .
-      dockerfile: Metube.UserService/UserService/Dockerfile
-    ports:
-      - "5004:5004"
-    depends_on:
-      - rabbitmq
-      - usersqlserver
-    environment:
-      - User_Port=5004
-      - DefaultConnection=${DB_CONNECTION_STRING_USER}
-      - RabbitMQ__Host=rabbitmq 
-    env_file:
-      - .env
 
 #Video Service
   metube-videoservice:
@@ -115,10 +87,11 @@ services:
     build:
       context: .
       dockerfile: MeTube.ApiGatewayService/ApiGatewayService/Dockerfile
+    networks:
+      - metubemicroserviceversion_default
     ports:
       - "5000:5000"
     depends_on:
-      - metube-userservice
       - metube-videoservice
       - metube-commentsservice
       - metube-authenticationservice
@@ -152,14 +125,6 @@ services:
     environment:
       - RABBITMQ_DEFAULT_USER=guest
       - RABBITMQ_DEFAULT_PASS=guest
-  #SQL Server for Users
-  usersqlserver:
-    image: "mcr.microsoft.com/mssql/server"
-    environment:
-      SA_PASSWORD: "${DB_PASSWORD}"
-      ACCEPT_EULA: "Y"
-    ports:
-      - "4999:1433"
 
 #SQL Server for Genres
   genresqlserver:
@@ -210,3 +175,9 @@ services:
       - "10000:10000"
       - "10001:10001"
       - "10002:10002"
+
+
+
+networks:
+  metubemicroserviceversion_default:
+    driver: bridge
