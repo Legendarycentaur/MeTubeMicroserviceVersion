@@ -64,7 +64,7 @@ namespace MeTube.Web.ViewModels
             try
             {
              
-                var videoList =  _mapper.Map<List<VideoRecomended>>(await _restService.GetAsync<List<VideoRecommendedDTO>>("video/GetAllVideos")); // addera mapper?
+                var videoList =  _mapper.Map<List<VideoRecomended>>(await _restService.GetAsync<List<VideoRecommendedDTO>>("videos/GetAllVideos")); // addera mapper?
 
                 if (videoList != null)
                 { 
