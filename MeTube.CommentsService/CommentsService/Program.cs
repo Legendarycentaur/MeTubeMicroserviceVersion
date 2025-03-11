@@ -20,5 +20,10 @@ var app = builder.Build();
 
 app.UseAuthorization();
 app.MapControllers();
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<CommentsDbContext>();
+    db.Database.Migrate(); // Apply migrations          
+}
 string COMMENTSSERVICE_PORT = Environment.GetEnvironmentVariable("COMMENTSSERVICE_PORT") ?? "5005";
 app.Run($"http://*:{COMMENTSSERVICE_PORT}");

@@ -1,0 +1,35 @@
+services:
+#Video Service
+  metube-videoservice:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - 5001:5001
+    depends_on:
+      - videosqlserver
+    environment:
+      - AZURE_API=http://metube-apigateway:5000/
+      - VIDEOSERVICE_PORT=5001
+      - DefaultConnection_VIDEO=${DB_CONNECTION_STRING_VIDEO}
+      - RabbitMQ__Host=rabbitmq
+    env_file:
+      - .env
+    networks:
+      - metubemicroserviceversion_default
+
+  #SQL Server for Videos
+  videosqlserver:
+    image: "mcr.microsoft.com/mssql/server"
+    environment:
+      SA_PASSWORD: "${DB_PASSWORD}"
+      ACCEPT_EULA: "Y"
+    ports:
+      - "1432:1433"
+    env_file:
+      - .env
+
+      
+networks:
+  metubemicroserviceversion_default:
+    external: true

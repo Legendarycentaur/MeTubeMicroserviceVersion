@@ -1,0 +1,30 @@
+services:
+#Genre Service
+  metube-genreservice:
+    build:
+      context: .
+      dockerfile: GenreService/Dockerfile
+    ports:
+      - "5002:5002"
+    depends_on:
+      - genresqlserver
+    environment:
+      - DefaultConnection=${DB_CONNECTION_STRING_GENRE}
+    env_file:
+      - .env
+    networks:
+      - metubemicroserviceversion_default   
+#SQL Server for Genres
+  genresqlserver:
+    image: "mcr.microsoft.com/mssql/server"
+    environment:
+      ACCEPT_EULA: "Y"
+      SA_PASSWORD: "${DB_PASSWORD}"
+    ports:
+      - "4998:1433"
+    env_file:
+      - .env
+
+networks:
+  metubemicroserviceversion_default:
+    external: true
