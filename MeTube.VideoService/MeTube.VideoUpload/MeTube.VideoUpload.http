@@ -1,11 +1,11 @@
 @MeTube.VideoUpload_HostAddress = https://localhost:5001
 
-GET {{MeTube.VideoUpload_HostAddress}}/VideoUpload
-Accept: application/json
+# GET {{MeTube.VideoUpload_HostAddress}}/VideoUpload
+# Accept: application/json
 
-###
+# ###
 
-GET {{MeTube.VideoUpload_HostAddress}}/todos/1
-Accept: application/json
+# GET {{MeTube.VideoUpload_HostAddress}}/todos/1
+# Accept: application/json
 
 ###

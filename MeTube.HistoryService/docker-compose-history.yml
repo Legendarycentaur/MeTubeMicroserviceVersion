@@ -1,0 +1,30 @@
+services:
+#History Service
+  metube-historyservice:
+    build:
+      context: .
+      dockerfile: HistoryService/Dockerfile
+    ports:
+      - "5005:5005"
+    depends_on:
+      - historysqlserver
+    environment:
+      - DefaultConnection=${DB_CONNECTION_STRING_HISTORY}
+    env_file:
+      - .env
+    networks:
+      - metubemicroserviceversion_default
+
+#SQL Server for History
+  historysqlserver:
+    image: "mcr.microsoft.com/mssql/server"
+    environment:
+      ACCEPT_EULA: "Y"
+      SA_PASSWORD: "${DB_PASSWORD}"
+    ports:
+      - "4997:1433"
+    env_file:
+      - .env
+networks:
+  metubemicroserviceversion_default:
+    external: true

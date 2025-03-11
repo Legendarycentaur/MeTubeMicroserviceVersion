@@ -3,15 +3,10 @@ FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
 
 WORKDIR /app
 
-COPY AuthenticationService/AuthenticationService.csproj ./AuthenticationService/
-WORKDIR /app/AuthenticationService
-RUN dotnet restore
+COPY . ./
 
-WORKDIR /app
-COPY . .
-
-RUN dotnet publish AuthenticationService/AuthenticationService.csproj -c Release -o out
-
+RUN dotnet publish -c Release -o out
+# Use the ASP.NET runtime image
 FROM mcr.microsoft.com/dotnet/aspnet:9.0 AS final
 
 WORKDIR /app
