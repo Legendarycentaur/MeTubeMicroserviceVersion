@@ -1,3 +1,4 @@
+services:
 #Authentication Service 
   metube-authenticationservice:
     build:
