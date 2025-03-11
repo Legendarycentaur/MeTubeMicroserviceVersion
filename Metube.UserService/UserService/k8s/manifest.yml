@@ -14,7 +14,7 @@ spec:
     spec:
       containers: 
       - name: userservice
-        image: noelstark/metubemicroserviceversion-metube-userservice:latest
+        image: noelstark/metubeuserservice-metube-userservice:latest
         imagePullPolicy: Never
         resources:
           requests:
@@ -44,6 +44,6 @@ spec:
     app: userservice
   type: LoadBalancer
   ports:
-    - protocol: TCP
-      port: 5004
+    - port: 5004
       targetPort: 5004
+    

@@ -28,6 +28,12 @@ namespace UserService
             _rabbitPublisher = publisher;
         }
 
+         [HttpGet]
+        public async Task<ActionResult> HealthCheck()
+        {
+            return Ok("Healthy");
+        }
+
         [HttpGet("identifier")]
         public async Task<ActionResult<UserIdentiferDTO>> GetIdentifierUser(string email, string password)
         {
@@ -49,7 +55,7 @@ namespace UserService
             }
         }
         /// <summary>
-        /// 
+        /// Testing 3
         /// </summary>
         /// <param name="userId"></param>
         /// <returns>Returns Email</returns>
@@ -86,7 +92,7 @@ namespace UserService
         /// Returns every user in the database
         /// </summary>
         /// <returns></returns>
-        [HttpGet]
+        [HttpGet("getusers")]
         public async Task<ActionResult> GetAllUsers(int pageNumber = 1)
         {
             //await _rabbitPublisher.PublishMessage("test");
