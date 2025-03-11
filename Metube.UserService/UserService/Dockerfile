@@ -20,4 +20,4 @@ COPY . ./
 RUN dotnet tool install --global dotnet-ef
 ENV PATH="${PATH}:/root/.dotnet/tools"
 
-ENTRYPOINT ["/bin/bash", "-c", "dotnet ef database update && dotnet MeTube.UserService.dll"]
+ENTRYPOINT ["/bin/bash", "-c", "dotnet MeTube.UserService.dll"]
