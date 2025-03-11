@@ -133,6 +133,21 @@ namespace MeTube.VideoUpload.Controllers
             return Results.Stream(videoStream, "video/mp4", enableRangeProcessing: true);
             
         }
+        [HttpGet("stream/{id}/image")]
+        public async Task<IResult> GetImageStream(int id){
+            var video = await _context.Videos.FindAsync(id);
+            if (video is null)
+            {
+                return Results.NotFound("Video Specified Not found");
+            }
+            Stream imageStream = await _streamingService.stream(video.ImagePath);
+            if(imageStream is null)
+            {
+                return Results.NotFound("Image not found");
+            }
+            return Results.Stream(imageStream, "image/png");
+        }
+        
         /// <summary>
         /// Used to get all videos from the database maybe within a span of specified values (NOT TESTABLE YET)
         /// </summary>
