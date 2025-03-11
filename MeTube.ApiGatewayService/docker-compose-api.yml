@@ -1,0 +1,16 @@
+services:
+#API Gateway Service
+  metube-apigateway:
+    build:
+      context: .
+      dockerfile: ApiGatewayService/Dockerfile
+    networks:
+      - metubemicroserviceversion_default
+    ports:
+      - "5000:5000"
+    environment:
+      - User_Port=5000
+      
+networks:
+  metubemicroserviceversion_default:
+    external: true
