@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using AutoMapper;
 using MeTube.UserService.Data;
+using MeTube.VideoUpload.DTOs;
 using MeTube.VideoUpload.Entities;
 using MeTube.VideoUpload.Services;
 using MeTube.VideoUpload.Services.IServices;
@@ -151,7 +152,7 @@ namespace MeTube.VideoUpload.Controllers
                 return Results.NotFound("Image not found");
             }
             
-            return Results.Stream(imageStream, $"image/{extention}");
+            return Results.Stream(imageStream, $"image/png");
         }
         
         /// <summary>
@@ -205,8 +206,8 @@ namespace MeTube.VideoUpload.Controllers
             {
                 return NotFound("No videos found");
             }
-            return Ok(videos);
-            // return Ok(_mapper.Map<List<VideoDataDTO>>(videos));
+            // return Ok(videos);
+            return Ok(_mapper.Map<List<VideoRecommendedDTO>>(videos));
         }
 /// <summary>
 /// Used to delete a video from the database (NOT TESTABLE YET)

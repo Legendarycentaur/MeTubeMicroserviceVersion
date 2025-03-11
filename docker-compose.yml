@@ -117,12 +117,12 @@ services:
       dockerfile: MeTube.ApiGatewayService/ApiGatewayService/Dockerfile
     ports:
       - "5000:5000"
-    depends_on:
-      - metube-userservice
-      - metube-videoservice
-      - metube-commentsservice
-      - metube-authenticationservice
-      - metube-genreservice
+    # depends_on:
+      # - metube-userservice
+      # - metube-videoservice
+      # - metube-commentsservice
+      # - metube-authenticationservice
+      # - metube-genreservice
     environment:
       - User_Port=5000
 
