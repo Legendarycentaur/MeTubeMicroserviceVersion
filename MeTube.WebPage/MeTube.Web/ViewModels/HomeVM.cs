@@ -9,6 +9,8 @@ using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Mvc;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
+using AutoMapper;
+using MeTube.Web.DTOs;
 
 namespace MeTube.Web.ViewModels
 {
@@ -21,12 +23,13 @@ namespace MeTube.Web.ViewModels
        
         private readonly HttpClient _http;
         private readonly IRestService _restService;
+        private IMapper _mapper;
         private NavigationManager _navigationManager;
 
         /// <summary>
         /// List of all available videos.
         /// </summary>
-        public List<Video> Videos{ get; set; } = new();
+        public List<VideoRecomended> Videos{ get; set; } = new();
 
         /// <summary>
         /// List of recommended videos for the logged-in user.
@@ -34,11 +37,12 @@ namespace MeTube.Web.ViewModels
         public List<Video> RecommendedVideos { get; set; } = new();
 
         
-        public HomeVM(HttpClient http, IRestService restService, NavigationManager navigationManager)
+        public HomeVM(HttpClient http, IRestService restService, NavigationManager navigationManager, IMapper mapper)
         {
             _http = http;
             _restService = restService;
             _navigationManager = navigationManager;
+            _mapper = mapper;
         }
       
 
@@ -54,26 +58,20 @@ namespace MeTube.Web.ViewModels
 
         public async Task LoadVideosAsync()
 
-        {
+        { string basevideourl = Environment.GetEnvironmentVariable("VIDEO_API_URL");
             if (_isLoaded) return;
             _isLoaded = true;
             try
             {
              
-                var videoList = await _restService.GetAsync<List<Video>>("https://localhost:5001/video/");
+                var videoList =  _mapper.Map<List<VideoRecomended>>(await _restService.GetAsync<List<VideoRecommendedDTO>>("video/GetAllVideos")); // addera mapper?
 
                 if (videoList != null)
-                {
-                  
+                { 
                     Videos = videoList.Select(v =>
                     {
-                        string imageUrl = v.imagePath;
-                        Console.WriteLine($"✅ Video: {v.Title}, ImagePath från backend: {v.imagePath}, Genererad URL: {imageUrl}");
-
-                        Video video = Video.Create(v.Title, v.Description, v.GenreId, v.UserId, v.VideoPath, imageUrl);
-                        video.Genre = v.Genre;
-                        video.Id = v.Id;
-                     
+                        // Console.WriteLine($"✅ Video: {v.Title}, ImagePath från backend: {v.imagePath}, Genererad URL: {imageUrl}");
+                        VideoRecomended video = VideoRecomended.Create(v.Id, v.GenreName, v.Title, v.AuthorName, basevideourl + $"/streamImage/{v.Id}");        
                         return video;
                     }).ToList();
 
@@ -97,29 +95,29 @@ namespace MeTube.Web.ViewModels
 
         public async Task LoadRecommendedVideosAsync(int userId)
         {
-            if (_isLoaded) return;
-            _isLoaded = true;
-            try
-            {
-                var recommendedList = await _restService.GetAsync<List<Video>>($"/video/recommendations/{userId}");
-                if (recommendedList != null)
-                {
-                    RecommendedVideos = recommendedList;
+            // if (_isLoaded) return;
+            // _isLoaded = true;
+            // try
+            // {
+            //     var recommendedList = await _restService.GetAsync<List<Video>>($"/video/recommendations/{userId}");
+            //     if (recommendedList != null)
+            //     {
+            //         RecommendedVideos = recommendedList;
 
-                    foreach (var video in RecommendedVideos)
-                    {
-                        video.ImagePath = _restService.GetImageUrl(video.ImagePath);
-                        video.Title ??= "Unknown Title";
-                        video.Description ??= "No description available";
-                    }
+            //         foreach (var video in RecommendedVideos)
+            //         {
+            //             video.ImagePath = _restService.GetImageUrl(video.ImagePath);
+            //             video.Title ??= "Unknown Title";
+            //             video.Description ??= "No description available";
+            //         }
                   
-                }
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine($"❌ Error fetching recommended videos: {ex.Message}");
-            }
-            _isLoaded = false;
+            //     }
+            // }
+            // catch (Exception ex)
+            // {
+            //     Console.WriteLine($"❌ Error fetching recommended videos: {ex.Message}");
+            // }
+            // _isLoaded = false;
         }
 
     }

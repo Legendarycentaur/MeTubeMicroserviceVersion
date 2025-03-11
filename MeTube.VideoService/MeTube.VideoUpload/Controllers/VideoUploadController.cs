@@ -133,19 +133,25 @@ namespace MeTube.VideoUpload.Controllers
             return Results.Stream(videoStream, "video/mp4", enableRangeProcessing: true);
             
         }
-        [HttpGet("stream/{id}/image")]
+        [HttpGet("streamImage/{id}")]
         public async Task<IResult> GetImageStream(int id){
             var video = await _context.Videos.FindAsync(id);
             if (video is null)
             {
                 return Results.NotFound("Video Specified Not found");
             }
+            string extention = Path.GetExtension(video.ImagePath).Replace('.', ' ').Trim();
+            if(video.ImagePath is null)
+            {
+                return Results.NotFound("Image not found");
+            }
             Stream imageStream = await _streamingService.stream(video.ImagePath);
             if(imageStream is null)
             {
                 return Results.NotFound("Image not found");
             }
-            return Results.Stream(imageStream, "image/png");
+            
+            return Results.Stream(imageStream, $"image/{extention}");
         }
         
         /// <summary>
