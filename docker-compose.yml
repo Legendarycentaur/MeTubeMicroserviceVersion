@@ -11,6 +11,23 @@ services:
       - RABBITMQ_DEFAULT_PASS=guest
     networks:
       - metubemicroserviceversion_default
+  userservice:
+    extends:
+      file: Metube.UserService/docker-compose-user.yml
+      service: metube-userservice
+    networks:
+      - metubemicroserviceversion_default
+
+  genreservice:
+    extends:
+      file: MeTube.GenreService/docker-compose-genre.yml
+      service: metube-genreservice
+
+  videoservice:
+    extends:
+      file: MeTube.VideoService/docker-compose-video.yml
+      service: metube-videoservice
+
 networks:
   metubemicroserviceversion_default:
     external: true

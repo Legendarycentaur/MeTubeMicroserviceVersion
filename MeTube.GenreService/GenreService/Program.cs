@@ -28,6 +28,7 @@ var app = builder.Build();
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+    Task.Delay(4000).Wait();
     db.Database.Migrate(); // Apply migrations
 }
 

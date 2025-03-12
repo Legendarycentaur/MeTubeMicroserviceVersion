@@ -36,6 +36,7 @@ var app = builder.Build();
 using (var scope = app.Services.CreateScope())
 {
     var dbContext = scope.ServiceProvider.GetRequiredService<HistoryDbContext>();
+    Task.Delay(4000).Wait();
     dbContext.Database.Migrate();
 }
 
