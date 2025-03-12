@@ -3,9 +3,7 @@ using System.Net;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using AuthenticationService.Entities;
-using Microsoft.AspNetCore.Mvc;
 using AuthenticationService.Services.Interfaces;
-using Microsoft.AspNetCore.Http.HttpResults;
 
 namespace AuthenticationService.Services;
 
@@ -43,11 +41,6 @@ public class Authentication : IAuthentication
             return AuthResult.Create(response.StatusCode, userAccount);
         }
     }
-    public async Task<string> GetToken()
-    {
-        return _jwtService.GetCurrentToken();
-    }
-
 
    
 }
