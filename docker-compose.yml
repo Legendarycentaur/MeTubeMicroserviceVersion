@@ -13,20 +13,30 @@ services:
       - metubemicroserviceversion_default
   userservice:
     extends:
-      file: Metube.UserService/docker-compose-user.yml
+      file: Metube.UserService/docker-compose.yml
       service: metube-userservice
     networks:
       - metubemicroserviceversion_default
 
   genreservice:
     extends:
-      file: MeTube.GenreService/docker-compose-genre.yml
+      file: MeTube.GenreService/docker-compose.yml
       service: metube-genreservice
 
   videoservice:
     extends:
-      file: MeTube.VideoService/docker-compose-video.yml
+      file: MeTube.VideoService/docker-compose.yml
       service: metube-videoservice
+  
+  azureservice:
+    extends:
+      file: MeTube.AzureService/docker-compose.yml
+      service: metube-videoservice
+  
+  apigateway:
+    extends:
+      file: MeTube.ApiGatewayService/docker-compose.yml
+      service: metube-apigateway
 
 networks:
   metubemicroserviceversion_default:
