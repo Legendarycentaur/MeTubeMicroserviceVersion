@@ -17,7 +17,7 @@ builder.WebHost.ConfigureKestrel(options => {
             options.Limits.RequestHeadersTimeout = TimeSpan.FromMinutes(2);
         });
 
-builder.Services.AddHttpClient("API", options => {options.BaseAddress = new Uri("http://host.docker.internal:5000/api/"); options.Timeout = TimeSpan.FromMinutes(2);options.MaxResponseContentBufferSize = int.MaxValue;});//should have correct adress for interna docker probably. 
+builder.Services.AddHttpClient("API", options => {options.BaseAddress = new Uri("http://localhost:5000/api/"); options.Timeout = TimeSpan.FromMinutes(2);options.MaxResponseContentBufferSize = int.MaxValue;});//should have correct adress for interna docker probably. 
 builder.Services.AddAutoMapper(typeof(Program).Assembly);
 builder.Services.AddAuthorization();
 builder.Services.AddCascadingAuthenticationState();
