@@ -35,5 +35,15 @@ namespace AuthenticationService.Controllers
                 return StatusCode(500, ex.Message);
             }
         }
+
+        [HttpGet("token")]
+        public async Task<IActionResult> GetToken()
+        {
+            string token = await _authenticationService.GetToken();
+            return token != null ? Ok(new
+            {
+                token
+            }) : Unauthorized();
+        }
     }
 }
