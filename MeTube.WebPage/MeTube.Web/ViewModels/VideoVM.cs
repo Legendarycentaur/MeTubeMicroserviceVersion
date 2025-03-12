@@ -214,12 +214,12 @@ namespace MeTube.Web.ViewModels
         /// <param name="video"></param>
         public async Task OpenEditModal(Entities.Video video)
         {
-            // await LoadGenresAsync();
-            // EditVideoId = video.Id;
-            // EditTitle = video.Title;
-            // EditDescription = video.Description;
-            // EditGenreId = video.GenreId;
-            // IsEditModalOpen = true;
+            await LoadGenresAsync();
+            EditVideoId = video.Id;
+            EditTitle = video.Title;
+            EditDescription = video.Description;
+            EditGenreId = video.GenreId;
+            IsEditModalOpen = true;
         }
 
         /// <summary>

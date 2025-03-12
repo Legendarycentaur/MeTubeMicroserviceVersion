@@ -116,18 +116,18 @@ public class LoginService : ILoginService
     /// the role id to decide whether they're an admin or not
     /// </summary>
     /// <returns></returns>
-     public async Task<UserLoginReturn>? GetAuthenticatedUser()
-     {
-         if (_authService.CurrentUser.Claims.Count() == 0) return null;
-         string tokenUrl = $"auth/token";
-         var token = await _restService.GetAsync<TokenResponse>(tokenUrl);
+    //  public async Task<AuthenticatedUser>? GetAuthenticatedUser()
+    //  {
+    //      if (_authService.CurrentUser.Claims.Count() == 0) return null;
+    //      string tokenUrl = $"https://localhost:5001/auth/token";
+    //      var token = await _restService.GetAsync<TokenResponse>(tokenUrl);
 
-         var identity = _authService.CurrentUser.Identity as ClaimsIdentity;
-         if (identity is { IsAuthenticated: true })
-         {
+    //      var identity = _service.CurrentUser.Identity as ClaimsIdentity;
+    //      if (identity is { IsAuthenticated: true })
+    //      {
 
-             return UserLoginReturn.CreateFromClaims(identity, token.Token);
-         }
-         return null;
-     }
+    //          return UserLoginReturn.CreateFromClaims(identity, token.Token); ;
+    //      }
+    //      return null;
+    //  }
 }

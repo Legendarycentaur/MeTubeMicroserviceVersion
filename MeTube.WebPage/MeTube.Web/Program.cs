@@ -1,7 +1,6 @@
 using MeTube.UI.ViewModels.UserManagement;
 using MeTube.Web;
 using MeTube.Web.Components;
-using MeTube.Web.Helpers;
 using MeTube.Web.Services;
 using MeTube.Web.Services.IServices;
 using MeTube.Web.ViewModels;
@@ -32,10 +31,10 @@ builder.Services.AddScoped<CustomAuthenticationService>();
 builder.Services.AddScoped<CustomAuthenticationStateProvider>();
 
 builder.Services.AddScoped<AuthenticationStateProvider>(provider => provider.GetRequiredService<CustomAuthenticationStateProvider>());
-builder.Services.AddScoped<IFileValidator, FileValidator>();
+
 //ViewModels
 builder.Services.AddScoped<VideoVM>();
-builder.Services.AddScoped<HomeVM>();
+
 builder.Services.AddScoped<UploadVM>();
 
 builder.Services.AddScoped<UserManagementVM>();
