@@ -9,6 +9,7 @@ namespace MeTube.Web.Entities
         public string Description { get; set; } = string.Empty;
         public string VideoPath { get; set; } = string.Empty;
         public string ImagePath { get; set; } = string.Empty;
+        public bool IsDeleting { get; set; } = false;
         public Video(){}
         public static Video Create(int Id, int UserId, string Genre, string Title, string Description, string VideoPath, string ImagePath){
             return new Video{
