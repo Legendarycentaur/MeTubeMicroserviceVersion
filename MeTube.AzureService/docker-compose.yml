@@ -14,7 +14,7 @@ services:
     env_file:
       - .env
     networks:
-      - metubemicroserviceversion_default
+      - default_network
 #Azurite Service
   azurite:
     image: mcr.microsoft.com/azure-storage/azurite
@@ -22,7 +22,9 @@ services:
       - "10000:10000"
       - "10001:10001"
       - "10002:10002"
+    networks:
+      - default_network
 
 networks:
-  metubemicroserviceversion_default:
+  default_network:
     external: true

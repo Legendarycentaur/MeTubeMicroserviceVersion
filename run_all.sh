@@ -12,6 +12,9 @@ COMPOSE_DIRS=(
   "MeTube.WebPage"
 )
 
+docker network create "default_network"
+echo "----Network Created----"
+
 for dir in "${COMPOSE_DIRS[@]}"; do
   pushd "$dir"
   docker compose up -d --build
@@ -21,3 +24,5 @@ for dir in "${COMPOSE_DIRS[@]}"; do
   fi
   popd
 done
+
+read -p

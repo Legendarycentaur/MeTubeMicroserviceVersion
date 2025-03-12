@@ -15,7 +15,7 @@ services:
     env_file:
       - .env
     networks:
-      - metubemicroserviceversion_default
+      - default_network
   
   usersqlserver:
     image: "mcr.microsoft.com/mssql/server"
@@ -25,8 +25,8 @@ services:
     ports:
       - "4999:1433"
     networks:
-      - metubemicroserviceversion_default
+      - default_network
 
 networks:
-  metubemicroserviceversion_default:
+  default_network:
     external: true

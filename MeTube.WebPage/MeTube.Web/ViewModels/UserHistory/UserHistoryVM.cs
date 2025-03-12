@@ -59,6 +59,7 @@ namespace MeTube.UI.ViewModels.UserHistory
         /// <returns></returns>
         public async Task IsUserAdmin()
         {
+            System.Console.WriteLine();
             // var user = await _loginService.GetAuthenticatedUser();
             // if (user == null) return;
             // IsAdmin = user.RoleId is 1;

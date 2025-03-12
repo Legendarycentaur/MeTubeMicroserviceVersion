@@ -20,10 +20,10 @@
 			<div class="page-title">
 
 				<h1>History</h1>
-				<form class="navbar-form w-75 ms-auto" id="search" role="search" @onsubmit="() => vm.HandleSubmit(SearchTerm)">
+				 <form class="navbar-form w-75 ms-auto" id="search" role="search" @onsubmit="() => vm.HandleSubmit(SearchTerm)"> 
 					<div class="input-group">
-						<input type="text" @bind="SearchTerm" @onkeydown="e => vm.HandleKeyInput(e, SearchTerm)" class="form-control border-dark-subtle" placeholder="Search"> @*Filter videos by title*@
-						<button type="button" @onclick="() => vm.HandleSearch(SearchTerm)" class="btn btn-primary">Search</button> @*Execute search filter OR remove and make it search OnPropertyChanged *@
+						<input type="text" @bind="SearchTerm" @onkeydown="e => vm.HandleKeyInput(e, SearchTerm)" class="form-control border-dark-subtle" placeholder="Search"> 
+						<button type="button" @onclick="() => vm.HandleSearch(SearchTerm)" class="btn btn-primary">Search</button>
 					</div>
 				</form>
 			</div>
@@ -42,7 +42,7 @@
 
 								@foreach (var video in vm.UserItems)
 								{
-									<div class="row history-item align-items-center @(video.IsDeleting ? "fade-out" : "")">
+									<div class="row history-item align-items-center">
 										<div class="col-md-3">
 											<div>
 												<img src="@video.ImagePath" alt="Placeholder thumbnail" class="card-img-top" />
