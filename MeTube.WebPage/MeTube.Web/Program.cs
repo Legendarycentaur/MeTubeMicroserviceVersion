@@ -1,3 +1,4 @@
+using MeTube.UI.ViewModels.UserHistory;
 using MeTube.UI.ViewModels.UserManagement;
 using MeTube.Web;
 using MeTube.Web.Components;
@@ -17,7 +18,7 @@ builder.WebHost.ConfigureKestrel(options => {
             options.Limits.RequestHeadersTimeout = TimeSpan.FromMinutes(2);
         });
 
-builder.Services.AddHttpClient("API", options => {options.BaseAddress = new Uri("http://host.docker.internal:5000/api/"); options.Timeout = TimeSpan.FromMinutes(2);options.MaxResponseContentBufferSize = int.MaxValue;});//should have correct adress for interna docker probably. 
+builder.Services.AddHttpClient("API", options => {options.BaseAddress = new Uri("http://localhost:5000/api/"); options.Timeout = TimeSpan.FromMinutes(2);options.MaxResponseContentBufferSize = int.MaxValue;});//should have correct adress for interna docker probably. 
 builder.Services.AddAutoMapper(typeof(Program).Assembly);
 builder.Services.AddAuthorization();
 builder.Services.AddCascadingAuthenticationState();
@@ -35,9 +36,10 @@ builder.Services.AddScoped<AuthenticationStateProvider>(provider => provider.Get
 //ViewModels
 builder.Services.AddScoped<VideoVM>();
 
-builder.Services.AddScoped<UploadVM>();
+// builder.Services.AddScoped<UploadVM>();
 
 builder.Services.AddScoped<UserManagementVM>();
+builder.Services.AddScoped<UserHistoryVM>();
 builder.Services.AddScoped<LoginVM>();
 
 

@@ -42,7 +42,7 @@ namespace MeTube.UI.ViewModels.UserManagement
         /// <returns></returns>
         public async Task GetUsers()
         {
-            string getUrl = $"users/getuser";
+            string getUrl = $"users/getusers";
             List<User> _users = await _restService.GetAsync<List<User>>(getUrl);
             // _users = _mapper.Map<List<User>>(userDTOs);
             FilteredList = new ObservableCollection<User>(_users);

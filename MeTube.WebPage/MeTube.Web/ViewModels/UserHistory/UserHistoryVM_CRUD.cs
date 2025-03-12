@@ -55,7 +55,7 @@ namespace MeTube.UI.ViewModels.UserHistory
         /// <returns></returns>
         public async Task GetUsers()
         {
-            string getUrl = $"users/getuser";
+            string getUrl = $"users/getusers";
             List<AuthenticatedUser> userDTOs = await _restService.GetAsync<List<AuthenticatedUser>>(getUrl);
             _users = _mapper.Map<List<User>>(userDTOs);
             Users = new ObservableCollection<User>(_users);
