@@ -23,10 +23,15 @@ app.MapControllers();
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
-    db.Database.Migrate(); // Apply migrations          
+
+    Task.Delay(4000).Wait();
+    db.Database.Migrate();
 }
-var consumer = new RabbitReciever();
-await consumer.GetRecieverAsync();
+await Task.Run(async () =>
+{
+    var consumer = new RabbitReciever();
+    await consumer.GetRecieverAsync();
+});
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {

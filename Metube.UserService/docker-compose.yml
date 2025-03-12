@@ -1,3 +1,4 @@
+
 services:
 #User Service 
   metube-userservice:
@@ -13,17 +14,8 @@ services:
       - DefaultConnection=${DB_CONNECTION_STRING_USER}
     env_file:
       - .env
-  
-#Rabbit Service
-  rabbitmq:
-    image: rabbitmq:4-management
-    ports:
-      - "5672:5672"
-      - "8079:15672"
-    environment:
-      - RABBITMQ_DEFAULT_USER=guest
-      - RABBITMQ_DEFAULT_PASS=guest
-  
+    networks:
+      - metubemicroserviceversion_default
   
   usersqlserver:
     image: "mcr.microsoft.com/mssql/server"
@@ -32,3 +24,9 @@ services:
       ACCEPT_EULA: "Y"
     ports:
       - "4999:1433"
+    networks:
+      - metubemicroserviceversion_default
+
+networks:
+  metubemicroserviceversion_default:
+    external: true

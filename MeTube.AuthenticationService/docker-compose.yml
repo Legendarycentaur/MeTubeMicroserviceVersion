@@ -1,0 +1,16 @@
+services:
+#Authentication Service 
+  metube-authenticationservice:
+    build:
+      context: .
+      dockerfile: AuthenticationService/Dockerfile
+    ports:
+      - "5006:5006"
+    environment:
+      - USER_API=http://host.docker.internal:5000/api/users
+      - Auth_Port=5006
+    networks:
+      - metubemicroserviceversion_default
+networks:
+  metubemicroserviceversion_default:
+    external: true

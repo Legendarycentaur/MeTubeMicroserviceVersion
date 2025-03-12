@@ -1,0 +1,18 @@
+services:
+#Web Page
+  metube-webpage:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - 5114:5114
+    environment:
+      - WEBPAGE_PORT=5114
+      - VIDEO_API_URL=http://172.30.80.1:5000/api/videos
+      - RabbitMQ__Host=rabbitmq
+    networks:
+      - metubemicroserviceversion_default
+networks:
+  metubemicroserviceversion_default:
+    external: true
+

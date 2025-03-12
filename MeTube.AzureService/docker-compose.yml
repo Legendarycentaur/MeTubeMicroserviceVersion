@@ -1,0 +1,28 @@
+services:
+#Azure Service
+  metube-azureservice:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - 5003:5003
+    depends_on:
+      - azurite
+    environment:
+      - AZURESERVICE_PORT=5003
+      - RabbitMQ__Host=rabbitmq 
+    env_file:
+      - .env
+    networks:
+      - metubemicroserviceversion_default
+#Azurite Service
+  azurite:
+    image: mcr.microsoft.com/azure-storage/azurite
+    ports:
+      - "10000:10000"
+      - "10001:10001"
+      - "10002:10002"
+
+networks:
+  metubemicroserviceversion_default:
+    external: true
