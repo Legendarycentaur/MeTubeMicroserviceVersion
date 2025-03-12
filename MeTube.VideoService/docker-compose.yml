@@ -29,6 +29,8 @@ services:
       - "1432:1433"
     env_file:
       - .env
+    networks:
+      - default_network
 
       
 networks:

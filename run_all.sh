@@ -17,6 +17,7 @@ echo "----Network Created----"
 
 for dir in "${COMPOSE_DIRS[@]}"; do
   pushd "$dir"
+  docker compose down
   docker compose up -d --build
   if [ $? -ne 0 ]; then
     popd
