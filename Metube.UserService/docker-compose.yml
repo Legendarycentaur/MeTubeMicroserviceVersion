@@ -14,6 +14,8 @@ services:
       - DefaultConnection=${DB_CONNECTION_STRING_USER}
     env_file:
       - .env
+    networks:
+      - metubemicroserviceversion_default
   
   usersqlserver:
     image: "mcr.microsoft.com/mssql/server"
