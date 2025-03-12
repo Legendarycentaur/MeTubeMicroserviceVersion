@@ -13,7 +13,7 @@ services:
     env_file:
       - .env
     networks:
-      - metubemicroserviceversion_default
+      - default_network
 
 #SQL Server for History
   historysqlserver:
@@ -25,6 +25,8 @@ services:
       - "4997:1433"
     env_file:
       - .env
+    networks:
+      - default_network
 networks:
-  metubemicroserviceversion_default:
+  default_network:
     external: true

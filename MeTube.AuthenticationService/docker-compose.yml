@@ -10,7 +10,7 @@ services:
       - USER_API=http://host.docker.internal:5000/api/users
       - Auth_Port=5006
     networks:
-      - metubemicroserviceversion_default
+      - default_network
 networks:
-  metubemicroserviceversion_default:
+  default_network:
     external: true
