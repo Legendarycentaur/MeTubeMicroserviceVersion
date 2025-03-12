@@ -1,0 +1,32 @@
+services:
+#Comments Service 
+  metube-commentsservice:
+    build:
+      context: .
+      dockerfile: CommentsService/Dockerfile
+    ports:
+      - "5007:5007"
+    depends_on:
+      - commentsqlserver
+    environment:
+      - COMMENTSSERVICE_PORT=5007
+      - DefaultConnection=${DB_CONNECTION_STRING_COMMENT}
+      - RabbitMQ__Host=rabbitmq 
+    env_file:
+      - .env
+    networks:
+      - metubemicroserviceversion_default
+    
+  commentsqlserver:
+    image: "mcr.microsoft.com/mssql/server"
+    environment:
+      SA_PASSWORD: "${DB_PASSWORD}"
+      ACCEPT_EULA: "Y"
+    ports:
+      - "4996:1433"
+    env_file:
+      - .env
+
+networks:
+  metubemicroserviceversion_default:
+    external: true

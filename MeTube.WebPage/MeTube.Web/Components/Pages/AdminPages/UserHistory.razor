@@ -1,0 +1,116 @@
+﻿@page "/usershistory"
+@rendermode InteractiveServer
+@using System.Security.Claims
+@using Entities
+@using MeTube.UI.ViewModels
+@using System.Runtime.CompilerServices
+@using System.Runtime.Intrinsics.X86
+@inject UserHistoryVM vm
+@* @inject CustomAuthenticationService AuthService *@
+
+<link rel="stylesheet" href="/css/userhistory.css" />
+<link rel="stylesheet" href="/css/usermanagement.css" />
+<link rel="stylesheet" href="/history.css" />
+
+<PageTitle>Users</PageTitle>
+<AuthorizeView>
+	<Authorized>
+		@if (vm.IsAdmin)
+		{
+			<div class="page-title">
+
+				<h1>History</h1>
+				<form class="navbar-form w-75 ms-auto" id="search" role="search" @onsubmit="() => vm.HandleSubmit(SearchTerm)">
+					<div class="input-group">
+						<input type="text" @bind="SearchTerm" @onkeydown="e => vm.HandleKeyInput(e, SearchTerm)" class="form-control border-dark-subtle" placeholder="Search"> @*Filter videos by title*@
+						<button type="button" @onclick="() => vm.HandleSearch(SearchTerm)" class="btn btn-primary">Search</button> @*Execute search filter OR remove and make it search OnPropertyChanged *@
+					</div>
+				</form>
+			</div>
+			<div class="user-items-container">
+				@foreach (var item in vm.Users)
+				{
+					<div class="row user-item justify-content-center @(item.IsCollapsed ? "user-item-hidden" : "")">
+						<div class="text-center w-100">
+							<strong class="title">@item.Email</strong>
+							<button class="btn btn-link dropdown-button" @onclick="() => vm.ToggleCollapse(item)">
+								<img src="/Images/dropdown.png" />
+							</button>
+						</div>
+						<div class="row align-items-center justify-content-center p-0 m-0 @(item.IsCollapsed ? "hidden" : "")">
+							<div class="row dropdownSection align-items-center p-0 justify-content-center @(item.IsCollapsed ? "hidden" : "")">
+
+								@foreach (var video in vm.UserItems)
+								{
+									<div class="row history-item align-items-center @(video.IsDeleting ? "fade-out" : "")">
+										<div class="col-md-3">
+											<div>
+												<img src="@video.ImagePath" alt="Placeholder thumbnail" class="card-img-top" />
+											</div>
+										</div>
+										<div class="col-md-7">
+											<strong>@video.Title</strong>
+											<p>@video.Description</p>
+										</div>
+										<div class="col-md-1 more-container">
+											<img @onclick="() => vm.DeleteHistory(video, item)" src="/Images/delete.png" alt="Delete Item" id="deleteIcon" />
+											<img src="/Images/more.png" alt="More" />
+										</div>
+									</div>
+								}
+
+							</div>
+							<div class="align-items-center justify-content-center d-flex flex-column gap-2 button-container">
+								<button class="btn btn-primary w-25" @onclick="() => vm.ToggleForm(item)">Add History</button>
+								<button class="btn clear-history-button w-25" @onclick="() => vm.ClearHistory(item)">Clear History</button>
+							</div>
+						</div>
+					</div>
+				}
+			</div>
+			@if (vm.ShowForm)
+			{
+				<div class="form-overlay">
+					<div class="form-content">
+						<div id="header">
+							<div class="spacer"></div>
+							<h2>Add item to History</h2>
+							<button class="btn btn-link" @onclick="() => vm.ToggleForm()">
+								<img src="Images/exit.png" />
+							</button>
+						</div>
+						@if (vm.ShowMessage)
+						{
+							<p id="message">Video added to History</p>
+						}
+
+						@foreach (var video in vm.Videos)
+						{
+							<div class="row item-history align-items-center" @onclick="() => vm.AddToHistory(video)">
+								<div class="col-md-3">
+									<div>
+										<img src="@video.ImagePath" alt="Placeholder thumbnail" class="card-img-top" />
+									</div>
+								</div>
+								<div class="col-md-7">
+									<strong>@video.Title</strong>
+									<p>@video.Description</p>
+								</div>
+								<div class="col-md-1 more-container">
+									<img src="/Images/more.png" alt="More" />
+								</div>
+							</div>
+						} 							
+					</div>
+				</div>
+			}
+		}
+		else
+		{
+			<p>Access Denied</p>
+		}
+	</Authorized>
+	<NotAuthorized>
+		<p>You're not signed in.</p>
+	</NotAuthorized>
+</AuthorizeView>
