@@ -10,5 +10,5 @@ public interface ILoginService
     Task LogoutUser();
     Task CheckForExistingUser();
     Task<int> PostCreateUser(BasicUserIdentifier user);
-    Task<UserLoginReturn>? GetAuthenticatedUser();
+    Task<AuthenticatedUser>? GetAuthenticatedUser();
 }

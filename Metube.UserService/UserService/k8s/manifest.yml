@@ -14,8 +14,8 @@ spec:
     spec:
       containers: 
       - name: userservice
-        image: noelstark/metubeuserservice-metube-userservice:latest
-        imagePullPolicy: Never
+        image: noelstark/userservice:latest
+        imagePullPolicy: IfNotPresent
         resources:
           requests:
             cpu: 100m
