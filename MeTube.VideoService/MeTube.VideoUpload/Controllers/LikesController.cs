@@ -1,6 +1,8 @@
 ﻿using MeTube.UserService.Data;
 using MeTube.VideoUpload.DTOs;
 using MeTube.VideoUpload.Entities;
+using MeTube.VideoUpload.Services.IServices;
+using MeTube.Web.Entities;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -15,10 +17,12 @@ namespace MeTube.VideoUpload.Controllers
     public class LikesController : ControllerBase
     {
         private readonly ApplicationDbContext _context;
+        private readonly ILikedUserService _likedUserService;
 
-        public LikesController(ApplicationDbContext context)
+        public LikesController(ApplicationDbContext context, ILikedUserService likedUserService)
         {
             _context = context;
+            _likedUserService = likedUserService;
         }
 
         /// <summary>
@@ -67,6 +71,27 @@ namespace MeTube.VideoUpload.Controllers
                 LikeCount = likeCount,
                 IsLiked = isLiked
             });
+        }
+
+        [HttpGet("{videoId}/likers")]
+        public async Task<IActionResult> GetVideoLikers(int videoId)
+        {
+            List<UserLike> likers = new List<UserLike>();
+            IQueryable<Like> likes = _context.Likes.Where(l => l.VideoId == videoId);
+            foreach (var like in likes)
+            {
+                Console.WriteLine("Calling api to get " + like.UserId);
+                BasicUser? user = await _likedUserService.GetLikedUser(like.UserId);
+                if(user != null)
+                {
+                    likers.Add(new UserLike(like.UserId,user.Email));
+                }
+                else{
+                    return NotFound("User for user: "+ like.UserId+"In Video:" + like.VideoId);
+                }
+            }
+            return Ok(likers);
+
         }
 
         /// <summary>
