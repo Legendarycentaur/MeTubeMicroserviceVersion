@@ -155,6 +155,25 @@ namespace MeTube.VideoUpload.Controllers
             return Results.Stream(imageStream, $"image/png");
         }
         
+        [HttpPost("getvideometadata")]
+        public async Task<IActionResult> GetVideoMetadata([FromBody] List<int> videoIds)
+        {
+            List<Video> videos = new List<Video>();
+            foreach (var id in videoIds)
+            {
+                var video = await _context.Videos.FindAsync(id);
+                if (video is not null)
+                {
+                    videos.Add(video);
+                }
+            }
+            if (videos.Count == 0)
+            {
+                return NotFound("No videos found");
+            }
+            return Ok(_mapper.Map<List<Video>>(videos));
+
+        }
         /// <summary>
         /// Used to get all videos from the database maybe within a span of specified values (NOT TESTABLE YET)
         /// </summary>
