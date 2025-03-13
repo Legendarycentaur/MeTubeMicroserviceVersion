@@ -38,6 +38,7 @@ builder.Services.AddScoped<IFileValidator, FileValidator>();
 builder.Services.AddScoped<VideoVM>();
 
 builder.Services.AddScoped<HomeVM>();
+builder.Services.AddScoped<HistoryVM>();
 builder.Services.AddScoped<UploadVM>();
 
 builder.Services.AddScoped<UserManagementVM>();

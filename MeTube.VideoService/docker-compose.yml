@@ -34,5 +34,5 @@ services:
 
       
 networks:
-  default_network:
-    external: true
+  metubemicroserviceversion_default:
+    driver: bridge
