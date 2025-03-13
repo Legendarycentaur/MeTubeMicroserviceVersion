@@ -1,40 +1,42 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: apigatewayservice
+  name: authservice
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: apigatewayservice
+      app: authservice
   template:
     metadata:
       labels:
-        app: apigatewayservice
+        app: authservice
     spec:
-      containers: 
-      - name: apigatewayservice
-        image: noelstark/apigatewayservice:latest
-        imagePullPolicy: IfNotPresent
-        resources:
-          requests:
-            cpu: 100m
-            memory: 128Mi
-          limits:
-            cpu: 500m
-            memory: 2Gi      
-        ports:
-        - containerPort: 5000
+      containers:
+        - name: authservice
+          image: noelstark/authservice:latest
+          imagePullPolicy: IfNotPresent
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 2Gi
+          env:
+            - name: Auth_Port
+              value: "5006"
+          ports:
+            - containerPort: 5006
 ---
 apiVersion: v1
 kind: Service
 metadata:
-  name: apigatewayservice
+  name: authservice
 spec:
   selector:
-    app: apigatewayservice
+    app: authservice
   type: LoadBalancer
   ports:
-    - port: 5000
-      targetPort: 5000
-    
+    - port: 5006
+      targetPort: 5006

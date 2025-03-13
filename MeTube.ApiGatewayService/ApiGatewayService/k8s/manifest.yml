@@ -1,20 +1,20 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: authservice
+  name: apigatewayservice
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: authservice
+      app: apigatewayservice
   template:
     metadata:
       labels:
-        app: authservice
+        app: apigatewayservice
     spec:
       containers: 
-      - name: authservice
-        image: noelstark/authservice:latest
+      - name: apigatewayservice
+        image: noelstark/apigatewayservice:latest
         imagePullPolicy: IfNotPresent
         resources:
           requests:
@@ -22,28 +22,18 @@ spec:
             memory: 128Mi
           limits:
             cpu: 500m
-            memory: 2Gi
-        env:
-        - name: DefaultConnection
-          valueFrom:
-            secretKeyRef:
-              name: authservice-secret
-              key: DB_CONNECTION_STRING_AUTH
-            
-        - name: Auth_Port
-          value: "5006"
+            memory: 2Gi      
         ports:
-        - containerPort: 5006
+        - containerPort: 5000
 ---
 apiVersion: v1
 kind: Service
 metadata:
-  name: azureservice
+  name: apigatewayservice
 spec:
   selector:
-    app: azureservice
+    app: apigatewayservice
   type: LoadBalancer
   ports:
-    - port: 5006
-      targetPort: 5006
-    
+    - port: 5000
+      targetPort: 5000
