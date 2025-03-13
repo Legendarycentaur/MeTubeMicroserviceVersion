@@ -14,7 +14,7 @@ services:
     env_file:
       - .env
     networks:
-      - default_network
+     - default_network
 #Azurite Service
   azurite:
     image: mcr.microsoft.com/azure-storage/azurite
@@ -25,6 +25,7 @@ services:
     networks:
       - default_network
 
+      
 networks:
   default_network:
     external: true

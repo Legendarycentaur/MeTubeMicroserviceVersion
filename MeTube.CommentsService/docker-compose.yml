@@ -27,8 +27,9 @@ services:
     env_file:
       - .env
     networks:
-      - default_network
+     - default_network
 
+      
 networks:
   default_network:
     external: true

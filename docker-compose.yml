@@ -10,13 +10,13 @@ services:
       - RABBITMQ_DEFAULT_USER=guest
       - RABBITMQ_DEFAULT_PASS=guest
     networks:
-      - metubemicroserviceversion_default
+      - default_network
   userservice:
     extends:
       file: Metube.UserService/docker-compose.yml
       service: metube-userservice
     networks:
-      - metubemicroserviceversion_default
+      - default_network
 
   genreservice:
     extends:
@@ -27,17 +27,42 @@ services:
     extends:
       file: MeTube.VideoService/docker-compose.yml
       service: metube-videoservice
+    networks:
+      - default_network
   
   azureservice:
     extends:
       file: MeTube.AzureService/docker-compose.yml
-      service: metube-videoservice
+      service: metube-azureservice
+    networks:
+      - default_network
   
-  apigateway:
+  azuriteservice:
+    extends:
+      file: MeTube.AzureService/docker-compose.yml
+      service: azurite
+    networks:
+      - default_network
+  videoservicedb:
+    extends:
+      file: MeTube.VideoService/docker-compose.yml
+      service: videosqlserver
+    networks:
+      - default_network
+
+  historyservice:
+    extends:
+      file: MeTube.HistoryService/docker-compose.yml
+      service: metube-historyservice
+  
+  apigatewayservice:
     extends:
       file: MeTube.ApiGatewayService/docker-compose.yml
       service: metube-apigateway
+    networks:
+      - default_network
+
 
 networks:
-  metubemicroserviceversion_default:
+  default_network:
     external: true
