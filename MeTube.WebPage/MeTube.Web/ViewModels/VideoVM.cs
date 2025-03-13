@@ -17,6 +17,7 @@ using File = System.IO.File;
 using MeTube.Web.Components.Pages;
 using MeTube.Web.Entities;
 using MeTube.Web.DTOs;
+using MeTube.Entity.DTOs;
 // using History = MeTube.Entity.Entities.History;
 // using Video = MeTube.Entity.Entities.Video;
 // using MeTube.Entity.DTOs;
@@ -36,7 +37,7 @@ namespace MeTube.Web.ViewModels
         private readonly NavigationManager _navigationManager;
         public bool isLiked { get; set; }
         public bool isLikesLoaded = false;
-        // public List<LikeUserDto>? Likers { get; set; }
+        public List<UserLike>? Likers { get; set; }
         public int likes { get; set; }
         public string selectedUserEmail { get; set; }
         public string addLikeAsAdminText { get; set; }
@@ -153,6 +154,13 @@ namespace MeTube.Web.ViewModels
                 isLikesLoaded = true; // Sets islikes loaded to true so we don't reload it again
                 // Likers = response?.LikedUsers ?? null;
             }
+        }
+
+        public async Task LoadLikers(){
+            // if (showLikers)
+            // {
+                Likers = await _restService.GetAsync<List<UserLike>>($"videos/likes/{videoId}/likers");
+            // }
         }
 
 

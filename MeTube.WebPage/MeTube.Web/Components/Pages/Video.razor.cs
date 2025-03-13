@@ -32,9 +32,14 @@ namespace MeTube.Web.Components.Pages
             // vm.Likers = null;
             // await vm.LoadCommentsAsync();
             await vm.LoadVideoData();
+            
+            if(AuthService.CurrentUser.IsInRole("Admin")){
+                await vm.LoadLikers();
+            }
+            
             // await vm.LoadVideoDetails();
             // await vm.SaveToUserHistory(videoId);
-            // await vm.LoadLikes();
+            await vm.LoadLikes();
         }
 
         protected override Task OnAfterRenderAsync(bool firstRender)

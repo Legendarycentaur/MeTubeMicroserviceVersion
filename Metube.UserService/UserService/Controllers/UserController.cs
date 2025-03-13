@@ -59,8 +59,10 @@ namespace UserService
         /// </summary>
         /// <param name="userId"></param>
         /// <returns>Returns Email</returns>
-        public async Task<ActionResult<BasicUserDTO>> GetBasicUser(int userId)
+        [HttpGet("getbasicuser/{userId}")]
+        public async Task<ActionResult<BasicUserDTO>> GetBasicUser([FromRoute]int userId)
         {
+            Console.WriteLine("GetBasicUser:" + userId);
             try
             {
                 User? user = _dbContext.Users.FirstOrDefault(x => x.Id == userId);
