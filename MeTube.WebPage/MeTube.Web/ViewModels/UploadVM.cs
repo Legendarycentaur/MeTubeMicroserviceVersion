@@ -113,8 +113,7 @@ namespace MeTube.Web.ViewModels
                 // Add the metadata
                 content.Add(new StringContent(Title), "title");
                 content.Add(new StringContent(Description), "description");
-                content.Add(new StringContent(GenreId.ToString()), "genreId");
-                //content.Add(new StringContent("1"), "userId");
+                content.Add(new StringContent(GenreId.ToString()), "genreId");               
 
                 // Send the multipart form data request
                 await _restService.PostMultiPart("videos/", content);
