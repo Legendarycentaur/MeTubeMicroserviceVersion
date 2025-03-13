@@ -30,9 +30,7 @@ spec:
               name: videoservice-secret
               key: DB_CONNECTION_STRING_VIDEO
         - name: AZURE_API
-          valueFrom:
-            name: AZURE_API
-            key: http://metube-apigateway:5000/
+          value: "http://metube-apigateway:5000/"
         - name: VIDEOSERVICE_PORT
           value: "5001"
         ports:
@@ -49,4 +47,3 @@ spec:
   ports:
     - port: 5001
       targetPort: 5001
-    
