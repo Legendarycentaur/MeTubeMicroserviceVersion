@@ -1,7 +1,7 @@
 
 services:
 #User Service 
-  metube-userservice:
+  userservice:
     build:
       context: .
       dockerfile: UserService/Dockerfile
