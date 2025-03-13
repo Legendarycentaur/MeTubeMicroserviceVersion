@@ -1,24 +1,50 @@
 @page "/history"
+@rendermode InteractiveServer
+@using System.Security.Claims
+@using MeTube.Web.Entities
+@using MeTube.Web.ViewModels
+@using System.Runtime.CompilerServices
+@using MeTube.Web
+@inject HistoryVM vm
+@inject CustomAuthenticationService AuthService
 
-
+<link rel="stylesheet" href="history.css" />
 <PageTitle>History</PageTitle>
-
 <AuthorizeView>
-    <Authorized>
-        <h3>History</h3>
-        <ul>
-            @foreach (var item in vm.HistoryItems)
-            {
-                <li>
-                    Video ID: @item.VideoId 
-                    <button @onclick="() => vm.DeleteItemAsync(item)">Delete</button>
-                </li>
-            }
-        </ul>
-    </Authorized>
-    <NotAuthorized>
-        <p>You're not signed in.</p>
-    </NotAuthorized>
+	<Authorized>
+		<div class="page-title">
+			<h1>History</h1>
+			<form class="navbar-form w-75 ms-auto" id="search" role="search" @onsubmit="vm.HandleSubmit">
+				<div class="input-group">
+					<input type="text" @bind="vm.SearchTerm" @bind:event="oninput" @onkeydown="vm.HandleKeyInput" class="form-control border-dark-subtle" placeholder="Search"> @*Filter videos by title*@
+					<button type="button" @onclick="vm.HandleSearch"class="btn btn-primary">Search</button> @*Execute search filter OR remove and make it search OnPropertyChanged *@
+				</div>
+			</form>
+		</div>
+
+		@foreach (var item in vm.WatchedVideosItems)
+		{
+			<div class="row history-item align-items-center ">
+				<div class="col-md-3">
+					<div>
+						<img src="@item.ImagePath" alt="Placeholder thumbnail" class="object-fit-cover" style="max-height:120px; min-height:120px; max-width:220px; min-width:220px;" />
+					</div>
+				</div>
+				<div class="col-md-7">
+					<strong>@item.Title</strong>
+					<p>@item.Description</p>
+				</div>
+				<div class="col-md-1 more-container">
+					<img @onclick="() => vm.DeleteItemAsync(item)" src="/Images/delete.png" alt="Delete Item" id="deleteIcon" />
+					<img src="/Images/more.png" alt="More" />
+				</div>
+			</div>
+		}
+
+	</Authorized>
+	<NotAuthorized>
+		<p>You're not signed in.</p>
+	</NotAuthorized>
 </AuthorizeView>
 
 

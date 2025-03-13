@@ -24,20 +24,27 @@ namespace HistoryService.Controllers
         }
 
         // 📌 GET: api/history/{id} - Hämta en specifik historikpost
-     [HttpGet("{userId}/{videoId}")]
+    [HttpGet("entry/{userId}/{videoId}")]
 public async Task<IActionResult> GetHistory(int userId, int videoId)
 {
+    Console.WriteLine($"Attempting to find history for UserID: {userId} and VideoID: {videoId}");
+
     var history = await _context.Histories
         .FirstOrDefaultAsync(h => h.UserId == userId && h.VideoId == videoId);
 
-    if (history == null) return NotFound();
+    if (history == null)
+    {
+        Console.WriteLine($"No history found for UserID: {userId} and VideoID: {videoId}");
+        return NotFound();
+    }
 
     return Ok(history);
 }
 
+
 // 📌 GET: api/history/{userId} - Hämta historik för en användare
-[HttpGet("{userId}")]
-public async Task<IActionResult> GetHistory(int userId)
+[HttpGet("user/{userId}")]  
+public async Task<IActionResult> GetHistoryByUser(int userId)
 {
     Console.WriteLine($"Received userId: {userId}"); // För debugging
 
@@ -50,7 +57,6 @@ public async Task<IActionResult> GetHistory(int userId)
 
     return Ok(history);
 }
-
 
         // 📌 POST: api/history - Skapa en ny historikpost
         [HttpPost]
