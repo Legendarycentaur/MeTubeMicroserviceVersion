@@ -23,7 +23,7 @@ jobs:
 
       - name: Build and push Docker image
         run: |
-          cd Metube.VideoService
+          cd MeTube.VideoService
           ls
           docker build -t ${{ secrets.DOCKER_USERNAME}}/videoservice:latest ./VideoService
           docker push ${{ secrets.DOCKER_USERNAME}}/videoservice:latest

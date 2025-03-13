@@ -25,5 +25,5 @@ jobs:
         run: |
           cd MeTube.WebPage
           ls
-          docker build -t ${{ secrets.DOCKER_USERNAME}}/webpage:latest ./MeTube.Web
+          docker build -t ${{ secrets.DOCKER_USERNAME}}/webpage:latest .
           docker push ${{ secrets.DOCKER_USERNAME}}/webpage:latest
