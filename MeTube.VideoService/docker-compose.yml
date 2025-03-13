@@ -29,8 +29,10 @@ services:
       - "1432:1433"
     env_file:
       - .env
+    networks:
+     - metubemicroserviceversion_default
 
       
 networks:
   metubemicroserviceversion_default:
-    external: true
+    driver: bridge

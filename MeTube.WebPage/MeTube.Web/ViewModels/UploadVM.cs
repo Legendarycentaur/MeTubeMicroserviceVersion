@@ -138,7 +138,7 @@ namespace MeTube.Web.ViewModels
         {
             var memoryStream = new MemoryStream();
             // Copy file stream to a memory stream for seekable access
-            using (var stream = file.OpenReadStream(maxAllowedSize: 1000000000))
+            using (var stream = file.OpenReadStream(maxAllowedSize: long.MaxValue))
             {
                 await stream.CopyToAsync(memoryStream); // Copy content
             }

@@ -1,103 +1,93 @@
-﻿// using System.Collections.ObjectModel;
-// using AutoMapper;
-// using MeTube.Entity.DTOs;
-// using MeTube.Entity.Entities;
-// using MeTube.UI.Services;
-// using Microsoft.AspNetCore.Components.Web;
+﻿using System.Collections.ObjectModel;
+using AutoMapper;
+using MeTube.Web.Entities;
+using MeTube.Web.Services.IServices;
+using Microsoft.AspNetCore.Components.Web;
+using System.Threading.Tasks;
+using System.Linq;
 
-// namespace MeTube.UI.ViewModels
-// {
-//     public class HistoryVM
-//     {
-//         private readonly IRestService _restService;
-//         private readonly IMapper _mapper;
+namespace MeTube.Web.ViewModels
+{
+    public class HistoryVM
+    {
+        private readonly IRestService _restService;
+        private readonly IMapper _mapper;
 
+        public ObservableCollection<History> HistoryItems { get; set; } = new ObservableCollection<History>();
+        public string SearchTerm { get; set; } = string.Empty;
+        private int _userId;
 
-//         public ObservableCollection<Video> historyItems { get; set; } = new ObservableCollection<Video>();
-//         public string SearchTerm { get; set; } = string.Empty;
-//         private User _user { get; set; }
+        public HistoryVM(IRestService restService, IMapper mapper)
+        {
+            _restService = restService;
+            _mapper = mapper;
+        }
 
-//         public HistoryVM(IRestService restService, IMapper mapper)
-//         {
-//             _restService = restService;
-//             _mapper = mapper;
-//         }
+        /// <summary>
+        /// Fetches user history from MeTube.HistoryService.
+        /// </summary>
+        public async Task Populate(int userId)
+        {
+            _userId = userId;
+            string getUrl = $"/history/{userId}";
 
-//         /// <summary>
-//         /// Populates the user history
-//         /// </summary>
-//         /// <param name="user"></param>
-//         /// <returns></returns>
-//         public async Task Populate(UserLoginReturn user)
-//         {
+            var historyList = await _restService.GetAsync<List<History>>(getUrl);
+            if (historyList != null)
+            {
+                HistoryItems = new ObservableCollection<History>(historyList);
+            }
+        }
 
-//             _user = _mapper.Map<User>(user);
-//             string getUrl = $"/history/{_user.Id}";
-//             var videos = await _restService.GetAsync<List<Video>>(getUrl);
-//             foreach (var video in videos)
-//             {
-//                 video.ImagePath = _restService.GetImageUrl(video.ImagePath);
-//             }
-//             historyItems = new ObservableCollection<Video>(videos);
-//         }
+        /// <summary>
+        /// Deletes a history record from MeTube.HistoryService.
+        /// </summary>
+        public async Task DeleteItemAsync(History history)
+        {
+            string deleteUrl = $"/history/{_userId}/{history.VideoId}";
 
-//         /// <summary>
-//         /// Deletes an item from the user history
-//         /// </summary>
-//         /// <param name="video"></param>
-//         /// <returns></returns>
-//         public async Task DeleteItemAsync(Video video)
-//         {
-//             string deleteUrl = $"/history/{video.Id}";
-//             try
-//             {
-//                 video.IsDeleting = true;
-//                 await Task.Delay(200);
-//                 historyItems.Remove(video);
-//                 await _restService.DeleteAsync(deleteUrl);
-//             }
-//             catch (Exception ex)
-//             {
-//                 Console.WriteLine(ex.Message);
-//             }
+            try
+            {
+                HistoryItems.Remove(history);
+                await _restService.DeleteAsync(deleteUrl);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error deleting history: {ex.Message}");
+            }
+        }
 
-//         }
+        public void HandleSubmit()
+        {
+            SearchTerm = SearchTerm?.Trim() ?? "";
+            HandleSearch();
+        }
 
-//         public void HandleSubmit()
-//         {
-//             SearchTerm = SearchTerm?.Trim() ?? "";
-//             HandleSearch();
-//         }
+        public void HandleKeyInput(KeyboardEventArgs e)
+        {
+            if (e.Key == "Enter") HandleSearch();
+        }
 
-//         public void HandleKeyInput(KeyboardEventArgs e)
-//         {
-//             if (e.Key == "Enter") HandleSearch();
-//         }
+        public void HandleSearch()
+        {
+            FilterHistory(SearchTerm);
+        }
 
-//         public void HandleSearch()
-//         {
-//             FilterVideos(SearchTerm);
-//         }
-
-//         /// <summary>
-//         /// When the user uses the searchbar, this method filters
-//         /// all the items to show matches
-//         /// </summary>
-//         /// <param name="searchTerm"></param>
-//         private void FilterVideos(string searchTerm)
-//         {
-//             //If the user empties the searchbar, the items gets refilled else it filters
-//             if (string.IsNullOrEmpty(searchTerm))
-//             {
-//                 historyItems = new ObservableCollection<Video>(historyItems);
-//             }
-//             else
-//             {
-//                 var filteredList = historyItems
-//                     .Where(x => x.Title.Contains(searchTerm, StringComparison.OrdinalIgnoreCase))
-//                     .ToList();
-//                 historyItems = new ObservableCollection<Video>(filteredList);
-//             }
-//         }
-//     }
-// }
+        /// <summary>
+        /// Filters history based on search input.
+        /// </summary>
+        private void FilterHistory(string searchTerm)
+        {
+            if (string.IsNullOrEmpty(searchTerm))
+            {
+                HistoryItems = new ObservableCollection<History>(HistoryItems);
+            }
+            else
+            {
+                var filteredList = HistoryItems
+                    .Where(x => x.VideoId.ToString().Contains(searchTerm, StringComparison.OrdinalIgnoreCase))
+                    .ToList();
+                HistoryItems = new ObservableCollection<History>(filteredList);
+            }
+        }
+    }
+}

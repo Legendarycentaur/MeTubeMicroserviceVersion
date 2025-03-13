@@ -27,6 +27,7 @@ services:
     networks:
       - metubemicroserviceversion_default
 
+      
 networks:
   metubemicroserviceversion_default:
     driver: bridge

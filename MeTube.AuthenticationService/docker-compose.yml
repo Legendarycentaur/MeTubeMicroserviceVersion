@@ -11,6 +11,7 @@ services:
       - Auth_Port=5006
     networks:
       - metubemicroserviceversion_default
+      
 networks:
   metubemicroserviceversion_default:
-    external: true
+    driver: bridge

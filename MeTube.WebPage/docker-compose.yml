@@ -11,8 +11,8 @@ services:
       - VIDEO_API_URL=http://172.30.80.1:5000/api/videos
       - RabbitMQ__Host=rabbitmq
     networks:
-      - metubemicroserviceversion_default
+      - default_network
 networks:
   metubemicroserviceversion_default:
-    external: true
+    driver: bridge
 
