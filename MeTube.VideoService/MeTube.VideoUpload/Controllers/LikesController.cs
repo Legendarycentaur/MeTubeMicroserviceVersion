@@ -10,7 +10,7 @@ using System.Security.Claims;
 
 namespace MeTube.VideoUpload.Controllers
 {
-    [Route("/likes")]
+    [Route("likes")]
     [ApiController]
     public class LikesController : ControllerBase
     {
@@ -28,7 +28,7 @@ namespace MeTube.VideoUpload.Controllers
         /// <param name="videoId">The ID of the video.</param>
         /// <returns>Like count, like status for the user, and optionally a list of users who liked the video.</returns>
         [HttpGet("{videoId}/likes")]
-        public async Task<IActionResult> GetVideoLikes(int videoId, string userId)
+        public async Task<IActionResult> GetVideoLikes(int videoId, string? userId)
         {
             // var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
             var likeCount = await _context.Likes.CountAsync(l => l.VideoId == videoId);
@@ -77,22 +77,23 @@ namespace MeTube.VideoUpload.Controllers
         /// <param name="RecieveduserId">Optional: The ID of the user liking the video (used for admin actions).</param>
         /// <returns>Updated like count and like status.</returns>
         [HttpPost("{videoId}/toggle-like")]
-        [Authorize]
-        public async Task<IActionResult> ToggleLike(int videoId,[FromBody] string? RecieveduserId)
+        // [Authorize]
+        public async Task<IActionResult> ToggleLike(Like like)
         {
-            string? userId = null;
-            if (string.IsNullOrEmpty(RecieveduserId))
+            // int userId = 0;
+            if (like == null)
             {
-                userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+                return NotFound();
+                // userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
             }
-            else
-            {
-                userId = RecieveduserId;
-            }
-            if (!int.TryParse(userId, out int parsedUserId))
-                return Unauthorized("Invalid user ID");
+            // else
+            // {
+            //     userId = like.UserId;
+            // }
+            // if (!int.TryParse(userId, out int parsedUserId))
+            //     return Unauthorized("Invalid user ID");
 
-            var existingLike = await _context.Likes.FirstOrDefaultAsync(l => l.VideoId == videoId && l.UserId == parsedUserId);
+            var existingLike = await _context.Likes.FirstOrDefaultAsync(l => l.VideoId == like.VideoId && l.UserId == like.UserId);
             bool isNowLiked;
 
             if (existingLike != null)
@@ -104,8 +105,8 @@ namespace MeTube.VideoUpload.Controllers
             {
                 _context.Likes.Add(new Like
                 {
-                    UserId = parsedUserId,
-                    VideoId = videoId,
+                    UserId = like.UserId,
+                    VideoId = like.VideoId,
                     DateTime = DateTime.UtcNow
                 });
                 isNowLiked = true;
@@ -113,7 +114,7 @@ namespace MeTube.VideoUpload.Controllers
 
             await _context.SaveChangesAsync();
 
-            int updatedLikeCount = await _context.Likes.CountAsync(l => l.VideoId == videoId);
+            int updatedLikeCount = await _context.Likes.CountAsync(l => l.VideoId == like.VideoId);
 
             return Ok(new VideoLikeDTO
             {
@@ -132,40 +133,41 @@ namespace MeTube.VideoUpload.Controllers
         [HttpPost("{videoId}/adminLike")]
         [Authorize(Roles="admin")]
 
-        public async Task<IActionResult> AddLikeForUser(int videoId, [FromBody]string userEmail)
+        public async Task<IActionResult> AddLikeForUser(Like like)
         {
-            // try
-            // {
-            //     User? user = await _context.Users.Where(u => u.Email == userEmail).FirstOrDefaultAsync();
-            //     if(user != default)
-            //     {
-            //         var avaliablelike = _context.Likes.Where(l => l.UserId == user.Id && l.VideoId == videoId).FirstOrDefault();
-            //         if (avaliablelike == default)
-            //         {
-            //             _context.Likes.Add(new VideoLike
-            //             {
-            //                 UserId = user.Id,
-            //                 VideoId = videoId,
-            //             });
-            //             await _context.SaveChangesAsync();
-            //             return Ok();
-            //         }
-            //         else
-            //         {
-            //             return BadRequest("User already liked video");
-            //         }
-            //     }
-            //     else
-            //     {
-            //         return BadRequest("No user with that email exists");
-            //     }
 
-            // }
-            // catch
-            // {
-            //     return StatusCode(500);
-            // }
-            return Ok();
+            try
+            {
+                // User? user = await _context.Users.Where(u => u.Email == userEmail).FirstOrDefaultAsync();
+                if(like.UserId != 0)
+                {
+                    var avaliablelike = _context.Likes.Where(l => l.UserId == like.UserId && l.VideoId == like.VideoId).FirstOrDefault();
+                    if (avaliablelike == default)
+                    {
+                        _context.Likes.Add(new Like
+                        {
+                            UserId = like.UserId,
+                            VideoId = like.VideoId,
+                        });
+                        await _context.SaveChangesAsync();
+                        return Ok();
+                    }
+                    else
+                    {
+                        return BadRequest("User already liked video");
+                    }
+                }
+                else
+                {
+                    return BadRequest("No user with that email exists");
+                }
+
+            }
+            catch
+            {
+                return StatusCode(500);
+            }
+
         }
 
     }

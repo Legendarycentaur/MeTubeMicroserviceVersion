@@ -19,7 +19,7 @@ builder.WebHost.ConfigureKestrel(options => {
             options.Limits.RequestHeadersTimeout = TimeSpan.FromMinutes(2);
         });
 
-builder.Services.AddHttpClient("API", options => {options.BaseAddress = new Uri("http://localhost:5000/api/"); options.Timeout = TimeSpan.FromMinutes(2);options.MaxResponseContentBufferSize = int.MaxValue;});//should have correct adress for interna docker probably. 
+builder.Services.AddHttpClient("API", options => {options.BaseAddress = new Uri("http://"+Environment.GetEnvironmentVariable("HOSTNAME")+":5000/api/"); options.Timeout = TimeSpan.FromMinutes(2);options.MaxResponseContentBufferSize = int.MaxValue;});//should have correct adress for interna docker probably. 
 builder.Services.AddAutoMapper(typeof(Program).Assembly);
 builder.Services.AddAuthorization();
 builder.Services.AddCascadingAuthenticationState();
@@ -29,6 +29,7 @@ builder.Services.AddCascadingAuthenticationState();
 builder.Services.AddScoped<IRestService, RestService>();
 builder.Services.AddScoped<ILoginService, LoginService>();
 builder.Services.AddScoped<CustomAuthenticationService>();
+builder.Services.AddScoped<ILikeService, LikeService>();
 
 builder.Services.AddScoped<CustomAuthenticationStateProvider>();
 
@@ -40,6 +41,8 @@ builder.Services.AddScoped<VideoVM>();
 builder.Services.AddScoped<HomeVM>();
 builder.Services.AddScoped<HistoryVM>();
 builder.Services.AddScoped<UploadVM>();
+
+
 
 builder.Services.AddScoped<UserManagementVM>();
 builder.Services.AddScoped<UserHistoryVM>();
