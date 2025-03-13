@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: genreservice
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: genreservice
+  template:
+    metadata:
+      labels:
+        app: genreservice
+    spec:
+      containers: 
+      - name: genreservice
+        image: noelstark/genreservice:latest
+        imagePullPolicy: IfNotPresent
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+          limits:
+            cpu: 500m
+            memory: 2Gi
+        env:
+        - name: DefaultConnection
+          valueFrom:
+            secretKeyRef:
+              name: genreservice-secret
+              key: DB_CONNECTION_STRING_GENRE
+            
+        - name: Genre_Port
+          value: "5002"
+        ports:
+        - containerPort: 5002
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: genreservice
+spec:
+  selector:
+    app: genreservice
+  type: LoadBalancer
+  ports:
+    - port: 5002
+      targetPort: 5002
+    

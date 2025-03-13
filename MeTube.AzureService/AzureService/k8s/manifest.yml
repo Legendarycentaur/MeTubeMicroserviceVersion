@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: azureservice
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: azureservice
+  template:
+    metadata:
+      labels:
+        app: azureservice
+    spec:
+      containers: 
+      - name: azureservice
+        image: noelstark/azureservice:latest
+        imagePullPolicy: IfNotPresent
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+          limits:
+            cpu: 500m
+            memory: 2Gi
+        env:
+        - name: DefaultConnection
+          valueFrom:
+            secretKeyRef:
+              name: azureservice-secret
+              key: DB_CONNECTION_STRING_AZURE
+            
+        - name: Azure_Port
+          value: "5003"
+        ports:
+        - containerPort: 5003
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: azureservice
+spec:
+  selector:
+    app: azureservice
+  type: LoadBalancer
+  ports:
+    - port: 5003
+      targetPort: 5003
+    
