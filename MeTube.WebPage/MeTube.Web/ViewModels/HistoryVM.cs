@@ -13,7 +13,7 @@ namespace MeTube.Web.ViewModels
         private readonly IRestService _restService;
         private readonly IMapper _mapper;
 
-        public ObservableCollection<History> HistoryItems { get; set; } = new ObservableCollection<History>();
+        public ObservableCollection<Video> WatchedVideosItems { get; set; } = new ObservableCollection<Video>();
         public string SearchTerm { get; set; } = string.Empty;
         private int _userId;
 
@@ -31,23 +31,23 @@ namespace MeTube.Web.ViewModels
             _userId = userId;
             string getUrl = $"/history/{userId}";
 
-            var historyList = await _restService.GetAsync<List<History>>(getUrl);
+            var historyList = await _restService.GetAsync<List<Video>>(getUrl);
             if (historyList != null)
             {
-                HistoryItems = new ObservableCollection<History>(historyList);
+                WatchedVideosItems = new ObservableCollection<Video>(historyList);
             }
         }
 
         /// <summary>
         /// Deletes a history record from MeTube.HistoryService.
         /// </summary>
-        public async Task DeleteItemAsync(History history)
+        public async Task DeleteItemAsync(Video video)
         {
-            string deleteUrl = $"/history/{_userId}/{history.VideoId}";
+            string deleteUrl = $"/history/{_userId}/{video.Id}";
 
             try
             {
-                HistoryItems.Remove(history);
+                WatchedVideosItems.Remove(video);
                 await _restService.DeleteAsync(deleteUrl);
             }
             catch (Exception ex)
@@ -79,14 +79,14 @@ namespace MeTube.Web.ViewModels
         {
             if (string.IsNullOrEmpty(searchTerm))
             {
-                HistoryItems = new ObservableCollection<History>(HistoryItems);
+                WatchedVideosItems = new ObservableCollection<Video>(WatchedVideosItems);
             }
             else
             {
-                var filteredList = HistoryItems
-                    .Where(x => x.VideoId.ToString().Contains(searchTerm, StringComparison.OrdinalIgnoreCase))
+                var filteredList = WatchedVideosItems
+                    .Where(x => x.Id.ToString().Contains(searchTerm, StringComparison.OrdinalIgnoreCase))
                     .ToList();
-                HistoryItems = new ObservableCollection<History>(filteredList);
+                WatchedVideosItems = new ObservableCollection<Video>(filteredList);
             }
         }
     }

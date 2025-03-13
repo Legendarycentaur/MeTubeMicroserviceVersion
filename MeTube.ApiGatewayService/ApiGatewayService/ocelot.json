@@ -69,6 +69,19 @@
             "DownstreamScheme": "http",
             "DownstreamHostAndPorts": [
                 {
+                    "Host": "metube-historyservice",
+                    "Port": 5005
+                }
+            ],
+            "UpstreamPathTemplate": "/api/history/{everything}",
+            "UpstreamHttpMethod": ["POST","PUT","GET","DELETE"]
+        },
+
+        {
+            "DownstreamPathTemplate": "/{everything}",
+            "DownstreamScheme": "http",
+            "DownstreamHostAndPorts": [
+                {
                     "Host": "metube-authenticationservice",
                     "Port": 5006
                 }

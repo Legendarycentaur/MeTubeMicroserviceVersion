@@ -116,7 +116,7 @@ public class LoginService : ILoginService
     /// the role id to decide whether they're an admin or not
     /// </summary>
     /// <returns></returns>
-     public async Task<UserLoginReturn>? GetAuthenticatedUser()
+     public async Task<AuthenticatedUser>? GetAuthenticatedUser()
      {
          if (_authService.CurrentUser.Claims.Count() == 0) return null;
          string tokenUrl = $"auth/token";
@@ -126,7 +126,7 @@ public class LoginService : ILoginService
          if (identity is { IsAuthenticated: true })
          {
 
-             return UserLoginReturn.CreateFromClaims(identity, token.Token);
+             return AuthenticatedUser.CreateFromClaims(identity, token.Token);
          }
          return null;
      }
