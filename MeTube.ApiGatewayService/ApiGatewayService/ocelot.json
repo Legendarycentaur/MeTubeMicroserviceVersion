@@ -44,7 +44,7 @@
             "DownstreamScheme": "http",
             "DownstreamHostAndPorts": [
                 {
-                    "Host": "metube-userservice",
+                    "Host": "userservice",
                     "Port": 5004
                 }
             ],
