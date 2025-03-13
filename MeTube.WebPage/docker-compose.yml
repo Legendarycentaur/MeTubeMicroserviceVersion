@@ -10,6 +10,7 @@ services:
       - WEBPAGE_PORT=5114
       - VIDEO_API_URL=http://172.30.80.1:5000/api/videos
       - RabbitMQ__Host=rabbitmq
+      - HOSTNAME=host.docker.internal
     networks:
       - default_network
 networks:
