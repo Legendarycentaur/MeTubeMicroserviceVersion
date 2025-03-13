@@ -16,6 +16,7 @@ using static System.Net.WebRequestMethods;
 using File = System.IO.File;
 using MeTube.Web.Components.Pages;
 using MeTube.Web.Entities;
+using MeTube.Web.DTOs;
 // using History = MeTube.Entity.Entities.History;
 // using Video = MeTube.Entity.Entities.Video;
 // using MeTube.Entity.DTOs;
@@ -29,7 +30,7 @@ namespace MeTube.Web.ViewModels
         // private ILoginService _loginService;
         private IRestService _restService;
         // private readonly ICommentService _commentService;
-        // private readonly ILikeService _likeService;
+        private readonly ILikeService _likeService;
         // private readonly CustomAuthenticationService _authService;
 
         private readonly NavigationManager _navigationManager;
@@ -69,14 +70,14 @@ namespace MeTube.Web.ViewModels
         //     , ILoginService loginService, IRestService restService, NavigationManager navigationManager
         //     , ICommentService commentService
         //     , ILikeService likeService)
-        public VideoVM(NavigationManager navigationManager, IRestService restService)
+        public VideoVM(NavigationManager navigationManager, IRestService restService, ILikeService likeService)
         {
 
             // _authService = AuthService;
             // _loginService = loginService;
             _restService = restService;
             // _commentService = commentService;
-            // _likeService = likeService;
+            _likeService = likeService;
             _navigationManager = navigationManager;
         }
         public async Task LoadVideoData() // det görs en getsom då returnerar en video fil enligt apiet men den används inte... ???
@@ -143,47 +144,48 @@ namespace MeTube.Web.ViewModels
 
         public async Task LoadLikes()
         {
-            // if (isLikesLoaded) return;
-            // VideoLikeDTO response = await _restService.GetAsync<VideoLikeDTO>($"api/videolike/{videoId}/likes");
-            // if (response != default)
-            // {
-            //     likes = response?.LikeCount ?? 0;
-            //     isLiked = response?.IsLiked ?? false;
-            //     isLikesLoaded = true; // Sets islikes loaded to true so we don't reload it again
-            //     Likers = response?.LikedUsers ?? null;
-            // }
+            if (isLikesLoaded) return;
+            VideoLikeDTO response = await _restService.GetAsync<VideoLikeDTO>($"videos/likes/{videoId}/likes");
+            if (response != default)
+            {
+                likes = response?.LikeCount ?? 0;
+                isLiked = response?.IsLiked ?? false;
+                isLikesLoaded = true; // Sets islikes loaded to true so we don't reload it again
+                // Likers = response?.LikedUsers ?? null;
+            }
         }
 
 
         //  ToggleLike-metoden: Hanterar både Like och Unlike i en knapp!
-        public async Task ToggleLike(int? deleteLikeUserId = null)
+        public async Task ToggleLike(int currentUserId)
         {
 
-            // VideoLikeDTO? response = null;
+            VideoLikeDTO? response = null;
+            Like like = new Like { VideoId = videoId, UserId = currentUserId };
+            response = await _likeService.ToggleLikeAsync(like);
+            // response = deleteLikeUserId != null ? await _likeService.ToggleLikeAsync(like, deleteLikeUserId.ToString()) :
+            //     await _likeService.ToggleLikeAsync(like, "");
 
-            // response = deleteLikeUserId != null ? await _likeService.ToggleLikeAsync(videoId, deleteLikeUserId.ToString()) :
-            //     await _likeService.ToggleLikeAsync(videoId, "");
-
-            // if (response == null) return;
-            // likes = response.LikeCount;
-            // isLiked = response.IsLiked;
-            // isLikesLoaded = false; // Force reload av likes nästa gång
+            if (response == null) return;
+            likes = response.LikeCount;
+            isLiked = response.IsLiked;
+            isLikesLoaded = false; // Force reload av likes nästa gång
             
         }
 
         public async Task AddLikeForUser()
         {
-            // HttpResponseMessage result = await _likeService.AddLikeAsAdminAsync(videoId, selectedUserEmail);
-            // if ((int)result.StatusCode == 400)
-            // {
-            //     addLikeAsAdminText = "That User can not like this video";
-            // }
-            // else if (result.IsSuccessStatusCode)
-            // {
-            //     addLikeAsAdminText = "Successfully added";
-            // }
-            // isLikesLoaded = false;
-            // //await LoadLikes();
+            HttpResponseMessage result = await _likeService.AddLikeAsAdminAsync(videoId, selectedUserEmail);
+            if ((int)result.StatusCode == 400)
+            {
+                addLikeAsAdminText = "That User can not like this video";
+            }
+            else if (result.IsSuccessStatusCode)
+            {
+                addLikeAsAdminText = "Successfully added";
+            }
+            isLikesLoaded = false;
+            //await LoadLikes();
         }
 
 

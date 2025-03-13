@@ -4,16 +4,19 @@ using System.Net.Http;
 using MeTube.Web.ViewModels;
 using Microsoft.JSInterop;
 using MeTube.Web.ViewModels;
+using Microsoft.AspNetCore.Authentication;
+using MeTube.Web.Services.IServices;
+using System.Security.Claims;
 namespace MeTube.Web.Components.Pages
 {
     public partial class Video
     {
         VideoVM vm;
-        // ILoginService _userService;
-        public Video(VideoVM vM/*, ILoginService userService*/)
+        ILoginService _userService;
+        public Video(VideoVM vM, ILoginService userService)
         {
             vm = vM;
-            // _userService = userService;
+            _userService = userService;
         }
 
         [Parameter] public int videoId { get; set; }
@@ -55,16 +58,16 @@ namespace MeTube.Web.Components.Pages
         private async Task OnLikeClicked()
         {
 
-            // if (AuthService.CurrentUser == null ||
-            // AuthService.CurrentUser.Identity == null ||
-            // !AuthService.CurrentUser.Identity.IsAuthenticated)
-            // {
-            //     NavigationManager.NavigateTo("/login");
-            //     return;
-            // }
-            // await vm.ToggleLike();
-            // await vm.LoadLikes();
-            // StateHasChanged(); // 🚀 Uppdaterar UI
+            if (AuthService.CurrentUser == null ||
+            AuthService.CurrentUser.Identity == null ||
+            !AuthService.CurrentUser.Identity.IsAuthenticated)
+            {
+                NavigationManager.NavigateTo("/login");
+                return;
+            }
+            await vm.ToggleLike(int.Parse(AuthService.CurrentUser.FindFirst(ClaimTypes.NameIdentifier).Value));
+            await vm.LoadLikes();
+            StateHasChanged(); // 🚀 Uppdaterar UI
         }
     }
 }
