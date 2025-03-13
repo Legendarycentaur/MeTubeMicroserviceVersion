@@ -23,5 +23,5 @@ jobs:
         run: |
           cd Metube.UserService
           ls
-          docker build -t noelstark/userservice:latest ./UserService
-          docker push noelstark/userservice:latest
+          docker build -t metubeuserservice-userservice:latest ./UserService
+          docker push metubeuserservice-userservice:latest
