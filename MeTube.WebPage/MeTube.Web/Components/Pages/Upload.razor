@@ -3,7 +3,8 @@
 @using MeTube.Web.ViewModels
 @page "/upload"
 @inject UploadVM ViewModel
-
+<AuthorizeView>
+    <Authorized>
         <div style="max-width: 500px; margin: auto; padding: 20px; background: #f9f9f9; border-radius: 10px; box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);">
             <h3 style="text-align: center;">Upload Video</h3>
 
@@ -59,3 +60,5 @@
                 Upload Video
             </button>
         </div>
+    </Authorized>
+</AuthorizeView>
