@@ -4,6 +4,7 @@ using MeTube.Web.Services.IServices;
 using MeTube.Web.Entities;
 using MeTube.Web.Helpers;
 using MeTube.Web.Services;
+using System.Security.Claims;
 
 
 namespace MeTube.Web.ViewModels
@@ -30,6 +31,7 @@ namespace MeTube.Web.ViewModels
         public string Description { get; set; } = string.Empty;
         public int GenreId { get; set; }
         public List<Genre> Genres { get; set; } = new(); 
+        public string UserId { get; private set; } = string.Empty;
         public string UploadMessage { get; set; } = string.Empty;
         public bool IsUploadSuccess { get; set; } = false;
 
@@ -44,6 +46,16 @@ namespace MeTube.Web.ViewModels
         {
             Genres = await _restService.GetAsync<List<Genre>>("genres/");
         }
+
+        public async Task LoadUserAsync()
+        {
+            var user = _customAuthenticationService.CurrentUser;
+            if (user.Identity is { IsAuthenticated: true })
+            {                
+                UserId = user.FindFirst(ClaimTypes.NameIdentifier)?.Value ?? string.Empty;
+            }
+        }
+
 
         public void HandleVideoFileSelected(InputFileChangeEventArgs e)
         {
@@ -93,6 +105,9 @@ namespace MeTube.Web.ViewModels
                 return;
             }
 
+            // load user 
+            await LoadUserAsync();
+
             try
             {
 
@@ -113,7 +128,8 @@ namespace MeTube.Web.ViewModels
                 // Add the metadata
                 content.Add(new StringContent(Title), "title");
                 content.Add(new StringContent(Description), "description");
-                content.Add(new StringContent(GenreId.ToString()), "genreId");               
+                content.Add(new StringContent(GenreId.ToString()), "genreId");
+                content.Add(new StringContent(UserId), "userId");
 
                 // Send the multipart form data request
                 await _restService.PostMultiPart("videos/", content);
