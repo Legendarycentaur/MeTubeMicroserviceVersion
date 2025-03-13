@@ -33,10 +33,16 @@ services:
   azureservice:
     extends:
       file: MeTube.AzureService/docker-compose.yml
-      service: metube-videoservice
+      service: metube-azureservice
     networks:
       - metubemicroserviceversion_default
   
+  azuriteservice:
+    extends:
+      file: MeTube.AzureService/docker-compose.yml
+      service: azurite
+    networks:
+      - metubemicroserviceversion_default
   videoservicedb:
     extends:
       file: MeTube.VideoService/docker-compose.yml

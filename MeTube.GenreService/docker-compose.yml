@@ -14,7 +14,7 @@ services:
     env_file:
       - .env
     networks:
-      - default_network   
+    - metubemicroserviceversion_default 
 #SQL Server for Genres
   genresqlserver:
     image: "mcr.microsoft.com/mssql/server"
@@ -26,8 +26,9 @@ services:
     env_file:
       - .env
     networks:
-      - default_network   
+    - metubemicroserviceversion_default 
 
+      
 networks:
-  default_network:
-    external: true
+  metubemicroserviceversion_default:
+    driver: bridge

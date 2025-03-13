@@ -17,7 +17,7 @@ services:
     env_file:
       - .env
     networks:
-      - default_network
+      - metubemicroserviceversion_default
 
   #SQL Server for Videos
   videosqlserver:
@@ -30,7 +30,7 @@ services:
     env_file:
       - .env
     networks:
-      - default_network
+     - metubemicroserviceversion_default
 
       
 networks:

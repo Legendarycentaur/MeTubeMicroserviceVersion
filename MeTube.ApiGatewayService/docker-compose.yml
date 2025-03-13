@@ -5,12 +5,13 @@ services:
       context: .
       dockerfile: ApiGatewayService/Dockerfile
     networks:
-      - default_network
+      - metubemicroserviceversion_default
     ports:
       - "5000:5000"
     environment:
       - User_Port=5000
       
+      
 networks:
-  default_network:
-    external: true
+  metubemicroserviceversion_default:
+    driver: bridge
