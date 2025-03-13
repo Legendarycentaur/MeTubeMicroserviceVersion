@@ -42,6 +42,7 @@ namespace MeTube.UI.ViewModels.UserHistory
         {
             string getUrl = $"history/{userId}";
             List<Video> videos = await _restService.GetAsync<List<Video>>(getUrl);
+            if(videos == null) return;
             foreach (var video in videos)
             {
                 video.ImagePath = _restService.GetImageUrl(video.ImagePath);

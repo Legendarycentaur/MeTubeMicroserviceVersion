@@ -17,23 +17,33 @@ namespace HistoryService.Controllers
         }
 
         // 📌 GET: api/history - Hämta all historik
-        [HttpGet]
-        public async Task<ActionResult<IEnumerable<History>>> GetHistories()
+        [HttpGet("/{userId}")]
+        public async Task<ActionResult<IEnumerable<History>>> GetHistories(int userId)
         {
-            return await _context.Histories.ToListAsync();
+            try
+            {
+                List<History> userhistory = await _context.Histories.Where(x => x.UserId == userId).ToListAsync();
+                if (userhistory.Count == 0) return NotFound("No Videos");
+                return Ok(userhistory);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, "Internal Server Errror");
+            }
+
         }
 
         // 📌 GET: api/history/{id} - Hämta en specifik historikpost
-     [HttpGet("{userId}/{videoId}")]
-public async Task<IActionResult> GetHistory(int userId, int videoId)
-{
-    var history = await _context.Histories
-        .FirstOrDefaultAsync(h => h.UserId == userId && h.VideoId == videoId);
+        [HttpGet("{userId}/{videoId}")]
+        public async Task<IActionResult> GetHistory(int userId, int videoId)
+        {
+            var history = await _context.Histories
+                .FirstOrDefaultAsync(h => h.UserId == userId && h.VideoId == videoId);
 
-    if (history == null) return NotFound();
+            if (history == null) return NotFound();
 
-    return Ok(history);
-}
+            return Ok(history);
+        }
 
 // 📌 GET: api/history/{userId} - Hämta historik för en användare
 [HttpGet("{userId}")]
@@ -63,21 +73,21 @@ public async Task<IActionResult> GetHistory(int userId)
         }
 
         // 📌 DELETE: api/history/{id} - Ta bort en historikpost
-       [HttpDelete("{userId}/{videoId}")]
-    public async Task<IActionResult> DeleteHistory(int userId, int videoId)
-    {
-    var history = await _context.Histories
-        .FirstOrDefaultAsync(h => h.UserId == userId && h.VideoId == videoId);
+        [HttpDelete("{userId}/{videoId}")]
+        public async Task<IActionResult> DeleteHistory(int userId, int videoId)
+        {
+            var history = await _context.Histories
+                .FirstOrDefaultAsync(h => h.UserId == userId && h.VideoId == videoId);
 
-    if (history == null)
-    {
-        return NotFound();
+            if (history == null)
+            {
+                return NotFound();
+            }
+
+            _context.Histories.Remove(history);
+            await _context.SaveChangesAsync();
+            return NoContent();
+        }
+
     }
-
-    _context.Histories.Remove(history);
-    await _context.SaveChangesAsync();
-    return NoContent();
-    }
-
-  }
 }

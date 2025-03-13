@@ -60,15 +60,15 @@ namespace MeTube.UI.ViewModels.UserHistory
         public async Task IsUserAdmin()
         {
             System.Console.WriteLine();
-            // var user = await _loginService.GetAuthenticatedUser();
-            // if (user == null) return;
-            // IsAdmin = user.RoleId is 1;
+            var user = await _loginService.GetAuthenticatedUser();
+            if (user == null) return;
+            IsAdmin = user.Role == "Admin";
         }
 
 
         public async Task AddToHistory(Video video)
         {
-            string postUrl = "https://localhost:5001/history";
+            string postUrl = "history";
             if (UserOfFocus == null) return;
             History historyEntry = History.Create(UserOfFocus.Id, video.Id);
             await _restService.PostAsync(postUrl, historyEntry);
