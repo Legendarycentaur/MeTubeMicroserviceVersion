@@ -3,15 +3,10 @@ FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
 
 WORKDIR /app
 
-COPY ApiGatewayService/ApiGatewayService.csproj ./ApiGatewayService/
-WORKDIR /app/ApiGatewayService
-RUN dotnet restore
+COPY . ./
 
-WORKDIR /app
-COPY . .
-
-RUN dotnet publish ApiGatewayService/ApiGatewayService.csproj -c Release -o out
-
+RUN dotnet publish -c Release -o out
+# Use the official .NET SDKs runtime image
 FROM mcr.microsoft.com/dotnet/aspnet:9.0 AS final
 
 WORKDIR /app
