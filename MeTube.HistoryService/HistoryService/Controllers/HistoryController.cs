@@ -35,6 +35,22 @@ public async Task<IActionResult> GetHistory(int userId, int videoId)
     return Ok(history);
 }
 
+// 📌 GET: api/history/{userId} - Hämta historik för en användare
+[HttpGet("{userId}")]
+public async Task<IActionResult> GetHistory(int userId)
+{
+    Console.WriteLine($"Received userId: {userId}"); // För debugging
+
+    var history = await _context.Histories
+        .Where(h => h.UserId == userId)
+        .ToListAsync();
+
+    if (history == null || history.Count == 0)
+        return NotFound();
+
+    return Ok(history);
+}
+
 
         // 📌 POST: api/history - Skapa en ny historikpost
         [HttpPost]

@@ -1,0 +1,30 @@
+@page "/history"
+
+
+<PageTitle>History</PageTitle>
+
+<AuthorizeView>
+    <Authorized>
+        <h3>History</h3>
+        <ul>
+            @foreach (var item in vm.HistoryItems)
+            {
+                <li>
+                    Video ID: @item.VideoId 
+                    <button @onclick="() => vm.DeleteItemAsync(item)">Delete</button>
+                </li>
+            }
+        </ul>
+    </Authorized>
+    <NotAuthorized>
+        <p>You're not signed in.</p>
+    </NotAuthorized>
+</AuthorizeView>
+
+
+
+
+
+
+
+

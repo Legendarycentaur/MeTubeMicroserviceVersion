@@ -27,17 +27,36 @@ services:
     extends:
       file: MeTube.VideoService/docker-compose.yml
       service: metube-videoservice
+    networks:
+      - metubemicroserviceversion_default
   
   azureservice:
     extends:
       file: MeTube.AzureService/docker-compose.yml
       service: metube-videoservice
+    networks:
+      - metubemicroserviceversion_default
   
-  apigateway:
+  videoservicedb:
+    extends:
+      file: MeTube.VideoService/docker-compose.yml
+      service: videosqlserver
+    networks:
+      - metubemicroserviceversion_default
+
+  historyservice:
+    extends:
+      file: MeTube.HistoryService/docker-compose.yml
+      service: metube-historyservice
+  
+  apigatewayservice:
     extends:
       file: MeTube.ApiGatewayService/docker-compose.yml
       service: metube-apigateway
+    networks:
+      - metubemicroserviceversion_default
+
 
 networks:
   metubemicroserviceversion_default:
-    external: true
+    driver: bridge
