@@ -13,7 +13,7 @@ services:
     env_file:
       - .env
     networks:
-      - metubemicroserviceversion_default
+      - default_network
 
 #SQL Server for History
   historysqlserver:
@@ -26,8 +26,8 @@ services:
     env_file:
       - .env
     networks:
-      - metubemicroserviceversion_default
+      - default_network
       
 networks:
-  metubemicroserviceversion_default:
-    driver: bridge
+  default_network:
+    external: true
