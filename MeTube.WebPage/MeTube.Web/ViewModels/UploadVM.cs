@@ -37,12 +37,12 @@ namespace MeTube.Web.ViewModels
             VideoFile != null &&
             ImageFile != null &&
             !string.IsNullOrWhiteSpace(Title) &&
-            !string.IsNullOrWhiteSpace(Description)
-            ;
+            !string.IsNullOrWhiteSpace(Description) &&
+            GenreId > 0;
 
         public async Task LoadGenresAsync()
         {
-            Genres = await _restService.GetAsync<List<Genre>>("api/genres/");
+            Genres = await _restService.GetAsync<List<Genre>>("genres/");
         }
 
         public void HandleVideoFileSelected(InputFileChangeEventArgs e)
@@ -113,7 +113,8 @@ namespace MeTube.Web.ViewModels
                 // Add the metadata
                 content.Add(new StringContent(Title), "title");
                 content.Add(new StringContent(Description), "description");
-                content.Add(new StringContent("2"/*GenreId.ToString()*/), "genreId");
+                content.Add(new StringContent(GenreId.ToString()), "genreId");
+                //content.Add(new StringContent("1"), "userId");
 
                 // Send the multipart form data request
                 await _restService.PostMultiPart("videos/", content);

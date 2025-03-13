@@ -134,37 +134,38 @@ namespace MeTube.VideoUpload.Controllers
 
         public async Task<IActionResult> AddLikeForUser(int videoId, [FromBody]string userEmail)
         {
-            try
-            {
-                User? user = await _context.Users.Where(u => u.Email == userEmail).FirstOrDefaultAsync();
-                if(user != default)
-                {
-                    var avaliablelike = _context.Likes.Where(l => l.UserId == user.Id && l.VideoId == videoId).FirstOrDefault();
-                    if (avaliablelike == default)
-                    {
-                        _context.Likes.Add(new VideoLike
-                        {
-                            UserId = user.Id,
-                            VideoId = videoId,
-                        });
-                        await _context.SaveChangesAsync();
-                        return Ok();
-                    }
-                    else
-                    {
-                        return BadRequest("User already liked video");
-                    }
-                }
-                else
-                {
-                    return BadRequest("No user with that email exists");
-                }
+            // try
+            // {
+            //     User? user = await _context.Users.Where(u => u.Email == userEmail).FirstOrDefaultAsync();
+            //     if(user != default)
+            //     {
+            //         var avaliablelike = _context.Likes.Where(l => l.UserId == user.Id && l.VideoId == videoId).FirstOrDefault();
+            //         if (avaliablelike == default)
+            //         {
+            //             _context.Likes.Add(new VideoLike
+            //             {
+            //                 UserId = user.Id,
+            //                 VideoId = videoId,
+            //             });
+            //             await _context.SaveChangesAsync();
+            //             return Ok();
+            //         }
+            //         else
+            //         {
+            //             return BadRequest("User already liked video");
+            //         }
+            //     }
+            //     else
+            //     {
+            //         return BadRequest("No user with that email exists");
+            //     }
 
-            }
-            catch
-            {
-                return StatusCode(500);
-            }
+            // }
+            // catch
+            // {
+            //     return StatusCode(500);
+            // }
+            return Ok();
         }
 
     }
