@@ -8,6 +8,8 @@ public class Video
         public int Id { get; set; } = 0;
         public int UserId { get; set; } = 0;
         public int GenreId { get; set; } = 0;
+        [NotMapped]
+        public string Genre { get; set; } = string.Empty;
         public string Title { get; set; } = string.Empty;
         public string Description { get; set; } = string.Empty;
         public string VideoPath { get; set; } = string.Empty;

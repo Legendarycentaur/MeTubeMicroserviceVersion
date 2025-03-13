@@ -87,11 +87,17 @@ namespace MeTube.Web.ViewModels
             videoUrl =  Environment.GetEnvironmentVariable("VIDEO_API_URL") + $"/stream/{videoId}";
             Console.WriteLine(videoUrl);
             Console.WriteLine("LoadVideoData Ended");
-            //if (response.IsSuccessStatusCode)
-            //{
+            HttpResponseMessage response = await _restService.PostAsync("videos/getvideometadata",new List<int>{videoId});
+            if (response.IsSuccessStatusCode)
+            {
+                var videolist = await response.Content.ReadFromJsonAsync<List<Entities.Video>>();
+                videoTitle = videolist.First().Title;
+                videoDescription = videolist.First().Description;
+                videoAuthor = videolist.First().UserId.ToString();
+                
             //    videoUrl = $"https://localhost:5001/video/{videoId}";
             //    await LoadVideoDetails();
-            //}
+            }
         }
 
         public async Task LoadVideoDetails()
