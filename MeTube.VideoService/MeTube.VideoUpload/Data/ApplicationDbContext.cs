@@ -7,6 +7,7 @@ namespace MeTube.UserService.Data;
 public class ApplicationDbContext : DbContext
 {
     public virtual DbSet<Video> Videos { get; set; }
+    public virtual DbSet<Like> Likes { get; set; }
     public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base (options) {}
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -14,6 +15,9 @@ public class ApplicationDbContext : DbContext
         base.OnModelCreating(modelBuilder);
         modelBuilder.Entity<Video>().HasKey(x => x.Id);
         modelBuilder.Entity<Video>().Property(x => x.Id).ValueGeneratedOnAdd();
+
+        modelBuilder.Entity<Like>().HasKey(x => new{x.VideoId, x.UserId});
+        
         Seed(modelBuilder);
     }
     private void Seed(ModelBuilder builder)
