@@ -5,7 +5,7 @@
             "DownstreamScheme": "http",
             "DownstreamHostAndPorts": [
                 {
-                    "Host": "metube-videoservice",
+                    "Host": "__OCELOT_DOWNSTREAM_HOST__",
                     "Port": 5001
                 }
             ],
@@ -19,7 +19,7 @@
             "DownstreamScheme": "http",
             "DownstreamHostAndPorts": [
                 {
-                    "Host": "metube-genreservice",
+                    "Host": "__OCELOT_DOWNSTREAM_HOST__",
                     "Port": 5002
                 }
             ],
@@ -31,7 +31,7 @@
             "DownstreamScheme": "http",
             "DownstreamHostAndPorts": [
                 {
-                    "Host": "metube-azureservice",
+                    "Host": "__OCELOT_DOWNSTREAM_HOST__",
                     "Port": 5003
                 }
             ],
@@ -44,7 +44,7 @@
             "DownstreamScheme": "http",
             "DownstreamHostAndPorts": [
                 {
-                    "Host": "userservice",
+                    "Host": "__OCELOT_DOWNSTREAM_HOST__",
                     "Port": 5004
                 }
             ],
@@ -56,7 +56,7 @@
             "DownstreamScheme": "http",
             "DownstreamHostAndPorts": [
                 {
-                    "Host": "metube-historyservice",
+                    "Host": "__OCELOT_DOWNSTREAM_HOST__",
                     "Port": 5005
                 }
             ],
@@ -69,7 +69,7 @@
             "DownstreamScheme": "http",
             "DownstreamHostAndPorts": [
                 {
-                    "Host": "metube-historyservice",
+                    "Host": "__OCELOT_DOWNSTREAM_HOST__",
                     "Port": 5005
                 }
             ],
@@ -82,7 +82,7 @@
             "DownstreamScheme": "http",
             "DownstreamHostAndPorts": [
                 {
-                    "Host": "metube-authenticationservice",
+                    "Host": "__OCELOT_DOWNSTREAM_HOST__",
                     "Port": 5006
                 }
             ],
@@ -93,6 +93,6 @@
         
     ],
     "GlobalConfiguration": {
-       "BaseUrl" : "http://localhost:5000"
+       "BaseUrl" : "__OCELOT_BASE_URL__"
     }
 }
