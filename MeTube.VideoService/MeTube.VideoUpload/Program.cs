@@ -8,6 +8,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
 using MeTube.VideoUpload.Services.IServices;
+using Metube.videoService.MeTube.VideoUpload.Services;
 
 
 
@@ -38,6 +39,7 @@ public class Program
 
         builder.Services.AddScoped<IUploadService, UploadService>();
         builder.Services.AddScoped<IStreamingService, StreamingService>();
+        builder.Services.AddScoped<ILikedUserService, LikedUsersService>();
         builder.Services.AddAutoMapper(typeof(Program));
 
         var app = builder.Build();

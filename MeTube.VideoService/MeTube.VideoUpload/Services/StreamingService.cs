@@ -15,7 +15,7 @@ public class StreamingService : IStreamingService
     {
         Console.WriteLine("StreamingService Started");
         HttpClient _httpClient = _httpClientfactory.CreateClient("API");
-        HttpResponseMessage streamResult = await _httpClient.GetAsync( $"api/azure/{filename}");
+        HttpResponseMessage streamResult = await _httpClient.GetAsync( $"azure/{filename}");
         Console.WriteLine(streamResult.StatusCode);
         if (streamResult.IsSuccessStatusCode)
         {

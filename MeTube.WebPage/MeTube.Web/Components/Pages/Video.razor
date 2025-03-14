@@ -34,18 +34,18 @@
                     @(vm.isLiked ? "👍 Liked" : "👍 Like")
                 </button>
             </div>
-            @* <AuthorizeView Roles="1">
+            <AuthorizeView Roles="Admin">
                 <Authorized>
-                <div class="p-3 d-flex flex-column">
+                @* <div class="p-3 d-flex flex-column">
                     <button class="btn btn-danger mb-3" @onclick="async () => { await ConfirmAndDeleteVideo(videoId);}">Delete video</button>
                     <button class="btn btn-primary" @onclick="async () => await vm.OpenEditModal(vm.VideoDetails)">Edit</button>
-                </div>
+                </div> *@
                 </Authorized>
-            </AuthorizeView> *@
+            </AuthorizeView>
         </div>
         
 
-        @* <AuthorizeView Roles="1">
+        <AuthorizeView Roles="Admin">
             <Authorized>
                 <hr />
                 <div class="p-3">
@@ -65,7 +65,7 @@
                                         {
                                             <tr class="justify-content-center">
                                                 <td><p>@liker.Email</p></td>
-                                                <button class="btn btn-danger w-100" @onclick="async ()=>{await vm.RemoveLike(liker.UserId); await vm.LoadLikes(); StateHasChanged();}">Remove Like</button>
+                                                <button class="btn btn-danger w-100" @onclick="async ()=>{await vm.RemoveLike(liker.userId); await vm.LoadLikes(); StateHasChanged();}">Remove Like</button>
                                             </tr>
                                         }
                                     }
@@ -75,7 +75,7 @@
                     </div>
                 </div>
             </Authorized>
-        </AuthorizeView> *@
+        </AuthorizeView>
     </div>
 
     <div class="bg-body col-12 col-xxl-4 m-xxl-3">
@@ -112,7 +112,7 @@
 
 </div>
 
-@* @if (vm.IsEditModalOpen)
+@if (vm.IsEditModalOpen)
 {
     <div class="modal fade show d-block" tabindex="-1" role="dialog" style="background-color: rgba(0,0,0,0.5);">
         <div class="modal-dialog modal-dialog-centered" role="document">
@@ -129,13 +129,13 @@
                     <input @bind="vm.EditDescription" class="form-control" />
 
                     <label style="font-weight: bold; margin-bottom: 5px;">Genre:</label>
-                    <InputSelect style="padding: 8px; border-radius: 5px; border: 1px solid #ccc;" @bind-Value="vm.EditGenreId">
+                    @* <InputSelect style="padding: 8px; border-radius: 5px; border: 1px solid #ccc;" @bind-Value="vm.EditGenreId">
                         <option value="">-- Select Genre --</option>
                         @foreach (var genre in vm.Genres)
                         {
                             <option value="@genre.Id">@genre.Name</option>
                         }
-                    </InputSelect>
+                    </InputSelect> *@
 
                     <button class="btn btn-primary mt-3" @onclick="vm.UpdateVideoMetadata">Save</button>
 
@@ -147,5 +147,5 @@
             </div>
         </div>
     </div>
-} *@
+}
 

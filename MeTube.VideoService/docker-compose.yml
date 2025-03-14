@@ -10,7 +10,7 @@ services:
     depends_on:
       - videosqlserver
     environment:
-      - AZURE_API=http://metube-apigateway:5000/
+      - AZURE_API=http://metube-apigateway:5000/api/
       - VIDEOSERVICE_PORT=5001
       - DefaultConnection_VIDEO=${DB_CONNECTION_STRING_VIDEO}
       - RabbitMQ__Host=rabbitmq
