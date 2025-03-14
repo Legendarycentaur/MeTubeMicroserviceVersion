@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: videosqlserver
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: videosqlserver
+  template:
+    metadata:
+      labels:
+        app: videosqlserver
+    spec:
+      containers:
+        - name: videosqlserver
+          image: noelstark/videosqlserver:latest
+          imagePullPolicy: IfNotPresent
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 2Gi
+          env:
+            - name: SA_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: sql-secret
+                  key: DB_PASSWORD
+            - name: ACCEPT_EULA
+              value: "Y"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: videosqlserver
+spec:
+  selector:
+    app: videosqlserver
+  type: LoadBalancer
+  ports:
+    - port: 1432
+      targetPort: 1433
