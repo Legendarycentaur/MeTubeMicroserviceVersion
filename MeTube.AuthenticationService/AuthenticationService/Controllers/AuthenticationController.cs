@@ -15,6 +15,10 @@ namespace AuthenticationService.Controllers
         {
             _authenticationService = authenticationService;
         }
+        [HttpGet]
+        public async Task<IActionResult> HealthCheck(){
+            return Ok("Healthy");
+        }
         /// <summary>
         /// Used for logging in a user
         /// </summary>
