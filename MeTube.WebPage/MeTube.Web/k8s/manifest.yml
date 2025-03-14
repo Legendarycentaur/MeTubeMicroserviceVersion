@@ -15,7 +15,7 @@ spec:
       containers: 
       - name: webpage
         image: noelstark/webpage:latest
-        imagePullPolicy: IfNotPresent
+        imagePullPolicy: Always
         resources:
           requests:
             cpu: 100m
@@ -26,6 +26,8 @@ spec:
         env:
         - name: WEBPAGE_PORT
           value: "5114"
+        - name: HOSTNAME
+          value: "apigatewayservice"
         ports:
         - containerPort: 5114
 ---

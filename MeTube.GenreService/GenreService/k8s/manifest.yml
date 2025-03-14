@@ -15,7 +15,7 @@ spec:
       containers: 
       - name: genreservice
         image: noelstark/genreservice:latest
-        imagePullPolicy: IfNotPresent
+        imagePullPolicy: Always
         resources:
           requests:
             cpu: 100m
