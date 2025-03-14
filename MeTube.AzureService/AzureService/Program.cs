@@ -31,5 +31,6 @@ if (app.Environment.IsDevelopment())
 app.MapControllers();
 
 string port = Environment.GetEnvironmentVariable("AZURESERVICE_PORT") ?? "5003";
+Console.WriteLine("Port: " + port);
 app.Run($"http://*:{port}");
 
