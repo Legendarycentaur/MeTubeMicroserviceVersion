@@ -24,7 +24,6 @@ namespace MeTube.Web.ViewModels
         private readonly HttpClient _http;
         private readonly IRestService _restService;
         private IMapper _mapper;
-        private NavigationManager _navigationManager;
 
         /// <summary>
         /// List of all available videos.
@@ -37,11 +36,10 @@ namespace MeTube.Web.ViewModels
         public List<VideoRecomended> RecommendedVideos { get; set; } = new();
 
         public int amount = 5;
-        public HomeVM(HttpClient http, IRestService restService, NavigationManager navigationManager, IMapper mapper)
+        public HomeVM(HttpClient http, IRestService restService,  IMapper mapper)
         {
             _http = http;
             _restService = restService;
-            _navigationManager = navigationManager;
             _mapper = mapper;
         }
       
@@ -54,8 +52,6 @@ namespace MeTube.Web.ViewModels
         /// Converts image paths to their correct URLs.
         /// Ensures that videos are only fetched once per session to reduce unnecessary API calls.
         /// </summary>
-
-
         public async Task LoadVideosAsync()
 
         { 
@@ -69,12 +65,6 @@ namespace MeTube.Web.ViewModels
                 if (videoList != null)
                 { 
                     Videos = await LoadImages(videoList);
-                //     Videos = videoList.Select(v =>
-                //     {
-                //         // Console.WriteLine($"✅ Video: {v.Title}, ImagePath från backend: {v.imagePath}, Genererad URL: {imageUrl}");
-                //         VideoRecomended video = VideoRecomended.Create(v.Id, v.GenreName, v.Title, v.AuthorName, basevideourl + $"/streamImage/{v.Id}");        
-                //         return video;
-                //     }).ToList();
 
                 }
             }
@@ -94,8 +84,6 @@ namespace MeTube.Web.ViewModels
         /// Ensures recommendations are only fetched once per session to optimize performance.
         /// Also ensures that missing titles or descriptions are handled properly.
         /// </summary>
-
-
         public async Task LoadRecommendedVideosAsync(int userId)
         {
 
@@ -120,39 +108,20 @@ namespace MeTube.Web.ViewModels
             }
 
             _isLoaded = false;
-
-            // if (_isLoaded) return;
-            // _isLoaded = true;
-            // try
-            // {
-            //     HttpResponseMessage response = await _restService.PostAsync($"Videos/GetRecomendedVideos/{amount}", userId);
-            //     var recommendedList = await response.Content.ReadFromJsonAsync<List<Video>>();
-            //     if (recommendedList != null)
-            //     {
-            //         RecommendedVideos = recommendedList;
-
-            //         foreach (var video in RecommendedVideos)
-            //         {
-            //             video.ImagePath = _restService.GetImageUrl(video.ImagePath);
-            //             video.Title ??= "Unknown Title";
-            //             video.Description ??= "No description available";
-            //         }
-                  
-            //     }
-            // }
-            // catch (Exception ex)
-            // {
-            //     Console.WriteLine($"❌ Error fetching recommended videos: {ex.Message}");
-            // }
-            // _isLoaded = false;
         }
+        /// <summary>
+        /// Used to load images for the videos
+        /// </summary>
+        /// <param name="VideoList"></param>
+        /// <returns></returns>
+        /// <exception cref="Exception">VIDEO_API_URL not set</exception>
         public async Task<List<VideoRecomended>?> LoadImages(List<VideoRecomended> VideoList){
             string basevideourl = Environment.GetEnvironmentVariable("VIDEO_API_URL") ?? throw new Exception("VIDEO_API_URL not set");
             if (VideoList != null)
                 { 
                     return VideoList.Select(v =>
                     {
-                        // Console.WriteLine($"✅ Video: {v.Title}, ImagePath från backend: {v.imagePath}, Genererad URL: {imageUrl}");
+                        Console.WriteLine($"✅ Video: {v.Title}, ImagePath från backend: {v.imageUrl}");
                         VideoRecomended video = VideoRecomended.Create(v.Id, v.GenreName, v.Title, v.AuthorName, basevideourl + $"/streamImage/{v.Id}");        
                         return video;
                     }).ToList();
