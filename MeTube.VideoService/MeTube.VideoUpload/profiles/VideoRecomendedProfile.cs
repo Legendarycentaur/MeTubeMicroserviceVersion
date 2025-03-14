@@ -11,8 +11,8 @@ public class VideoRecomendedProfile: Profile
     {
         CreateMap<Video,VideoRecommendedDTO>()
             .ForMember(dest => dest.Id, opt => opt.MapFrom(src => src.Id))
-            .ForMember(dest => dest.Author, opt => opt.MapFrom(src => string.Empty))//will have to change this
-            .ForMember(dest => dest.Genre, opt => opt.MapFrom(src => string.Empty))
+            .ForMember(dest => dest.Author, opt => opt.MapFrom(src => src.UserId))//will have to change this
+            .ForMember(dest => dest.Genre, opt => opt.MapFrom(src => src.Genre))
             .ForMember(dest => dest.Title, opt => opt.MapFrom(src => src.Title)); //will have to change this
     }
 }
