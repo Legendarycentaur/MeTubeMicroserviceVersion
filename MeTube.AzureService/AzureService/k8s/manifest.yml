@@ -28,7 +28,7 @@ spec:
           valueFrom:
             secretKeyRef:
               name: azureservice-secret
-              key: DB_CONNECTION_STRING_AZURE
+              key: BLOBSTORAGE
             
         - name: Azure_Port
           value: "5003"
