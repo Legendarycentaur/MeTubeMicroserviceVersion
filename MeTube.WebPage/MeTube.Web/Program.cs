@@ -1,3 +1,5 @@
+using MeTube.UI.Services;
+using MeTube.UI.Services.Interfaces;
 using MeTube.UI.ViewModels.UserHistory;
 using MeTube.UI.ViewModels.UserManagement;
 using MeTube.Web;
@@ -30,6 +32,8 @@ builder.Services.AddScoped<IRestService, RestService>();
 builder.Services.AddScoped<ILoginService, LoginService>();
 builder.Services.AddScoped<CustomAuthenticationService>();
 builder.Services.AddScoped<ILikeService, LikeService>();
+builder.Services.AddScoped<ICommentService, CommentService>();
+
 
 builder.Services.AddScoped<CustomAuthenticationStateProvider>();
 

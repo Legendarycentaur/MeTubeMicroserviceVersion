@@ -18,6 +18,11 @@ services:
     networks:
       - default_network
 
+  commentsservice:
+    extends:
+      file: MeTube.CommentsService/docker-compose.yml
+      service: metube-commentsservice
+
   genreservice:
     extends:
       file: MeTube.GenreService/docker-compose.yml
