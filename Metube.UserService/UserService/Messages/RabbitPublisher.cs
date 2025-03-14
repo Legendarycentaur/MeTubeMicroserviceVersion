@@ -1,4 +1,3 @@
-using System;
 using System.Text;
 using System.Text.Json;
 using RabbitMQ.Client;
@@ -11,30 +10,31 @@ public class RabbitPublisher
 
     public RabbitPublisher()
     {
-        // _factory = new ConnectionFactory()
-        // {
-        //     HostName = "rabbitmq", // Change this if RabbitMQ is running on a different host
-        //     Port = 5672, // RabbitMQ AMQP port
-        //     UserName = "guest", // Default username
-        //     Password = "guest"  // Default password
-        // };
+        _factory = new ConnectionFactory()
+        {
+            HostName = "rabbitmq", // Change this if RabbitMQ is running on a different host
+            Port = 5672, // RabbitMQ AMQP port
+            UserName = "guest", 
+            Password = "guest"  
+        };
     }
-    public async Task PublishMessage<T>(string queue, T message)
+    public async Task PublishMessage<T>(string routingKey, T message)
     {
-        // using (var connection = await _factory.CreateConnectionAsync())
-        // using (var channel = await connection.CreateChannelAsync())
-        // {
+        // create connection and channel
+        using (var connection = await _factory.CreateConnectionAsync())
+        using (var channel = await connection.CreateChannelAsync())
+        {
 
-        //     string queueName = $"{queue}_users_queue";
+            string queueName = $"{routingKey}_users_queue";
 
-        //     await channel.ExchangeDeclareAsync(exchange: "logs", type: ExchangeType.Fanout);
+            // create a queue
+            await channel.QueueDeclareAsync(queue: queueName, durable: false, exclusive: false, autoDelete: false);
 
-        //     await channel.QueueDeclareAsync(queue: queueName, durable: false, exclusive: false, autoDelete: false);
-
-        //     string jsonMessage = JsonSerializer.Serialize(message);
-        //     var body = Encoding.UTF8.GetBytes(jsonMessage);
-        //     await channel.BasicPublishAsync(exchange: "logs", routingKey: "", body: body);
-        //     Console.WriteLine($"Sent: {message}");
-        // }
+            string jsonMessage = JsonSerializer.Serialize(message);
+            var body = Encoding.UTF8.GetBytes(jsonMessage);
+            // publish to queue
+            await channel.BasicPublishAsync(exchange: "logs", routingKey: routingKey, body: body);
+            Console.WriteLine($"Sent: {message}");
+        }
     }
 }
