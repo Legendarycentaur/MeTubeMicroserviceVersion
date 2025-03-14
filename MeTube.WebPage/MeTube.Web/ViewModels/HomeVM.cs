@@ -34,9 +34,9 @@ namespace MeTube.Web.ViewModels
         /// <summary>
         /// List of recommended videos for the logged-in user.
         /// </summary>
-        public List<Video> RecommendedVideos { get; set; } = new();
+        public List<VideoRecomended> RecommendedVideos { get; set; } = new();
 
-        
+        public int amount = 5;
         public HomeVM(HttpClient http, IRestService restService, NavigationManager navigationManager, IMapper mapper)
         {
             _http = http;
@@ -58,22 +58,23 @@ namespace MeTube.Web.ViewModels
 
         public async Task LoadVideosAsync()
 
-        { string basevideourl = Environment.GetEnvironmentVariable("VIDEO_API_URL");
+        { 
             if (_isLoaded) return;
             _isLoaded = true;
             try
             {
              
-                var videoList =  _mapper.Map<List<VideoRecomended>>(await _restService.GetAsync<List<VideoRecommendedDTO>>("videos/GetAllVideos")); // addera mapper?
+                var videoList =  _mapper.Map<List<VideoRecomended>>(await _restService.GetAsync<List<VideoRecommendedDTO>>("videos/GetAllVideos"));
 
                 if (videoList != null)
                 { 
-                    Videos = videoList.Select(v =>
-                    {
-                        // Console.WriteLine($"✅ Video: {v.Title}, ImagePath från backend: {v.imagePath}, Genererad URL: {imageUrl}");
-                        VideoRecomended video = VideoRecomended.Create(v.Id, v.GenreName, v.Title, v.AuthorName, basevideourl + $"/streamImage/{v.Id}");        
-                        return video;
-                    }).ToList();
+                    Videos = await LoadImages(videoList);
+                //     Videos = videoList.Select(v =>
+                //     {
+                //         // Console.WriteLine($"✅ Video: {v.Title}, ImagePath från backend: {v.imagePath}, Genererad URL: {imageUrl}");
+                //         VideoRecomended video = VideoRecomended.Create(v.Id, v.GenreName, v.Title, v.AuthorName, basevideourl + $"/streamImage/{v.Id}");        
+                //         return video;
+                //     }).ToList();
 
                 }
             }
@@ -85,6 +86,8 @@ namespace MeTube.Web.ViewModels
             _isLoaded = false;
         }
 
+        
+
         /// <summary>
         /// Fetches recommended videos for the logged-in user based on their liked videos.
         /// If the user has not liked any videos, it falls back to general recommendations.
@@ -95,11 +98,35 @@ namespace MeTube.Web.ViewModels
 
         public async Task LoadRecommendedVideosAsync(int userId)
         {
+
+            if (_isLoaded) return;
+            _isLoaded = true;
+            try
+            {
+             
+                List<VideoRecomended> videoList =  _mapper.Map<List<VideoRecomended>>(
+                    await (await _restService.PostAsync($"Videos/GetRecomendedVideos/{amount}", userId))
+                    .Content.ReadFromJsonAsync<List<VideoRecommendedDTO>>());
+
+                if (videoList != null)
+                { 
+                    RecommendedVideos = await LoadImages(videoList);
+                }
+                
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"❌ Error fetching videos: {ex.Message}");
+            }
+
+            _isLoaded = false;
+
             // if (_isLoaded) return;
             // _isLoaded = true;
             // try
             // {
-            //     var recommendedList = await _restService.GetAsync<List<Video>>($"/video/recommendations/{userId}");
+            //     HttpResponseMessage response = await _restService.PostAsync($"Videos/GetRecomendedVideos/{amount}", userId);
+            //     var recommendedList = await response.Content.ReadFromJsonAsync<List<Video>>();
             //     if (recommendedList != null)
             //     {
             //         RecommendedVideos = recommendedList;
@@ -118,6 +145,19 @@ namespace MeTube.Web.ViewModels
             //     Console.WriteLine($"❌ Error fetching recommended videos: {ex.Message}");
             // }
             // _isLoaded = false;
+        }
+        public async Task<List<VideoRecomended>?> LoadImages(List<VideoRecomended> VideoList){
+            string basevideourl = Environment.GetEnvironmentVariable("VIDEO_API_URL") ?? throw new Exception("VIDEO_API_URL not set");
+            if (VideoList != null)
+                { 
+                    return VideoList.Select(v =>
+                    {
+                        // Console.WriteLine($"✅ Video: {v.Title}, ImagePath från backend: {v.imagePath}, Genererad URL: {imageUrl}");
+                        VideoRecomended video = VideoRecomended.Create(v.Id, v.GenreName, v.Title, v.AuthorName, basevideourl + $"/streamImage/{v.Id}");        
+                        return video;
+                    }).ToList();
+            }
+            return null;
         }
 
     }

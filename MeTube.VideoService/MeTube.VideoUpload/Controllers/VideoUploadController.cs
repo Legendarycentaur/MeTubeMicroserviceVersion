@@ -228,6 +228,44 @@ namespace MeTube.VideoUpload.Controllers
             // return Ok(videos);
             return Ok(_mapper.Map<List<VideoRecommendedDTO>>(videos));
         }
+
+        [HttpPost("GetRecomendedVideos/{additional?}")]
+        public async Task<ActionResult> GetRecomendedVideos([FromBody] int userId,[FromRoute] int? additional)
+        {
+            if (userId <= 0)
+            {
+                return Unauthorized("User must be logged in to get recommendations.");
+            }
+
+            // Get the genres the user has liked the most
+            var preferredGenres = await _context.Likes
+                .Where(like => like.UserId == userId)
+                .Join(_context.Videos, like => like.VideoId, video => video.Id, (like, video) => video.GenreId)
+                .GroupBy(genreId => genreId)
+                .OrderByDescending(group => group.Count())
+                .Select(group => group.Key)
+                .ToListAsync();
+
+            List<Video> recommendedVideos = new List<Video>();
+
+            if (preferredGenres.Any())
+            {
+                // Get videos from the preferred genres, excluding already liked videos
+                recommendedVideos = await _context.Videos
+                    .Where(video => preferredGenres.Contains(video.GenreId) &&
+                                    !_context.Likes.Any(like => like.UserId == userId && like.VideoId == video.Id))
+                    .OrderBy(v => Guid.NewGuid()) // Randomized selection
+                    .Take(additional ?? 10)
+                    .ToListAsync();
+            }
+            else
+            {
+                // If the user hasn't liked any videos, recommend the most popular videos
+                recommendedVideos = await _context.Videos.Take(additional ?? 10).OrderByDescending(v=>v.Likes).ToListAsync();
+            }
+
+            return Ok(_mapper.Map<List<VideoRecommendedDTO>>(recommendedVideos));
+        }
 /// <summary>
 /// Used to delete a video from the database (NOT TESTABLE YET)
 /// </summary>

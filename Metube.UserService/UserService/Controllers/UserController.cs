@@ -54,6 +54,16 @@ namespace UserService
                 return StatusCode(500);
             }
         }
+
+        [HttpGet("GetUserIdOnEmail/{email}")]
+        public async Task<ActionResult<BasicUserDTO>> GetUserIdOnEmail([FromRoute]string email)
+        {
+            int userid = await _dbContext.Users.Where(x => x.Email == email).Select(x=>x.Id).FirstOrDefaultAsync();
+            if (userid == default) return NotFound();
+            return Ok(userid);
+        }
+
+
         /// <summary>
         /// Testing 5
         /// </summary>
