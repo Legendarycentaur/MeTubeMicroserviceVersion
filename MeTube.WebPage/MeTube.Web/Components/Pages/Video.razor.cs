@@ -46,7 +46,7 @@ namespace MeTube.Web.Components.Pages
         {
             if (firstRender)
             {
-                // _userService.CheckForExistingUser();
+                _userService.CheckForExistingUser();
             }
             return base.OnAfterRenderAsync(firstRender);
         }
@@ -72,6 +72,9 @@ namespace MeTube.Web.Components.Pages
             }
             await vm.ToggleLike(int.Parse(AuthService.CurrentUser.FindFirst(ClaimTypes.NameIdentifier).Value));
             await vm.LoadLikes();
+            if(AuthService.CurrentUser.IsInRole("Admin")){
+                await vm.LoadLikers();
+            }
             StateHasChanged(); // 🚀 Uppdaterar UI
         }
     }

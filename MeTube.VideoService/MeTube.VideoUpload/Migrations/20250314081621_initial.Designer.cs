@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace MeTube.VideoUpload.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20250313092022_initial")]
+    [Migration("20250314081621_initial")]
     partial class initial
     {
         /// <inheritdoc />
@@ -59,6 +59,9 @@ namespace MeTube.VideoUpload.Migrations
                     b.Property<string>("ImagePath")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<long>("Likes")
+                        .HasColumnType("bigint");
 
                     b.Property<string>("Title")
                         .IsRequired()

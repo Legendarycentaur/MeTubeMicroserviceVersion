@@ -137,6 +137,8 @@ namespace MeTube.VideoUpload.Controllers
                 isNowLiked = true;
             }
 
+            await UpdateVideoLike(like, isNowLiked);
+
             await _context.SaveChangesAsync();
 
             int updatedLikeCount = await _context.Likes.CountAsync(l => l.VideoId == like.VideoId);
@@ -148,7 +150,18 @@ namespace MeTube.VideoUpload.Controllers
             });
         }
 
+        public async Task UpdateVideoLike(Like like, bool addLike){
+            Console.WriteLine("Updating video like Video:" + like.VideoId + " USerID:" + like.UserId + " AddLike:" + addLike);
 
+            Video likedvideo = await _context.Videos.Where(video=>video.Id == like.VideoId).FirstOrDefaultAsync();
+            if(!addLike && likedvideo.Likes >= 0){
+                likedvideo.Likes--;
+            }
+            else{
+                likedvideo.Likes++;
+            }
+            _context.Videos.Update(likedvideo);
+        }
         /// <summary>
         /// Allows an admin to add a like on behalf of another user.
         /// </summary>

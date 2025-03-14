@@ -52,7 +52,7 @@
                     <div class="d-flex flex-column flex-xxl-row ">
                         <div class="p-3">
                             <input class="form-control border-dark-subtle mb-3" type="email" @bind="@vm.selectedUserEmail" placeholder="Email" />
-                            <button class="btn btn-success w-100" @onclick="async () => {await vm.AddLikeForUser(); await vm.LoadLikes(); StateHasChanged();}">Add Like for User</button>
+                            <button class="btn btn-success w-100" @onclick="async () => {await vm.AddLikeForUser(); await vm.LoadLikes(); await vm.LoadLikers(); StateHasChanged();}">Switch Like for User</button>
                             <p class="p-3">@vm.addLikeAsAdminText</p>
                         </div>
                         <div class="flex-fill p-3">
@@ -65,7 +65,7 @@
                                         {
                                             <tr class="justify-content-center">
                                                 <td><p>@liker.Email</p></td>
-                                                <button class="btn btn-danger w-100" @onclick="async ()=>{await vm.RemoveLike(liker.userId); await vm.LoadLikes(); StateHasChanged();}">Remove Like</button>
+                                                <button class="btn btn-danger w-100" @onclick="async ()=>{await vm.RemoveLike(liker.userId); await vm.LoadLikes(); await vm.LoadLikers(); StateHasChanged();}">Remove Like</button>
                                             </tr>
                                         }
                                     }

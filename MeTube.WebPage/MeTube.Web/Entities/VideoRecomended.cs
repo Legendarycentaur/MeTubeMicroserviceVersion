@@ -8,7 +8,7 @@ public class VideoRecomended
     public string GenreName { get; set; } = string.Empty;
     public string Title { get; set; } = string.Empty;
     public string AuthorName { get; set; } = string.Empty;
-    public string videoUrl { get; set; } = string.Empty;
+    public string imageUrl { get; set; } = string.Empty;
     public VideoRecomended(){}
     public static VideoRecomended Create(int Id, string GenreName, string Title, string AuthorName, string videoUrl){
         return new VideoRecomended{
@@ -16,7 +16,7 @@ public class VideoRecomended
             GenreName = GenreName,
             Title = Title,
             AuthorName = AuthorName,
-            videoUrl = videoUrl
+            imageUrl = videoUrl
         };
     }
 }

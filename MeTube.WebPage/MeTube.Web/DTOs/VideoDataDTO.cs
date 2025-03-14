@@ -1,6 +1,6 @@
 using System;
 
-namespace MeTube.Web.Entities;
+namespace MeTube.Web.DTOs;
 
 public class VideoDataDTO
 {
