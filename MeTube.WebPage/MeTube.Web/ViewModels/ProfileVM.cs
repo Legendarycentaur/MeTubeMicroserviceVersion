@@ -18,13 +18,8 @@ namespace MeTube.Web.ViewModels
         public string Email { get; set; }
         public string Password { get; set; }
         public string Role { get; set; }
-       
-
         public string passwordtype = "password";
-       
         public List<Video> videos { get; set; } = new List<Video>() {};
-
-
         private IRestService _restService;
         private readonly IMapper _mapper;
         private readonly CustomAuthenticationService _AuthService;
@@ -94,7 +89,6 @@ namespace MeTube.Web.ViewModels
                         video.ImagePath = basevideourl + $"/streamImage/{video.Id}";
                     }
                     videos = result;
-                    // videos = _mapper.Map<List<Video>>(result); 
                 }
             }
             catch (Exception ex)

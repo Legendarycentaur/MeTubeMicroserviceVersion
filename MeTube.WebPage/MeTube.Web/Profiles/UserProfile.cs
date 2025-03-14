@@ -1,7 +1,6 @@
-using System;
 using AutoMapper;
-using MeTube.Entity.DTOs;
 using MeTube.Web.Entities;
+using MeTube.Web.DTOs;
 namespace MeTube.Web.Profiles;
 
 public class UserProfile : Profile

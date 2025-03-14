@@ -1,5 +1,5 @@
 ﻿// Purpose: Contains the UserDTO class which is used to transfer user data between the client and server.
-namespace MeTube.Web.Entities
+namespace MeTube.Web.DTOs
 {
     public class UserDTO
     {
