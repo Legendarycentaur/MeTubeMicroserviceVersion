@@ -24,7 +24,7 @@ public class Authentication : IAuthentication
         string? userApi = Environment.GetEnvironmentVariable("USER_API");
         if (userApi is null) return null;
         string getUrl = $"{userApi}/identifier?email={user.Email}&password={user.Password}";
-
+        System.Console.WriteLine("Get URL: " + getUrl);
         using (var client = new HttpClient())
         {
             var response = await client.GetAsync($"{getUrl}");
@@ -33,6 +33,8 @@ public class Authentication : IAuthentication
             {
                 PropertyNameCaseInsensitive = true
             };
+            System.Console.WriteLine("Response: " + response.StatusCode);
+
 
             if(response.StatusCode != HttpStatusCode.OK) return AuthResult.Create(response.StatusCode);
 
