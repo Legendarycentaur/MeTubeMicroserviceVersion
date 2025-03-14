@@ -1,6 +1,6 @@
 services:
 #Comments Service 
-  metube-commentsservice:
+  commentsservice:
     build:
       context: .
       dockerfile: CommentsService/Dockerfile

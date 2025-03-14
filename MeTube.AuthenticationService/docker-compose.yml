@@ -1,6 +1,6 @@
 services:
 #Authentication Service 
-  metube-authenticationservice:
+  authenticationservice:
     build:
       context: .
       dockerfile: AuthenticationService/Dockerfile

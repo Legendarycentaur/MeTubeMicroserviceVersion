@@ -1,6 +1,6 @@
 services:
 #Azure Service
-  metube-azureservice:
+  azureservice:
     build:
       context: .
       dockerfile: Dockerfile
