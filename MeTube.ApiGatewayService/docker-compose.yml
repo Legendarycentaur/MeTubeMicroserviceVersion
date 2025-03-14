@@ -10,6 +10,8 @@ services:
       - "5000:5000"
     environment:
       - User_Port=5000
+      - OCELOT_DOWNSTREAM_HOST=host.docker.internal
+      - OCELOT_BASE_URL=host.docker.internal
       
       
 networks:

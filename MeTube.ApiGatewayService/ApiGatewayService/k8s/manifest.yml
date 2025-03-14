@@ -28,7 +28,7 @@ spec:
         env:
           - name: OCELOT_DOWNSTREAM_HOST
             value: host.docker.internal
-          - name: __OCELOT_BASE_URL__
+          - name: OCELOT_BASE_URL
             value: host.docker.internal
           - name: User_Port
             value: "5000"
