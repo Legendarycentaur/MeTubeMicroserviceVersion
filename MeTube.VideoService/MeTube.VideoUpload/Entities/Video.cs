@@ -14,6 +14,7 @@ public class Video
         public string Description { get; set; } = string.Empty;
         public string VideoPath { get; set; } = string.Empty;
         public string ImagePath { get; set; } = string.Empty;
+        public long Likes { get; set; } = 0;
         [NotMapped]
         public bool IsDeleting { get; set; } = false;
         public Video()
