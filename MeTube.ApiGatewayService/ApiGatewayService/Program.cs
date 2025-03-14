@@ -8,15 +8,11 @@ builder.WebHost.ConfigureKestrel(options => {
             options.Limits.MaxRequestBodySize = long.MaxValue;
 });
 builder.Services.AddOpenApi();
-builder.Configuration.AddJsonFile("ocelot.json", optional:false, reloadOnChange: true);
-var baseUrl = Environment.GetEnvironmentVariable("OCELOT_BASE_URL") ?? "http://localhost:5000"; // Read BaseUrl env var
-
-var downstreamHost = Environment.GetEnvironmentVariable("OCELOT_DOWNSTREAM_HOST") ?? "localhost";
+var baseUrl = Environment.GetEnvironmentVariable("OCELOT_BASE_URL") ?? "http://localhost:5000";
 var ocelotConfig = File.ReadAllText("ocelot.json");
-ocelotConfig = ocelotConfig.Replace("__OCELOT_DOWNSTREAM_HOST__", downstreamHost);
-ocelotConfig = ocelotConfig.Replace("__OCELOT_BASE_URL__", baseUrl);
+ocelotConfig = ocelotConfig.Replace("__OCELOT_BASEURL__", baseUrl); // Replace BaseUrl placeholder
 File.WriteAllText("ocelot.json", ocelotConfig);
-
+builder.Configuration.AddJsonFile("ocelot.json", optional:false);
 builder.Services.AddOcelot(builder.Configuration);
 var app = builder.Build();
 
@@ -37,4 +33,3 @@ app.UseHttpsRedirection();
 
 // int? user_port = app.Configuration.GetValue<int?>("User_Port")
 app.Run($"http://0.0.0.0:{user_port}");
-

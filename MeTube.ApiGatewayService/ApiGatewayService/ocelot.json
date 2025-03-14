@@ -5,7 +5,7 @@
             "DownstreamScheme": "http",
             "DownstreamHostAndPorts": [
                 {
-                    "Host": "__OCELOT_DOWNSTREAM_HOST__",
+                    "Host": "metube-videoservice",
                     "Port": 5001
                 }
             ],
@@ -19,7 +19,7 @@
             "DownstreamScheme": "http",
             "DownstreamHostAndPorts": [
                 {
-                    "Host": "__OCELOT_DOWNSTREAM_HOST__",
+                    "Host": "metube-genreservice",
                     "Port": 5002
                 }
             ],
@@ -31,7 +31,7 @@
             "DownstreamScheme": "http",
             "DownstreamHostAndPorts": [
                 {
-                    "Host": "__OCELOT_DOWNSTREAM_HOST__",
+                    "Host": "metube-azureservice",
                     "Port": 5003
                 }
             ],
@@ -44,32 +44,19 @@
             "DownstreamScheme": "http",
             "DownstreamHostAndPorts": [
                 {
-                    "Host": "__OCELOT_DOWNSTREAM_HOST__",
+                    "Host": "userservice",
                     "Port": 5004
                 }
             ],
             "UpstreamPathTemplate": "/api/users/{everything}",
             "UpstreamHttpMethod": ["POST","PUT","GET","DELETE"]
-        },
+        },        
         {
             "DownstreamPathTemplate": "/{everything}",
             "DownstreamScheme": "http",
             "DownstreamHostAndPorts": [
                 {
-                    "Host": "__OCELOT_DOWNSTREAM_HOST__",
-                    "Port": 5005
-                }
-            ],
-            "UpstreamPathTemplate": "/api/history/{everything}",
-            "UpstreamHttpMethod": ["POST","PUT","GET","DELETE"]
-        },
-        
-        {
-            "DownstreamPathTemplate": "/{everything}",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "__OCELOT_DOWNSTREAM_HOST__",
+                    "Host": "metube-historyservice",
                     "Port": 5005
                 }
             ],
@@ -82,7 +69,7 @@
             "DownstreamScheme": "http",
             "DownstreamHostAndPorts": [
                 {
-                    "Host": "__OCELOT_DOWNSTREAM_HOST__",
+                    "Host": "metube-authenticationservice",
                     "Port": 5006
                 }
             ],
@@ -93,6 +80,6 @@
         
     ],
     "GlobalConfiguration": {
-       "BaseUrl" : "__OCELOT_BASE_URL__"
+       "BaseUrl" : "__OCELOT_BASEURL__"
     }
 }

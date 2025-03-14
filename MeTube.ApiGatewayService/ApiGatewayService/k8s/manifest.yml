@@ -15,7 +15,7 @@ spec:
       containers: 
       - name: apigatewayservice
         image: noelstark/apiservice:latest
-        imagePullPolicy: IfNotPresent
+        imagePullPolicy: Always
         resources:
           requests:
             cpu: 100m
@@ -29,7 +29,7 @@ spec:
           - name: OCELOT_DOWNSTREAM_HOST
             value: host.docker.internal
           - name: OCELOT_BASE_URL
-            value: host.docker.internal
+            value: apigatewayservice
           - name: User_Port
             value: "5000"
 ---
