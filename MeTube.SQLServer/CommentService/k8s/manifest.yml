@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: commentsqlserver
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: commentsqlserver
+  template:
+    metadata:
+      labels:
+        app: commentsqlserver
+    spec:
+      containers:
+        - name: commentsqlserver
+          image: noelstark/commentsqlserver:latest
+          imagePullPolicy: IfNotPresent
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 2Gi
+          env:
+            - name: SA_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: sql-secret
+                  key: DB_PASSWORD
+            - name: ACCEPT_EULA
+              value: "Y"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: commentsqlserver
+spec:
+  selector:
+    app: commentsqlserver
+  type: LoadBalancer
+  ports:
+    - port: 4996
+      targetPort: 1433

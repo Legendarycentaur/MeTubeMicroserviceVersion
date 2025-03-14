@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: historysqlserver
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: historysqlserver
+  template:
+    metadata:
+      labels:
+        app: historysqlserver
+    spec:
+      containers:
+        - name: historysqlserver
+          image: noelstark/historysqlserver:latest
+          imagePullPolicy: IfNotPresent
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 2Gi
+          env:
+            - name: SA_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: sql-secret
+                  key: DB_PASSWORD
+            - name: ACCEPT_EULA
+              value: "Y"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: historysqlserver
+spec:
+  selector:
+    app: historysqlserver
+  type: LoadBalancer
+  ports:
+    - port: 4997
+      targetPort: 1433
