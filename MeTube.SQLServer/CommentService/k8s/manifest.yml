@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: commentsqlserver
-          image: noelstark/commentsqlserver:latest
+          image: mcr.microsoft.com/mssql/server
           imagePullPolicy: IfNotPresent
           resources:
             requests:

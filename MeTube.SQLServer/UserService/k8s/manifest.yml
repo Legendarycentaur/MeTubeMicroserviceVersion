@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: usersqlserver
-          image: noelstark/usersqlserver:latest
+          image: mcr.microsoft.com/mssql/server
           imagePullPolicy: IfNotPresent
           resources:
             requests:
