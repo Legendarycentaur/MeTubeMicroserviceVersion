@@ -189,17 +189,22 @@ namespace MeTube.Web.ViewModels
 
         public async Task AddLikeForUser()
         {
-            HttpResponseMessage result = await _likeService.AddLikeAsAdminAsync(videoId, selectedUserEmail);
-            if ((int)result.StatusCode == 400)
+            var result = await _likeService.AddLikeAsAdminAsync(videoId, selectedUserEmail);
+            if (result == null)
             {
-                addLikeAsAdminText = "That User can not like this video";
+                addLikeAsAdminText = "That user is not valid for this";
             }
-            else if (result.IsSuccessStatusCode)
+            else
             {
-                addLikeAsAdminText = "Successfully added";
+                addLikeAsAdminText = "Successfully switched like for user";
             }
+            
+            // else if (result.IsSuccessStatusCode)
+            // {
+            //     addLikeAsAdminText = "Successfully added";
+            // }
             isLikesLoaded = false;
-            //await LoadLikes();
+            await LoadLikes();
         }
 
 
