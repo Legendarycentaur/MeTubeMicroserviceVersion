@@ -24,8 +24,21 @@ using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
 
-    Task.Delay(4000).Wait();
-    db.Database.Migrate();
+    int maxRetries = 5;
+    int retryCount = 0;
+    while (retryCount < maxRetries)
+    {
+        try
+        {
+            Task.Delay(4000).Wait();
+            db.Database.Migrate(); // Apply migrations  
+            break;
+        }
+        catch (Exception)
+        {
+            retryCount++;
+        }
+    }
 }
 await Task.Run(async () =>
 {

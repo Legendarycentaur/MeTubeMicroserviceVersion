@@ -27,7 +27,7 @@ public class Program
         builder.Services.AddEndpointsApiExplorer();
         builder.Services.AddOpenApi();
         var connectionString = Environment.GetEnvironmentVariable("DefaultConnection_VIDEO");
-
+        Console.WriteLine("Connection string: " + connectionString);
         builder.Services.AddDbContext<ApplicationDbContext>(options => options.UseSqlServer(connectionString));
 
         builder.WebHost.ConfigureKestrel(options =>
@@ -47,8 +47,22 @@ public class Program
         using (var scope = app.Services.CreateScope())
         {
             var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
-            Task.Delay(4000).Wait();
-            db.Database.Migrate(); // Apply migrations          
+            int maxRetries = 5;
+            int retryCount = 0;
+            while (retryCount < maxRetries)
+            {
+                try
+                {
+                    Task.Delay(4000).Wait();
+                    db.Database.Migrate(); // Apply migrations  
+                    break;
+                }
+                catch (Exception)
+                {
+                    retryCount++;
+                }
+            }
+        
         }
         // app.UseHttpsRedirection();
         app.MapControllers();

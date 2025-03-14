@@ -13,14 +13,14 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(connectionString);
 });
 
-builder.Services.AddControllers();  
+builder.Services.AddControllers();
 
 
 builder.Services.AddOpenApi();
 
 builder.WebHost.ConfigureKestrel(serverOptions =>
 {
-    serverOptions.ListenAnyIP(5002); 
+    serverOptions.ListenAnyIP(5002);
 });
 
 var app = builder.Build();
@@ -28,8 +28,21 @@ var app = builder.Build();
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
-    Task.Delay(4000).Wait();
-    db.Database.Migrate(); // Apply migrations
+    int maxRetries = 5;
+    int retryCount = 0;
+    while (retryCount < maxRetries)
+    {
+        try
+        {
+            Task.Delay(4000).Wait();
+            db.Database.Migrate(); // Apply migrations  
+            break;
+        }
+        catch (Exception)
+        {
+            retryCount++;
+        }
+    }
 }
 
 // Configure the HTTP request pipeline.
@@ -43,7 +56,7 @@ if (app.Environment.IsDevelopment())
 app.UseRouting(); // Registrera routing
 app.UseEndpoints(endpoints =>
 {
-    endpoints.MapControllers();  
+    endpoints.MapControllers();
 });
 
 
