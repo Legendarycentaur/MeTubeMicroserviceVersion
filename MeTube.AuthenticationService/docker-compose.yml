@@ -7,7 +7,7 @@ services:
     ports:
       - "5006:5006"
     environment:
-      - USER_API=http://apigatewayservice:5000/api/users
+      - USER_API=http://host.docker.internal:5000/api/users
       - Auth_Port=5006
     networks:
       - default_network

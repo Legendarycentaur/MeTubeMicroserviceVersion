@@ -26,6 +26,8 @@ spec:
           env:
             - name: Auth_Port
               value: "5006"
+            - name: USER_API
+              value: http://apigatewayservice:5000/api/users
           ports:
             - containerPort: 5006
 ---
