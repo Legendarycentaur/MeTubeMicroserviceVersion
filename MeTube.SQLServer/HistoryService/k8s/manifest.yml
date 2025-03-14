@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: historysqlserver
-          image: noelstark/historysqlserver:latest
+          image: mcr.microsoft.com/mssql/server
           imagePullPolicy: IfNotPresent
           resources:
             requests:
