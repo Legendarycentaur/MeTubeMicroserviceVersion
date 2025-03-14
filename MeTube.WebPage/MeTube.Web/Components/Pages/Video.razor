@@ -65,7 +65,7 @@
                                         {
                                             <tr class="justify-content-center">
                                                 <td><p>@liker.Email</p></td>
-                                                <button class="btn btn-danger w-100" @onclick="async ()=>{await vm.RemoveLike(liker.userId); await vm.LoadLikes(); StateHasChanged();}">Remove Like</button>
+                                                <button class="btn btn-danger w-100" @onclick="async ()=>{await vm.RemoveLike(liker.userId); await vm.LoadLikes(); await vm.LoadLikers(); StateHasChanged();}">Remove Like</button>
                                             </tr>
                                         }
                                     }

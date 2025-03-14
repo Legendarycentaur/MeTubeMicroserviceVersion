@@ -198,19 +198,14 @@ namespace MeTube.Web.ViewModels
             {
                 addLikeAsAdminText = "Successfully switched like for user";
             }
-            
-            // else if (result.IsSuccessStatusCode)
-            // {
-            //     addLikeAsAdminText = "Successfully added";
-            // }
             isLikesLoaded = false;
             await LoadLikes();
         }
 
-
+        
         public async Task DeleteVideo(int videoID)
         {
-            string getUrl = $"/video/{videoID}";
+            string getUrl = $"/videos/{videoID}";
             await _restService.DeleteAsync(getUrl);
             _navigationManager.NavigateTo("/"); //Navigate away from the deleted video.
         }

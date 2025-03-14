@@ -22,6 +22,10 @@ namespace MeTube.Web.Services
         {
             string url = $"videos/likes/{like.VideoId}/toggle-like";
             var response = await _restService.PostAsync(url, like);
+            if (!response.IsSuccessStatusCode)
+            {
+                return null;
+            }
             return await response.Content.ReadFromJsonAsync<VideoLikeDTO>();
         }
 
@@ -36,7 +40,7 @@ namespace MeTube.Web.Services
             int userid = await _restService.GetAsync<int>($"users/GetUserIdOnEmail/{userEmail}");
             if (userid != default)
             {
-               var result = await ToggleLikeAsync(new Like(videoId, userid));
+               var result = await ToggleLikeAsync(new Like(userid, videoId));
                if (result != null)
                {
                    return result;

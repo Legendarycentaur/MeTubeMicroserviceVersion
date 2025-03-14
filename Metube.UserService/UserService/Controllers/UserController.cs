@@ -11,6 +11,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using RabbitMQ.Client;
 using System.Diagnostics;
+using MeTube.UserService.DTOs;
 namespace UserService
 {
     [Route("")]
@@ -85,14 +86,14 @@ namespace UserService
                 return StatusCode(500);
             }
         }
-        [HttpGet("getuser")]
+        [HttpGet("getuser/{userId}")]
         public async Task<ActionResult> GetFullUser(int userId)
         {
             try
             {
-                User? user = await _dbContext.Users.FirstOrDefaultAsync(x => x.Id == userId);
+                User? user = await _dbContext.Users.Include(x=> x.Role).FirstOrDefaultAsync(x => x.Id == userId);
                 if (user is null) return NotFound();
-                return Ok(user);
+                return Ok(_mapper.Map<UserDTO>(user));
             }
             catch (Exception)
             {

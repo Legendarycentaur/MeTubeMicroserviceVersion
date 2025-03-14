@@ -266,6 +266,17 @@ namespace MeTube.VideoUpload.Controllers
 
             return Ok(_mapper.Map<List<VideoRecommendedDTO>>(recommendedVideos));
         }
+
+        [HttpGet("getvideosbyuser/{userId}")]
+        public async Task<ActionResult> GetVideos(int userId)
+        {
+            var videos = await _context.Videos.Where(v=>v.UserId == userId).ToListAsync();
+            if (videos is null)
+            {
+                return NotFound("Video not found");
+            }
+            return Ok(_mapper.Map<List<VideoDataDTO>>(videos));
+        }
 /// <summary>
 /// Used to delete a video from the database (NOT TESTABLE YET)
 /// </summary>

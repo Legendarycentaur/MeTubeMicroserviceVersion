@@ -1,6 +1,7 @@
 using System;
 using AutoMapper;
 using MeTube.Web.Entities;
+using MeTube.Web.DTOs;
 
 namespace MeTube.Web.profiles;
 

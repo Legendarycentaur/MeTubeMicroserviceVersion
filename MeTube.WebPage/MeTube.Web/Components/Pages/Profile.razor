@@ -1,0 +1,82 @@
+﻿@page "/profile"
+@rendermode InteractiveServer
+@using MeTube.Web.ViewModels;
+@using System.Security.Claims
+@inject CustomAuthenticationService AuthService
+@inject ProfileVM vm
+
+<AuthorizeView>
+    <Authorized>
+        <div class="container mt-4">
+            <!-- Profile card -->
+            <div class="card shadow-sm bg-body-secondary" style="padding: 20px; border-radius: 8px;">
+                <div class="card-header bg-body-secondary">
+                    <h3>Profile</h3>
+                </div>
+                <div class="card-body">
+                    <p><strong>Role:</strong> @vm.Role</p>
+                    <p><strong>Email:</strong> @vm.Email</p>
+                    <div class="d-flex align-items-center">
+                        <p class="mb-0"><strong>Password:</strong></p>
+                        <input type="@vm.passwordtype" class="form-control mx-2" value="@vm.Password" readonly style="max-width: 150px;" />
+                        <button class="btn @(vm.passwordtype == "password" ? "btn-primary" : "btn-danger") btn-sm ms-2"
+                                style="width: 80px; font-size: 14px; padding: 6px 12px; border-radius: 5px;"
+                                @onclick="() =>
+                                {
+                                     vm.ChangePasswordView();
+                                     StateHasChanged();
+                                }">
+                                @(vm.passwordtype == "password" ? "Show" : "Hide")
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Video List -->
+            <div class="card shadow-sm mt-4 bg-body-secondary" style="padding: 20px; border-radius: 8px;">
+                <h4>Your Videos</h4>
+                <table class="table text-center bg-body-secondary">
+                    <thead class="bg-body-secondary">
+                        <tr>
+                            <th class="text-center bg-body-secondary" style="width: 120px;">Thumbnail</th>
+                            <th class="text-center bg-body-secondary" style="width: 180px;">Title</th>
+                            <th class="text-center bg-body-secondary" style="max-width: 250px;">Description</th>
+                            <th class="text-center bg-body-secondary" style="width: 100px;">Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody class="bg-body-secondary">
+                        @foreach (var video in vm.videos)
+                        {
+                            <tr class="bg-body-secondary">
+                                <td class="bg-body-secondary" style="width: 120px; padding-left: 15px; vertical-align: middle;">
+                                    <a href="/video/@video.Id">
+                                        <img src="@video.ImagePath"
+                                             alt="Thumbnail for @video.Title"
+                                             style="width: 100px; height: 60px; object-fit: contain; border-radius: 5px; background-color: transparent;">
+                                    </a>
+                                </td>
+                                <td class="text-center bg-body-secondary" style="vertical-align: middle;">@video.Title</td>
+                                <td class="text-center bg-body-secondary" style="max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: middle;"
+                                    title="@video.Description">
+                                    @(video.Description.Length > 50 ? video.Description.Substring(0, 50) + "..." : video.Description)
+                                </td>
+                                <td class="text-center bg-body-secondary" style="vertical-align: middle;">
+                                    <button class="btn btn-danger btn-sm"
+                                            style="width: 80px; font-size: 14px; padding: 6px 12px; border-radius: 5px;"
+                                            @onclick="async ()=>{await vm.RemoveVideoUser(video.Id, int.Parse(AuthService.CurrentUser.FindFirst(ClaimTypes.NameIdentifier).Value)); StateHasChanged();}">
+                                        Remove
+                                    </button>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </Authorized>
+    <NotAuthorized>
+        <p>You are not authorized, please login first</p>
+    </NotAuthorized>
+</AuthorizeView>
+   

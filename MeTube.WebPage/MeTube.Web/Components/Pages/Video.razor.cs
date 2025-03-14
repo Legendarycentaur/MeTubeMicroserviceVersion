@@ -46,7 +46,7 @@ namespace MeTube.Web.Components.Pages
         {
             if (firstRender)
             {
-                // _userService.CheckForExistingUser();
+                _userService.CheckForExistingUser();
             }
             return base.OnAfterRenderAsync(firstRender);
         }
