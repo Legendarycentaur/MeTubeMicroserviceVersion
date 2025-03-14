@@ -25,8 +25,11 @@ namespace AuthenticationService.Controllers
         {
             try
             {
+                Console.WriteLine("Trying to log in"); 
                 if (user == null) return BadRequest();
                 AuthResult? loginResult = await _authenticationService.AuthenticateAsync(user);
+                Console.WriteLine("Tried to Authenticate"); 
+
                 if (loginResult.StatusCode != HttpStatusCode.OK)  return StatusCode((int)loginResult.StatusCode);
                 return Ok(loginResult);
             }
