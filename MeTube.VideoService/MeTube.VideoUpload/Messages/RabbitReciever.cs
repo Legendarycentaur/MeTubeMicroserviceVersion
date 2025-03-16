@@ -2,16 +2,21 @@ using System;
 using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
+using MeTube.UserService.Data;
 using MeTube.VideoUpload.Messages;
+using Microsoft.EntityFrameworkCore;
 using RabbitMQ.Client;
 using RabbitMQ.Client.Events;
 
 public class RabbitReceiver
 {
     private readonly ConnectionFactory _factory;
+    private readonly IServiceScopeFactory _scopeFactory;
 
-    public RabbitReceiver()
+    public RabbitReceiver(IServiceScopeFactory scopeFactory)
     {
+        _scopeFactory = scopeFactory ?? throw new ArgumentNullException(nameof(scopeFactory));
+        
         _factory = new ConnectionFactory()
         {
             HostName = "rabbitmq",
@@ -38,19 +43,33 @@ public class RabbitReceiver
             var body = ea.Body.ToArray();
             var message = Encoding.UTF8.GetString(body);
 
-            // Deserialize message (assuming it's a JSON object containing an ID)
             var userDeletedMessage = JsonSerializer.Deserialize<UserDeletedMessage>(message);
             Console.WriteLine($"Received deleted user message: {userDeletedMessage.Id}");
 
-            // Simulate async work
-            await Task.Delay(500);
-
-            // Here, you can add logic to delete videos belonging to this user.
+            await DeleteVideosForUser(userDeletedMessage.Id);
         };
 
         await channel.BasicConsumeAsync(queue: queueName, autoAck: true, consumer: consumer);
 
         // Keep the consumer running
         await Task.Delay(-1);
+    }
+
+    private async Task DeleteVideosForUser(int userId)
+    {
+        using var scope = _scopeFactory.CreateScope();
+        var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+
+        var userVideos = await dbContext.Videos.Where(v => v.UserId == userId).ToListAsync(); // maybe without async?
+        if (!userVideos.Any())
+        {
+            Console.WriteLine($"[RabbitMQ] No videos found for user {userId}");
+            return;
+        }
+
+        dbContext.Videos.RemoveRange(userVideos);
+        await dbContext.SaveChangesAsync();
+
+        Console.WriteLine($"[RabbitMQ] Deleted all videos for user {userId}");
     }
 }
