@@ -40,7 +40,7 @@ metadata:
 spec:
   selector:
     app: apigatewayservice
-  type: ClusterIP
+  type: LoadBalancer
   ports:
     - port: 5000
       targetPort: 5000
