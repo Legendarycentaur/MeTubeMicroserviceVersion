@@ -37,6 +37,7 @@ jobs:
     
       - name: kubectl script
         run: |
+          ls
           kubectl apply -f AuthenticationService/k8s/manifest.yml
           kubectl get pods
           kubectl get namespaces
