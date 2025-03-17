@@ -38,7 +38,7 @@ metadata:
 spec:
   selector:
     app: authservice
-  type: LoadBalancer
+  type: ClusterIP
   ports:
     - port: 5006
       targetPort: 5006
