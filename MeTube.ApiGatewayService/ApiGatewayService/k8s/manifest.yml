@@ -14,7 +14,7 @@ spec:
     spec:
       containers: 
       - name: apigatewayservice
-        image: noelstark/apiservice:latest
+        image: metubestackoverflowers.azurecr.io/apigateway:1
         imagePullPolicy: Always
         resources:
           requests:
