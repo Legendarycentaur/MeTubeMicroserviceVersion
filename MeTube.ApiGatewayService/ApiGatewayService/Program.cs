@@ -24,10 +24,10 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
     
 }
-else
-{
-    user_port = app.Configuration.GetValue<int>("User_Port");
-}
+// else
+// {
+//     user_port = app.Configuration.GetValue<int>("User_Port");
+// }
 
 app.UseHttpsRedirection();
 
