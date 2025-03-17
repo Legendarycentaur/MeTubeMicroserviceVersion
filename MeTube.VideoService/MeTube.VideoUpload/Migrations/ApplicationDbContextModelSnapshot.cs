@@ -72,6 +72,22 @@ namespace MeTube.VideoUpload.Migrations
 
                     b.ToTable("Videos");
                 });
+
+            modelBuilder.Entity("MeTube.VideoUpload.Entities.Like", b =>
+                {
+                    b.HasOne("MeTube.VideoUpload.Entities.Video", "Video")
+                        .WithMany("Likes")
+                        .HasForeignKey("VideoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Video");
+                });
+
+            modelBuilder.Entity("MeTube.VideoUpload.Entities.Video", b =>
+                {
+                    b.Navigation("Likes");
+                });
 #pragma warning restore 612, 618
         }
     }
