@@ -1,21 +1,13 @@
-# Creates a resource group in your Azure account.
-# Note:
-# - The block type is "resource" since we are defining a resource.
-# - The resource we are defining is "azurerm_resource_group" (an Azure Resource Group).
-# - "main" is the name used to identify the resource in Terraform as "azurerm_resource_group.main"
-# - "name" is the name of the resource group in Azure.
-# - "location" is the region in Azure (where the resource group metadata will be stored).
-# - Notice how the Terrform variables (defined in the file "variables.tf") are used:
-#   - "var.app_name" refers to the variable "app_name" and returns its associated value.
-#   - "var.location" refers to the variable "location" and returns its associated value.
-
+#
+# Creates a resource group for FlixTube in your Azure account.
+#
 resource "azurerm_resource_group" "main" {
   name     = var.app_name
   location = var.location
 }
 
-resource "azurerm_user_assigned_identity" "example" {
+resource "azurerm_user_assigned_identity" "main" {
   location            = azurerm_resource_group.main.location
-  name                = "githubactions"
+  name                = "userassignedidentity"
   resource_group_name = azurerm_resource_group.main.name
 }
