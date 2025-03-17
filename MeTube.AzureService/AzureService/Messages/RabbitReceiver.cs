@@ -70,8 +70,8 @@ namespace AzureService.Messages
         {
             try
             {
-                string videoContainer = "videoblobs"; // Ensure this is the correct container name
-                string imageContainer = "imageblobs"; // Ensure this is the correct container name
+                string videoContainer = "videoblobs"; 
+                string imageContainer = "imageblobs"; 
 
                 var videoContainerClient = _blobServiceClient.GetBlobContainerClient(videoContainer);
                 var imageContainerClient = _blobServiceClient.GetBlobContainerClient(imageContainer);
