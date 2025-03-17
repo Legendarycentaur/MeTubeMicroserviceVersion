@@ -30,22 +30,24 @@ jobs:
           docker build -t ${{ secrets.DOCKER_USERNAME}}/authservice:latest ./AuthenticationService
           docker push ${{ secrets.DOCKER_USERNAME}}/authservice:latest
 
-      - name: Azure login
-        uses: azure/login@v1.4.6
+      - uses: tale/kubectl-action@v1
         with:
-            client-id: ${{ secrets.AZURE_CLIENT_ID }}
-            tenant-id: ${{ secrets.AZURE_TENANT_ID }}
-            subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+            base64-kube-config: ${{ secrets.KUBE_CONFIG_ANTON }}
+            kubectl-version: v1.24.2
     
-      - name: Azure CLI script
-        uses: azure/cli@v2
-        with:
-            azcliversion: latest
-            inlineScript: |
-              az account list --output table 
-              az account set --subscription ${{ secrets.AZURE_SUBSCRIPTION_ID_METUBE_ANTON }}
-              az group list -o table
-              az resource list -n MeTubeStackOverflowers -o table
+      - name: uberctl script
+        run: |
+          echo ${{ secrets.KUBE_CONFIG_ANTON }} | base64 -d > kubeconfig
+          cat kubeconfig
+          kubectl get pods
+          kubectl get svc
+          kubectl get deploy
+          kubectl get all
+          kubectl apply -f MeTube.AuthenticationService/AuthenticationService/k8s/manifest.yml
+          kubectl get pods
+          kubectl get svc
+          kubectl get deploy
+          kubectl get all
 
         
 
