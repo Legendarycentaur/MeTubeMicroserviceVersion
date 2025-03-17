@@ -13,3 +13,9 @@ resource "azurerm_resource_group" "main" {
   name     = var.app_name
   location = var.location
 }
+
+resource "azurerm_user_assigned_identity" "example" {
+  location            = azurerm_resource_group.main.location
+  name                = "githubactions"
+  resource_group_name = azurerm_resource_group.main.name
+}
