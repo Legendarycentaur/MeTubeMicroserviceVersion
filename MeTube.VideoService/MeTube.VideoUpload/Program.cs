@@ -41,6 +41,9 @@ public class Program
         builder.Services.AddScoped<IStreamingService, StreamingService>();
 
         builder.Services.AddScoped<ILikedUserService, LikedUsersService>();
+        
+        builder.Services.AddSingleton<IRabbitMqPublisher, RabbitPublisher>();
+
 
         builder.Services.AddSingleton<RabbitReceiver>();
 

@@ -1,4 +1,5 @@
 using Azure.Storage.Blobs;
+using AzureService.Messages;
 using Microsoft.Extensions.Azure;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -15,7 +16,7 @@ builder.Services.AddAzureClients(clientBuilder =>
 builder.WebHost.ConfigureKestrel(options => {
             options.Limits.MaxRequestBodySize = long.MaxValue;
 });
-
+builder.Services.AddHostedService<RabbitReceiver>();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

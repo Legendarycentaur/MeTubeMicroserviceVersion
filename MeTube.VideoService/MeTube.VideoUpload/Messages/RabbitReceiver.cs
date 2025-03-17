@@ -12,9 +12,11 @@ public class RabbitReceiver
 {
     private readonly ConnectionFactory _factory;
     private readonly IServiceScopeFactory _scopeFactory;
+    private readonly IRabbitMqPublisher _rabbitMqPublisher;
 
-    public RabbitReceiver(IServiceScopeFactory scopeFactory)
+    public RabbitReceiver(IServiceScopeFactory scopeFactory, IRabbitMqPublisher rabbitMqPublisher)
     {
+        _rabbitMqPublisher = rabbitMqPublisher;
         _scopeFactory = scopeFactory ?? throw new ArgumentNullException(nameof(scopeFactory));
         
         _factory = new ConnectionFactory()
@@ -66,6 +68,12 @@ public class RabbitReceiver
             Console.WriteLine($"[RabbitMQ] No videos found for user {userId}");
             return;
         }
+
+        foreach (var video in userVideos)
+    {
+        // Publish message to AzureService to delete video and thumbnail
+        await _rabbitMqPublisher.PublishVideoDeletion(video.VideoPath, video.ImagePath);
+    }
 
         dbContext.Videos.RemoveRange(userVideos);
         await dbContext.SaveChangesAsync();
