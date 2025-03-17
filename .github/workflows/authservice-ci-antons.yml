@@ -37,7 +37,14 @@ jobs:
     
       - name: kubectl script
         run: |
-          kubectl get pods -o wide
+          kubectl get pods
+          kubectl get namespaces
+          kubectl get svc
+          kubectl get deploy
+          kubectl get all
+          kubectl get services
+          
+
         
 
          
