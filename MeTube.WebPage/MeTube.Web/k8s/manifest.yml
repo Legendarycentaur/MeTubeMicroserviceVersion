@@ -38,7 +38,7 @@ metadata:
 spec:
   selector:
     app: webpage
-  type: ClusterIP
+  type: LoadBalancer
   ports:
     - port: 5114
       targetPort: 5114

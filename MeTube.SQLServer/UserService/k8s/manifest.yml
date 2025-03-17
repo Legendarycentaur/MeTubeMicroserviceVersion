@@ -39,7 +39,7 @@ metadata:
 spec:
   selector:
     app: usersqlserver
-  type: LoadBalancer
+  type: ClusterIP
   ports:
     - port: 4999
       targetPort: 1433
