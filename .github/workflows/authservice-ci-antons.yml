@@ -37,16 +37,7 @@ jobs:
     
       - name: kubectl script
         run: |
-          kubectl get pods
-          kubectl get svc
-          kubectl get deploy
-          kubectl get all
-          kubectl apply -f MeTube.AuthenticationService/AuthenticationService/k8s/manifest.yml
-          kubectl get pods
-          kubectl get svc
-          kubectl get deploy
-          kubectl get all
-
+          kubectl get pods -o wide
         
 
          
