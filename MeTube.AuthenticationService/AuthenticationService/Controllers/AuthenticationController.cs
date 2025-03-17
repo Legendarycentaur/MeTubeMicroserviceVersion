@@ -15,6 +15,10 @@ namespace AuthenticationService.Controllers
         {
             _authenticationService = authenticationService;
         }
+        [HttpGet]
+        public async Task<IActionResult> HealthCheck(){
+            return Ok("Healthy");
+        }
         /// <summary>
         /// Used for logging in a user
         /// </summary>
@@ -26,7 +30,7 @@ namespace AuthenticationService.Controllers
             try
             {
                 if (user == null) return BadRequest();
-                AuthResult? loginResult = await _authenticationService.AuthenticateAsync(user);
+                AuthResult? loginResult = await _authenticationService.AuthenticateAsync(user); 
                 if (loginResult.StatusCode != HttpStatusCode.OK)  return StatusCode((int)loginResult.StatusCode);
                 return Ok(loginResult);
             }

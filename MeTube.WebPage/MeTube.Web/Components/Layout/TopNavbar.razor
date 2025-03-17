@@ -1,0 +1,23 @@
+﻿@rendermode InteractiveServer
+@using System.Security.Claims
+@inject CustomAuthenticationService AuthService
+<nav class="nav navbar w-100 border-bottom border-1 border-secondary-subtle pb-3">
+
+	<div class="navbar-form w-50 me-auto ms-auto"/>
+	
+		<AuthorizeView>
+			<Authorized>
+				<a class="fw-light btn btn-outline-primary mx-2" href="/upload">Upload</a>  @*Link to upload page*@
+				<a class="fw-bold btn btn-outline-primary mx-2" href="/login">Logout</a> @*Log out command*@
+				<a class="fw-light btn navbar-text mx-2" href="/profile">@(AuthService.CurrentUser.Identity.Name)</a> @*Link to profile*@
+
+			</Authorized>
+			<NotAuthorized>
+				<a class="fw-light btn btn-outline-primary mx-2" href="/upload">Upload</a>  @*Link to upload page*@
+				<a class="fw-bold btn btn-outline-primary mx-2" href="/login">Login</a>  @*Link to upload page*@
+			</NotAuthorized>
+		</AuthorizeView>
+</nav>
+
+
+

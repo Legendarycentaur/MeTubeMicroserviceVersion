@@ -41,8 +41,7 @@ builder.Services.AddScoped<VideoVM>();
 builder.Services.AddScoped<HomeVM>();
 builder.Services.AddScoped<HistoryVM>();
 builder.Services.AddScoped<UploadVM>();
-
-
+builder.Services.AddScoped<ProfileVM>();
 
 builder.Services.AddScoped<UserManagementVM>();
 builder.Services.AddScoped<UserHistoryVM>();

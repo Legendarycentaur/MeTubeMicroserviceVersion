@@ -25,5 +25,5 @@ jobs:
         run: |
           cd MeTube.VideoService
           ls
-          docker build -t ${{ secrets.DOCKER_USERNAME}}/videoservice:latest ./VideoService
+          docker build -t ${{ secrets.DOCKER_USERNAME}}/videoservice:latest .
           docker push ${{ secrets.DOCKER_USERNAME}}/videoservice:latest

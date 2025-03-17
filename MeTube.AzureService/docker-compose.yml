@@ -1,6 +1,6 @@
 services:
 #Azure Service
-  metube-azureservice:
+  azureservice:
     build:
       context: .
       dockerfile: Dockerfile
@@ -11,6 +11,7 @@ services:
     environment:
       - AZURESERVICE_PORT=5003
       - RabbitMQ__Host=rabbitmq 
+      - BLOBSTORAGE=${BLOBSTORAGE_CONNECTION_STRING}
     env_file:
       - .env
     networks:

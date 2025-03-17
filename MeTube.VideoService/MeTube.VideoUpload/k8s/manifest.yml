@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: videoservice
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: videoservice
+  template:
+    metadata:
+      labels:
+        app: videoservice
+    spec:
+      containers: 
+      - name: videoservice
+        image: noelstark/videoservice:latest
+        imagePullPolicy: Always
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+          limits:
+            cpu: 500m
+            memory: 2Gi
+        env:
+        - name: DefaultConnection
+          valueFrom:
+            secretKeyRef:
+              name: videoservice-secret
+              key: DB_CONNECTION_STRING_VIDEO
+        - name: AZURE_API
+          value: "http://metube-apigateway:5000/"
+        - name: VIDEOSERVICE_PORT
+          value: "5001"
+        ports:
+        - containerPort: 5001
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: videoservice
+spec:
+  selector:
+    app: videoservice
+  type: LoadBalancer
+  ports:
+    - port: 5001
+      targetPort: 5001

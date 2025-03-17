@@ -8,11 +8,17 @@ public class Video
         public int Id { get; set; } = 0;
         public int UserId { get; set; } = 0;
         public int GenreId { get; set; } = 0;
+        [NotMapped]
+        public string Genre { get; set; } = string.Empty;
         public string Title { get; set; } = string.Empty;
         public string Description { get; set; } = string.Empty;
         public string VideoPath { get; set; } = string.Empty;
         public string ImagePath { get; set; } = string.Empty;
-        public List<Like> Likes {get; set;}
+
+        public long Likes { get; set; } = 0;
+
+        public List<Like> LikesList {get; set;}
+
         [NotMapped]
         public bool IsDeleting { get; set; } = false;
         public Video()

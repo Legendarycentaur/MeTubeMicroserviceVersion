@@ -17,6 +17,7 @@ using File = System.IO.File;
 using MeTube.Web.Components.Pages;
 using MeTube.Web.Entities;
 using MeTube.Web.DTOs;
+using MeTube.Entity.DTOs;
 // using History = MeTube.Entity.Entities.History;
 // using Video = MeTube.Entity.Entities.Video;
 // using MeTube.Entity.DTOs;
@@ -36,7 +37,7 @@ namespace MeTube.Web.ViewModels
         private readonly NavigationManager _navigationManager;
         public bool isLiked { get; set; }
         public bool isLikesLoaded = false;
-        // public List<LikeUserDto>? Likers { get; set; }
+        public List<UserLike>? Likers { get; set; }
         public int likes { get; set; }
         public string selectedUserEmail { get; set; }
         public string addLikeAsAdminText { get; set; }
@@ -86,11 +87,17 @@ namespace MeTube.Web.ViewModels
             videoUrl =  Environment.GetEnvironmentVariable("VIDEO_API_URL") + $"/stream/{videoId}";
             Console.WriteLine(videoUrl);
             Console.WriteLine("LoadVideoData Ended");
-            //if (response.IsSuccessStatusCode)
-            //{
+            HttpResponseMessage response = await _restService.PostAsync("videos/getvideometadata",new List<int>{videoId});
+            if (response.IsSuccessStatusCode)
+            {
+                var videolist = await response.Content.ReadFromJsonAsync<List<Entities.Video>>();
+                videoTitle = videolist.First().Title;
+                videoDescription = videolist.First().Description;
+                videoAuthor = videolist.First().UserId.ToString();
+                
             //    videoUrl = $"https://localhost:5001/video/{videoId}";
             //    await LoadVideoDetails();
-            //}
+            }
         }
 
         public async Task LoadVideoDetails()
@@ -155,6 +162,13 @@ namespace MeTube.Web.ViewModels
             }
         }
 
+        public async Task LoadLikers(){
+            // if (showLikers)
+            // {
+                Likers = await _restService.GetAsync<List<UserLike>>($"videos/likes/{videoId}/likers");
+            // }
+        }
+
 
         //  ToggleLike-metoden: Hanterar både Like och Unlike i en knapp!
         public async Task ToggleLike(int currentUserId)
@@ -175,23 +189,23 @@ namespace MeTube.Web.ViewModels
 
         public async Task AddLikeForUser()
         {
-            HttpResponseMessage result = await _likeService.AddLikeAsAdminAsync(videoId, selectedUserEmail);
-            if ((int)result.StatusCode == 400)
+            var result = await _likeService.AddLikeAsAdminAsync(videoId, selectedUserEmail);
+            if (result == null)
             {
-                addLikeAsAdminText = "That User can not like this video";
+                addLikeAsAdminText = "That user is not valid for this";
             }
-            else if (result.IsSuccessStatusCode)
+            else
             {
-                addLikeAsAdminText = "Successfully added";
+                addLikeAsAdminText = "Successfully switched like for user";
             }
             isLikesLoaded = false;
-            //await LoadLikes();
+            await LoadLikes();
         }
 
-
+        
         public async Task DeleteVideo(int videoID)
         {
-            string getUrl = $"/video/{videoID}";
+            string getUrl = $"/videos/{videoID}";
             await _restService.DeleteAsync(getUrl);
             _navigationManager.NavigateTo("/"); //Navigate away from the deleted video.
         }

@@ -1,7 +1,7 @@
 
 services:
 #History Service
-  metube-historyservice:
+  historyservice:
     build:
       context: .
       dockerfile: HistoryService/Dockerfile

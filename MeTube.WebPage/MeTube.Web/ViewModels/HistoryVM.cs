@@ -29,13 +29,28 @@ namespace MeTube.Web.ViewModels
         public async Task Populate(int userId)
         {
             _userId = userId;
-            string getUrl = $"/history/{userId}";
-
-            var historyList = await _restService.GetAsync<List<Video>>(getUrl);
-            if (historyList != null)
+            string getUrl = $"history/{userId}";
+           
+            var historyList = await _restService.GetAsync<List<History>>(getUrl);
+            if(historyList == null)
             {
-                WatchedVideosItems = new ObservableCollection<Video>(historyList);
+                WatchedVideosItems = new ObservableCollection<Video>();
+                return;
             }
+            var videoIds = historyList.Select(x => x.VideoId).ToList();
+        
+            
+                var GetVideoMetadata = await _restService.PostAsync<List<int>>("Videos/GetVideoMetadata", videoIds);
+                if(GetVideoMetadata.IsSuccessStatusCode)
+                {
+                     List<Video> Videos = await GetVideoMetadata.Content.ReadFromJsonAsync<List <Video>>();
+                     WatchedVideosItems = new ObservableCollection<Video>(Videos);
+                }
+                else{
+
+                    Console.WriteLine("Error fetching video metadata");
+                    WatchedVideosItems = new ObservableCollection<Video>();
+                }
         }
 
         /// <summary>
@@ -43,7 +58,7 @@ namespace MeTube.Web.ViewModels
         /// </summary>
         public async Task DeleteItemAsync(Video video)
         {
-            string deleteUrl = $"/history/{_userId}/{video.Id}";
+            string deleteUrl = $"history/{_userId}/{video.Id}";
 
             try
             {

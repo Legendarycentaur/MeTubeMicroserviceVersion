@@ -24,7 +24,6 @@ public class Authentication : IAuthentication
         string? userApi = Environment.GetEnvironmentVariable("USER_API");
         if (userApi is null) return null;
         string getUrl = $"{userApi}/identifier?email={user.Email}&password={user.Password}";
-
         using (var client = new HttpClient())
         {
             var response = await client.GetAsync($"{getUrl}");

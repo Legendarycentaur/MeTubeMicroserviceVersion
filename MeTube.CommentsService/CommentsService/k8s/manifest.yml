@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: commentservice
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: commentservice
+  template:
+    metadata:
+      labels:
+        app: commentservice
+    spec:
+      containers: 
+      - name: commentservice
+        image: noelstark/commentservice:latest
+        imagePullPolicy: Always
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+          limits:
+            cpu: 500m
+            memory: 2Gi
+        env:
+        - name: DefaultConnection
+          valueFrom:
+            secretKeyRef:
+              name: commentservice-secret
+              key: DB_CONNECTION_STRING_COMMENT
+            
+        - name: Genre_Port
+          value: "5002"
+        ports:
+        - containerPort: 5002
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: commentservice
+spec:
+  selector:
+    app: commentservice
+  type: LoadBalancer
+  ports:
+    - port: 5002
+      targetPort: 5002
+    

@@ -1,6 +1,6 @@
 services:
 #API Gateway Service
-  metube-apigateway:
+  apigateway:
     build:
       context: .
       dockerfile: ApiGatewayService/Dockerfile

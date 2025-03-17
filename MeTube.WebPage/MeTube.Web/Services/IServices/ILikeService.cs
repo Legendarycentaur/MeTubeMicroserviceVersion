@@ -7,6 +7,6 @@ namespace MeTube.Web.Services.IServices
     {
         Task<VideoLikeDTO> GetLikesAsync(int videoId);
         Task<VideoLikeDTO?> ToggleLikeAsync(Like like);
-        Task<HttpResponseMessage> AddLikeAsAdminAsync(int videoId, string userEmail);
+        Task<VideoLikeDTO?> AddLikeAsAdminAsync(int videoId, string userEmail);
     }
 }

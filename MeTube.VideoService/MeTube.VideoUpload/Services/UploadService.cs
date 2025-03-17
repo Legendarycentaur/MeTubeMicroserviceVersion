@@ -103,7 +103,7 @@ public class UploadService : IUploadService
             MultipartFormDataContent content = new MultipartFormDataContent();
             content.Add(new StreamContent(filesection.FileStream), "file", filesection.FileName);
             
-            var result = await _httpClient.PostAsync(Environment.GetEnvironmentVariable("AZURE_API")+"api/azure", content);
+            var result = await _httpClient.PostAsync(Environment.GetEnvironmentVariable("AZURE_API")+"azure", content);
 
             filepaths.Add(result.Content.ReadAsStringAsync().Result);
             return filesection.FileStream.Length;

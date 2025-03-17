@@ -32,16 +32,21 @@ namespace MeTube.Web.Components.Pages
             // vm.Likers = null;
             // await vm.LoadCommentsAsync();
             await vm.LoadVideoData();
+            
+            if(AuthService.CurrentUser.IsInRole("Admin")){
+                await vm.LoadLikers();
+            }
+            
             // await vm.LoadVideoDetails();
             // await vm.SaveToUserHistory(videoId);
-            // await vm.LoadLikes();
+            await vm.LoadLikes();
         }
 
         protected override Task OnAfterRenderAsync(bool firstRender)
         {
             if (firstRender)
             {
-                // _userService.CheckForExistingUser();
+                _userService.CheckForExistingUser();
             }
             return base.OnAfterRenderAsync(firstRender);
         }
@@ -67,6 +72,9 @@ namespace MeTube.Web.Components.Pages
             }
             await vm.ToggleLike(int.Parse(AuthService.CurrentUser.FindFirst(ClaimTypes.NameIdentifier).Value));
             await vm.LoadLikes();
+            if(AuthService.CurrentUser.IsInRole("Admin")){
+                await vm.LoadLikers();
+            }
             StateHasChanged(); // 🚀 Uppdaterar UI
         }
     }

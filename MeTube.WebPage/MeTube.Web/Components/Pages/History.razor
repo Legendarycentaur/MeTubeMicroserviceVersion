@@ -12,34 +12,48 @@
 <PageTitle>History</PageTitle>
 <AuthorizeView>
 	<Authorized>
-		<div class="page-title">
-			<h1>History</h1>
-			<form class="navbar-form w-75 ms-auto" id="search" role="search" @onsubmit="vm.HandleSubmit">
-				<div class="input-group">
-					<input type="text" @bind="vm.SearchTerm" @bind:event="oninput" @onkeydown="vm.HandleKeyInput" class="form-control border-dark-subtle" placeholder="Search"> @*Filter videos by title*@
-					<button type="button" @onclick="vm.HandleSearch"class="btn btn-primary">Search</button> @*Execute search filter OR remove and make it search OnPropertyChanged *@
-				</div>
-			</form>
-		</div>
+		
+   <div class="container mt-5">
+    <h1 class="text-center mb-4">History</h1>
+    <div class="d-flex justify-content-center">
+        <form class="d-flex w-50" id="search" role="search" @onsubmit="vm.HandleSubmit">
+            <input type="text" class="form-control me-2" @bind="vm.SearchTerm" placeholder="Search">
+            <button class="btn btn-primary" type="submit">Search</button>
+        </form>
+    </div>
+</div>
 
-		@foreach (var item in vm.WatchedVideosItems)
-		{
-			<div class="row history-item align-items-center ">
-				<div class="col-md-3">
-					<div>
-						<img src="@item.ImagePath" alt="Placeholder thumbnail" class="object-fit-cover" style="max-height:120px; min-height:120px; max-width:220px; min-width:220px;" />
-					</div>
-				</div>
-				<div class="col-md-7">
-					<strong>@item.Title</strong>
-					<p>@item.Description</p>
-				</div>
-				<div class="col-md-1 more-container">
-					<img @onclick="() => vm.DeleteItemAsync(item)" src="/Images/delete.png" alt="Delete Item" id="deleteIcon" />
-					<img src="/Images/more.png" alt="More" />
-				</div>
-			</div>
-		}
+<!-- Lägg till extra spacing för listan -->
+<div class="container mt-4">
+    @if (vm.WatchedVideosItems is null || !vm.WatchedVideosItems.Any())
+    {
+        <p class="text-center text-muted mt-4">No history available. Start watching videos!</p>
+    }
+    else
+    {
+        @foreach (var item in vm.WatchedVideosItems)
+        {
+            <div class="card mb-3 shadow-sm p-3 bg-white rounded">
+                <div class="row g-0">
+                    <div class="col-md-3">
+                        <img src="@item.ImagePath" class="img-fluid rounded" alt="Video Thumbnail">
+                    </div>
+                    <div class="col-md-7">
+                        <div class="card-body">
+                            <h5 class="card-title">@item.Title</h5>
+                            <p class="card-text">@item.Description</p>
+                        </div>
+                    </div>
+                    <div class="col-md-2 d-flex align-items-center justify-content-end">
+                        <button class="btn btn-outline-danger" @onclick="() => vm.DeleteItemAsync(item)">🗑 Delete</button>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+</div>
+
+		
 
 	</Authorized>
 	<NotAuthorized>

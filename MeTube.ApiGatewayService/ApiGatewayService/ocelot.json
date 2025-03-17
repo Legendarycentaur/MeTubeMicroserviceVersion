@@ -5,7 +5,7 @@
             "DownstreamScheme": "http",
             "DownstreamHostAndPorts": [
                 {
-                    "Host": "metube-videoservice",
+                    "Host": "videoservice",
                     "Port": 5001
                 }
             ],
@@ -19,7 +19,7 @@
             "DownstreamScheme": "http",
             "DownstreamHostAndPorts": [
                 {
-                    "Host": "metube-genreservice",
+                    "Host": "genreservice",
                     "Port": 5002
                 }
             ],
@@ -31,7 +31,7 @@
             "DownstreamScheme": "http",
             "DownstreamHostAndPorts": [
                 {
-                    "Host": "metube-azureservice",
+                    "Host": "azureservice",
                     "Port": 5003
                 }
             ],
@@ -50,28 +50,30 @@
             ],
             "UpstreamPathTemplate": "/api/users/{everything}",
             "UpstreamHttpMethod": ["POST","PUT","GET","DELETE"]
-        },
-        {
-            "DownstreamPathTemplate": "/{everything}",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "metube-historyservice",
-                    "Port": 5005
-                }
-            ],
-            "UpstreamPathTemplate": "/api/history/{everything}",
-            "UpstreamHttpMethod": ["POST","PUT","GET","DELETE"]
-        },
-        
-        
+
+        },        
 
         {
             "DownstreamPathTemplate": "/{everything}",
             "DownstreamScheme": "http",
             "DownstreamHostAndPorts": [
                 {
-                    "Host": "metube-authenticationservice",
+
+                    "Host": "historyservice",
+                    "Port": 5005
+                }
+            ],
+            "UpstreamPathTemplate": "/api/history/{everything}",
+            "UpstreamHttpMethod": ["POST","PUT","GET","DELETE"]
+        },
+
+
+        {
+            "DownstreamPathTemplate": "/{everything}",
+            "DownstreamScheme": "http",
+            "DownstreamHostAndPorts": [
+                {
+                    "Host": "authservice",
                     "Port": 5006
                 }
             ],
@@ -82,6 +84,6 @@
         
     ],
     "GlobalConfiguration": {
-       "BaseUrl" : "http://localhost:5000"
+       "BaseUrl" : "__OCELOT_BASEURL__"
     }
 }

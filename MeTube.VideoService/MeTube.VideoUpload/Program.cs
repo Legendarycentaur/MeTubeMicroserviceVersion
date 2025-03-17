@@ -8,6 +8,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
 using MeTube.VideoUpload.Services.IServices;
+using Metube.videoService.MeTube.VideoUpload.Services;
 
 
 
@@ -25,8 +26,8 @@ public class Program
         builder.Services.AddControllers();
         builder.Services.AddEndpointsApiExplorer();
         builder.Services.AddOpenApi();
-        var connectionString = Environment.GetEnvironmentVariable("DefaultConnection_VIDEO") ?? builder.Configuration.GetConnectionString("DefaultConnection");
-
+        var connectionString = Environment.GetEnvironmentVariable("DefaultConnection_VIDEO");
+        Console.WriteLine("Connection string: " + connectionString);
         builder.Services.AddDbContext<ApplicationDbContext>(options => options.UseSqlServer(connectionString));
 
         builder.WebHost.ConfigureKestrel(options =>
@@ -38,7 +39,11 @@ public class Program
 
         builder.Services.AddScoped<IUploadService, UploadService>();
         builder.Services.AddScoped<IStreamingService, StreamingService>();
+
+        builder.Services.AddScoped<ILikedUserService, LikedUsersService>();
+
         builder.Services.AddSingleton<RabbitReceiver>();
+
         builder.Services.AddAutoMapper(typeof(Program));
 
         var app = builder.Build();
@@ -46,8 +51,22 @@ public class Program
         using (var scope = app.Services.CreateScope())
         {
             var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
-            Task.Delay(4000).Wait();
-            db.Database.Migrate(); // Apply migrations          
+            int maxRetries = 5;
+            int retryCount = 0;
+            while (retryCount < maxRetries)
+            {
+                try
+                {
+                    Task.Delay(4000).Wait();
+                    db.Database.Migrate(); // Apply migrations  
+                    break;
+                }
+                catch (Exception)
+                {
+                    retryCount++;
+                }
+            }
+        
         }
 
         var receiver = app.Services.GetRequiredService<RabbitReceiver>();

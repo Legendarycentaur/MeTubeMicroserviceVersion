@@ -22,7 +22,11 @@ namespace MeTube.Web.Services
         {
             string url = $"videos/likes/{like.VideoId}/toggle-like";
             var response = await _restService.PostAsync(url, like);
-            return await response.Content.ReadFromJsonAsync<VideoLikeDTO>(); ;
+            if (!response.IsSuccessStatusCode)
+            {
+                return null;
+            }
+            return await response.Content.ReadFromJsonAsync<VideoLikeDTO>();
         }
 
         /// <summary>
@@ -31,9 +35,18 @@ namespace MeTube.Web.Services
         /// <param name="videoId"></param>
         /// <param name="userEmail"></param>
         /// <returns>Returns a HttpResponseMessage with a Statuscode</returns>
-        public async Task<HttpResponseMessage> AddLikeAsAdminAsync(int videoId, string userEmail)
+        public async Task<VideoLikeDTO?> AddLikeAsAdminAsync(int videoId, string userEmail)
         {
-             return await _restService.PostAsync<string>($"videos/likes/{videoId}/adminLike", userEmail);
+            int userid = await _restService.GetAsync<int>($"users/GetUserIdOnEmail/{userEmail}");
+            if (userid != default)
+            {
+               var result = await ToggleLikeAsync(new Like(userid, videoId));
+               if (result != null)
+               {
+                   return result;
+               }
+            }
+            return null;
         }
     }
 

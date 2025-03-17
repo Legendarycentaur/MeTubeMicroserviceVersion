@@ -38,8 +38,21 @@ var app = builder.Build();
 using (var scope = app.Services.CreateScope())
 {
     var dbContext = scope.ServiceProvider.GetRequiredService<HistoryDbContext>();
-    Task.Delay(4000).Wait();
-    dbContext.Database.Migrate();
+    int maxRetries = 5;
+    int retryCount = 0;
+    while (retryCount < maxRetries)
+    {
+        try
+        {
+            Task.Delay(4000).Wait();
+            dbContext.Database.Migrate(); // Apply migrations  
+            break;
+        }
+        catch (Exception)
+        {
+            retryCount++;
+        }
+    }
 }
 
 app.UseHttpsRedirection();

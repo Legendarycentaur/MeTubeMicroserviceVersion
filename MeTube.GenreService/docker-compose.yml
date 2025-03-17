@@ -1,7 +1,7 @@
 
 services:
 #Genre Service
-  metube-genreservice:
+  genreservice:
     build:
       context: .
       dockerfile: GenreService/Dockerfile

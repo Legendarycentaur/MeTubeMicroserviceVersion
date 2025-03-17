@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: usersqlserver
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: usersqlserver
+  template:
+    metadata:
+      labels:
+        app: usersqlserver
+    spec:
+      containers:
+        - name: usersqlserver
+          image: mcr.microsoft.com/mssql/server
+          imagePullPolicy: Always
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 2Gi
+          env:
+            - name: SA_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: sql-secret
+                  key: DB_PASSWORD
+            - name: ACCEPT_EULA
+              value: "Y"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: usersqlserver
+spec:
+  selector:
+    app: usersqlserver
+  type: LoadBalancer
+  ports:
+    - port: 4999
+      targetPort: 1433

@@ -35,7 +35,8 @@ namespace MeTube.VideoUpload.Migrations
                     Title = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Description = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     VideoPath = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    ImagePath = table.Column<string>(type: "nvarchar(max)", nullable: false)
+                    ImagePath = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Likes = table.Column<long>(type: "bigint", nullable: false)
                 },
                 constraints: table =>
                 {
