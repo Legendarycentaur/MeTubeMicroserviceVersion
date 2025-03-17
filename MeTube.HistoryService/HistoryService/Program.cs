@@ -17,6 +17,8 @@ builder.WebHost.ConfigureKestrel(serverOptions =>
     serverOptions.ListenAnyIP(5005); // Ensure the service listens on the correct port
 });
 
+
+builder.Services.AddSingleton<RabbitReceiver>();
 // Add controllers and AutoMapper
 builder.Services.AddControllers();
 builder.Services.AddAutoMapper(typeof(MappingProfile));

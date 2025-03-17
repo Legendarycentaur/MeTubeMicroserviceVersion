@@ -12,7 +12,7 @@ builder.Services.AddDbContext<CommentsDbContext>(options =>
 
 // Repositories
 builder.Services.AddScoped<ICommentRepository, CommentRepository>();
-
+builder.Services.AddSingleton<RabbitReceiver>();
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 

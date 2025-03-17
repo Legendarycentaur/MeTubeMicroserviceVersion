@@ -39,7 +39,11 @@ public class Program
 
         builder.Services.AddScoped<IUploadService, UploadService>();
         builder.Services.AddScoped<IStreamingService, StreamingService>();
+
         builder.Services.AddScoped<ILikedUserService, LikedUsersService>();
+
+        builder.Services.AddSingleton<RabbitReceiver>();
+
         builder.Services.AddAutoMapper(typeof(Program));
 
         var app = builder.Build();
@@ -64,6 +68,10 @@ public class Program
             }
         
         }
+
+        var receiver = app.Services.GetRequiredService<RabbitReceiver>();
+        Task.Run(() => receiver.GetReceiverAsync());
+        
         // app.UseHttpsRedirection();
         app.MapControllers();
 
