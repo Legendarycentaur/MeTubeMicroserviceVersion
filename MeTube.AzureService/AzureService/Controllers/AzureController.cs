@@ -34,6 +34,11 @@ namespace AzureService
             _blobServiceClient = blobServiceClient;
         }
 
+        [HttpGet("health")]
+        public async Task<ActionResult> Get()
+        {
+            return Ok("Azure Service is running, Healthy" + DateTime.Now);
+        }
 
         [HttpGet("{filename}")]
         public async Task<IResult> GetStream(string filename){
