@@ -35,10 +35,8 @@ jobs:
             base64-kube-config: ${{ secrets.KUBE_CONFIG_ANTON }}
             kubectl-version: v1.24.2
     
-      - name: uberctl script
+      - name: kubectl script
         run: |
-          echo ${{ secrets.KUBE_CONFIG_ANTON }} | base64 -d > kubeconfig
-          cat kubeconfig
           kubectl get pods
           kubectl get svc
           kubectl get deploy
