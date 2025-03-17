@@ -42,7 +42,7 @@ metadata:
 spec:
   selector:
     app: historyservice
-  type: LoadBalancer
+  type: ClusterIP
   ports:
     - port: 5005
       targetPort: 5005

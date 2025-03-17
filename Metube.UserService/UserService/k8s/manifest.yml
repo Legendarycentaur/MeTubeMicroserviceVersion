@@ -42,7 +42,7 @@ metadata:
 spec:
   selector:
     app: userservice
-  type: LoadBalancer
+  type: ClusterIP
   ports:
     - port: 5004
       targetPort: 5004
