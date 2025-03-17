@@ -46,8 +46,6 @@ jobs:
               az group list -o table
               az resource list -n MeTubeStackOverflowers -o table
 
-      - name: Deploy to Kubernetes
-        uses: Azure/loginAztion
         
 
          
