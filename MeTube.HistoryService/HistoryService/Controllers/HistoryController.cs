@@ -17,7 +17,7 @@ namespace HistoryService.Controllers
         }
 
         // 📌 GET: api/history - Hämta all historik
-        [HttpGet("/{userId}")]
+        [HttpGet("{userId}")]
         public async Task<ActionResult<IEnumerable<History>>> GetHistories(int userId)
         {
             try
@@ -53,6 +53,12 @@ public async Task<IActionResult> GetHistory(int userId, int videoId)
             return Ok(history);
         }
 
+[HttpGet("health")]
+public IActionResult Health()
+{
+    return Ok("Healthy");
+}
+
 
 // 📌 GET: api/history/{userId} - Hämta historik för en användare
 [HttpGet("user/{userId}")]  
@@ -70,7 +76,7 @@ public async Task<IActionResult> GetHistoryByUser(int userId)
     return Ok(history);
 }
 
-        // 📌 POST: api/history - Skapa en ny historikpost
+      
         [HttpPost]
         public async Task<ActionResult<History>> CreateHistory(History history)
         {

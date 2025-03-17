@@ -158,6 +158,7 @@ namespace MeTube.VideoUpload.Controllers
         [HttpPost("getvideometadata")]
         public async Task<IActionResult> GetVideoMetadata([FromBody] List<int> videoIds)
         {
+            Console.WriteLine(videoIds);
             List<Video> videos = new List<Video>();
             foreach (var id in videoIds)
             {

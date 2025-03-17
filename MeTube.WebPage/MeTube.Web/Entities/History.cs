@@ -5,6 +5,7 @@ namespace MeTube.Web.Entities;
 public class History
 {
     public int UserId { get; set; } = 0;
+    public int  Id { get; set; } = 0;
     public int VideoId { get; set; } = 0;
     public DateTime DateTime { get; set; } = DateTime.Now;
     public int Duration { get; set; } = 0;
