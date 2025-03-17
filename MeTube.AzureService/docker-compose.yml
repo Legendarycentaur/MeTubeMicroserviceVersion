@@ -11,7 +11,7 @@ services:
     environment:
       - AZURESERVICE_PORT=5003
       - RabbitMQ__Host=rabbitmq 
-      - BLOBSTORAGE=${BLOBSTORAGE}
+      - BLOBSTORAGE=${BLOBSTORAGE_CONNECTION_STRING}
     env_file:
       - .env
     networks:
