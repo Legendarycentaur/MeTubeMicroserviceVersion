@@ -38,7 +38,7 @@ jobs:
       - name: kubectl script
         run: |
           ls
-          kubectl apply -f AuthenticationService/k8s/manifest.yml
+          kubectl apply -f MeTube.AuthenticationService/AuthenticationService/k8s/manifest.yml
           kubectl get pods
           kubectl get namespaces
           kubectl get svc
