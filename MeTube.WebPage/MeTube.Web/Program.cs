@@ -66,6 +66,6 @@ app.MapStaticAssets();
 app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode();
 
-string WEBPAGE_PORT = Environment.GetEnvironmentVariable("WEBPAGE_PORT") ?? "5110";
+string WEBPAGE_PORT = Environment.GetEnvironmentVariable("WEBPAGE_PORT") ?? "5114";
 Console.WriteLine($"VideoService online and listening on port {WEBPAGE_PORT}.");
 app.Run($"http://*:{WEBPAGE_PORT}");

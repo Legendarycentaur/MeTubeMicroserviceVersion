@@ -136,7 +136,7 @@ namespace UserService
                 if (userDto != null)
                 {
                     bool userExists = await _dbContext.Users.AnyAsync(x => x.Email == userDto.Email);
-                    User user = _mapper.Map<User>(userDto);
+                    User user = CreateUserDTO.CreateUser(userDto);
                     if (!userExists)
                     {
                         user.Role = null;
@@ -148,9 +148,9 @@ namespace UserService
                 }
                 return BadRequest();
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                return StatusCode(500);
+                return StatusCode(500, ex.Message);
             }
 
         }
