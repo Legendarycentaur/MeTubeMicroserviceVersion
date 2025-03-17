@@ -39,7 +39,7 @@ metadata:
 spec:
   selector:
     app: genresqlserver
-  type: LoadBalancer
+  type: ClusterIP
   ports:
     - port: 4998
       targetPort: 1433

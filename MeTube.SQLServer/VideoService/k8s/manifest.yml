@@ -39,7 +39,7 @@ metadata:
 spec:
   selector:
     app: videosqlserver
-  type: LoadBalancer
+  type: ClusterIP
   ports:
     - port: 1432
       targetPort: 1433
