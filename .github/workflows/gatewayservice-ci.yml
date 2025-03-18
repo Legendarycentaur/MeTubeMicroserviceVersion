@@ -3,7 +3,7 @@ name: API Gateway
 on:
   push:
     branches:
-      - TestingFullPipelines
+      - main
     paths:
       - MeTube.ApiGatewayService/**
 

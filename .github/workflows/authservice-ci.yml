@@ -3,7 +3,7 @@ name: Authentication
 on:
   push:
     branches:
-      - TestingFullPipelines
+      - main
     paths:
       - MeTube.AuthenticationService/**
 

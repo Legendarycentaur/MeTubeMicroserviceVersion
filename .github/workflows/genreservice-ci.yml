@@ -3,7 +3,7 @@ name: Genre
 on:
   push:
     branches:
-      - TestingFullPipelines
+      - main
     paths:
       - MeTube.GenreService/**
 

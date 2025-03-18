@@ -3,7 +3,7 @@ name: Comments
 on:
   push:
     branches:
-      - TestingFullPipelines
+      - main
     paths:
       - MeTube.CommentService/**
 

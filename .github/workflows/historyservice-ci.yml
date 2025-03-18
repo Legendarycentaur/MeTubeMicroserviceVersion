@@ -3,7 +3,7 @@ name: History
 on:
   push:
     branches:
-      - TestingFullPipelines
+      - main
     paths:
       - MeTube.HistoryService/**
 jobs:
