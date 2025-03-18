@@ -144,7 +144,6 @@ namespace UserService
                         await _dbContext.SaveChangesAsync();
                         return Ok(result.Entity);
                     }
-
                 }
                 return BadRequest();
             }
