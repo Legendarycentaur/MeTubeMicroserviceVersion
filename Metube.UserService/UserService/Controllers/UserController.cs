@@ -29,7 +29,7 @@ namespace UserService
             _rabbitPublisher = publisher;
         }
 
-         [HttpGet]
+        [HttpGet]
         public async Task<ActionResult> HealthCheck()
         {
             return Ok("Healthy");
@@ -57,9 +57,9 @@ namespace UserService
         }
 
         [HttpGet("GetUserIdOnEmail/{email}")]
-        public async Task<ActionResult<BasicUserDTO>> GetUserIdOnEmail([FromRoute]string email)
+        public async Task<ActionResult<BasicUserDTO>> GetUserIdOnEmail([FromRoute] string email)
         {
-            int userid = await _dbContext.Users.Where(x => x.Email == email).Select(x=>x.Id).FirstOrDefaultAsync();
+            int userid = await _dbContext.Users.Where(x => x.Email == email).Select(x => x.Id).FirstOrDefaultAsync();
             if (userid == default) return NotFound();
             return Ok(userid);
         }
@@ -71,7 +71,7 @@ namespace UserService
         /// <param name="userId"></param>
         /// <returns>Returns Email</returns>
         [HttpGet("getbasicuser/{userId}")]
-        public async Task<ActionResult<BasicUserDTO>> GetBasicUser([FromRoute]int userId)
+        public async Task<ActionResult<BasicUserDTO>> GetBasicUser([FromRoute] int userId)
         {
             Console.WriteLine("GetBasicUser:" + userId);
             try
@@ -91,7 +91,7 @@ namespace UserService
         {
             try
             {
-                User? user = await _dbContext.Users.Include(x=> x.Role).FirstOrDefaultAsync(x => x.Id == userId);
+                User? user = await _dbContext.Users.Include(x => x.Role).FirstOrDefaultAsync(x => x.Id == userId);
                 if (user is null) return NotFound();
                 return Ok(_mapper.Map<UserDTO>(user));
             }
@@ -108,14 +108,13 @@ namespace UserService
         [HttpGet("getusers")]
         public async Task<ActionResult> GetAllUsers(int pageNumber = 1)
         {
-            //await _rabbitPublisher.PublishMessage("test");
             try
             {
-                List<User> users = await _dbContext.Users
+                List<User> users = await _dbContext.Users.Include(x => x.Role)
                 .Skip((pageNumber - 1) * 10)
                 .Take(10).ToListAsync();
-
-                return Ok(users);
+                List<UserDTO> userDTOs = _mapper.Map<List<UserDTO>>(users);
+                return Ok(userDTOs);
             }
             catch (Exception)
             {
@@ -136,7 +135,7 @@ namespace UserService
                 if (userDto != null)
                 {
                     bool userExists = await _dbContext.Users.AnyAsync(x => x.Email == userDto.Email);
-                    User user = _mapper.Map<User>(userDto);
+                    User user = Entities.User.Create(userDto.Email, userDto.Password, int.Parse(userDto.Role));
                     if (!userExists)
                     {
                         user.Role = null;
@@ -148,35 +147,39 @@ namespace UserService
                 }
                 return BadRequest();
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                return StatusCode(500);
+                return StatusCode(500, ex.Message);
             }
 
         }
-      
+
         [HttpPut]
         public async Task<ActionResult> UpdateUser(CreateUserDTO createUserDTO)
         {
             try
             {
                 User? user = _mapper.Map<User>(createUserDTO);
+                if(user is null) System.Console.WriteLine("User is null");
                 User? existingUser = await _dbContext.Users.FirstOrDefaultAsync(x => x.Email == user.Email && x.Password == user.Password);
                 if (existingUser == null) return NotFound();
-
-                existingUser = user;
+                System.Console.WriteLine("User Exists with User ID: " + existingUser.Id);
+                System.Console.WriteLine("New RoleID: " + user.RoleId);
+                existingUser.Email = user.Email;
+                existingUser.Password = user.Password;
+                existingUser.RoleId = user.RoleId;
                 await _dbContext.SaveChangesAsync();
                 var message = new UserDeletedMessage { Id = existingUser.Id };
                 await _rabbitPublisher.PublishMessage("updated", message);
 
-                return Ok();
+                return Ok("User Updated");
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                return StatusCode(500);
+                return StatusCode(500, ex.Message);
             }
         }
-        [HttpDelete]
+        [HttpDelete("/{userId}")]
         public async Task<ActionResult> DeleteUser(int userId)
         {
             try
@@ -187,6 +190,7 @@ namespace UserService
                 _dbContext.Users.Remove(existingUser);
                 var message = new UserDeletedMessage { Id = userId };
                 await _rabbitPublisher.PublishMessage("deleted", message);
+                await _dbContext.SaveChangesAsync();
 
                 return Ok();
             }

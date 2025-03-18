@@ -20,7 +20,7 @@ namespace MeTube.Web.Components.Pages.AdminPages
             if (firstRender)
             {
                 await Task.WhenAll(vm.GetUsers(), vm.GetRoles());
-                // await vm.IsUserAdmin();
+                await vm.IsUserAdmin();
                 StateHasChanged();
             }
         }
