@@ -44,6 +44,7 @@ spec:
     app: userservice
   type: LoadBalancer
   ports:
-    - port: 5004
+    - protocol: TCP
+      port: 5004
       targetPort: 5004
     

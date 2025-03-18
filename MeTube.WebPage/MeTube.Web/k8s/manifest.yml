@@ -27,7 +27,7 @@ spec:
         - name: WEBPAGE_PORT
           value: "5114"
         - name: HOSTNAME
-          value: "apigatewayservice"
+          value: "apigatewayservice.default.svc.cluster.local"
         ports:
         - containerPort: 5114
 ---
@@ -40,5 +40,6 @@ spec:
     app: webpage
   type: LoadBalancer
   ports:
-    - port: 5114
+    - protocol: TCP
+      port: 5114
       targetPort: 5114

@@ -40,5 +40,6 @@ spec:
     app: authservice
   type: ClusterIP
   ports:
-    - port: 5006
+    - protocol: TCP
+      port: 5006
       targetPort: 5006
