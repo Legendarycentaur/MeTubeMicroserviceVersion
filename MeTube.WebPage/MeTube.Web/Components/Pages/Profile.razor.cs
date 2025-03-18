@@ -24,11 +24,17 @@ namespace MeTube.Web.Components.Pages
         {
             if (firstRender)
             {
+                try{
                 await _loginService.CheckForExistingUser();
                 int userid = int.Parse(AuthService.CurrentUser.FindFirst(ClaimTypes.NameIdentifier).Value);
                 await vm.GetUserDetails(userid);
                 await vm.GetVideosForUser(userid);
                 StateHasChanged();
+                }
+                catch (Exception e)
+                {
+                    Console.WriteLine(e.Message);
+                }
             }
         }
 

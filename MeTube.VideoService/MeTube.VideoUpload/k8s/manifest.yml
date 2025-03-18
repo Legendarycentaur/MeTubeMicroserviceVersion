@@ -24,13 +24,13 @@ spec:
             cpu: 500m
             memory: 2Gi
         env:
-        - name: DefaultConnection
+        - name: DefaultConnection_VIDEO
           valueFrom:
             secretKeyRef:
               name: videoservice-secret
               key: DB_CONNECTION_STRING_VIDEO
         - name: AZURE_API
-          value: "http://metube-apigateway:5000/"
+          value: "http://apigatewayservice.default.svc.cluster.local:5000/api/"
         - name: VIDEOSERVICE_PORT
           value: "5001"
         ports:
@@ -43,7 +43,7 @@ metadata:
 spec:
   selector:
     app: videoservice
-  type: ClusterIP
+  type: LoadBalancer
   ports:
     - port: 5001
       targetPort: 5001

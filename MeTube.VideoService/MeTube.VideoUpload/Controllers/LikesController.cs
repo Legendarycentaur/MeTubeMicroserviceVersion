@@ -18,7 +18,11 @@ namespace MeTube.VideoUpload.Controllers
     {
         private readonly ApplicationDbContext _context;
         private readonly ILikedUserService _likedUserService;
-
+        /// <summary>
+        /// Used for likes related operations.
+        /// </summary>
+        /// <param name="context"></param>
+        /// <param name="likedUserService"></param>
         public LikesController(ApplicationDbContext context, ILikedUserService likedUserService)
         {
             _context = context;
@@ -44,27 +48,28 @@ namespace MeTube.VideoUpload.Controllers
                     return Unauthorized("Invalid user ID");
                 isLiked = await _context.Likes.AnyAsync(l => l.VideoId == videoId && l.UserId == parsedUserId);
             }
-            try {
-                // if ( User.IsInRole("admin"))
-                // {
-                //     var Likes = await _context.Likes.Where(l=>l.VideoId == videoId).Include(l => l.User).ToListAsync();
+            
+            // try {
+            //     // if ( User.IsInRole("admin"))
+            //     // {
+            //     //     var Likes = await _context.Likes.Where(l=>l.VideoId == videoId).Include(l => l.User).ToListAsync();
 
-                //     List<LikeUserDto> usersWhoLiked = new List<LikeUserDto>(); // (email, userId)
+            //     //     List<LikeUserDto> usersWhoLiked = new List<LikeUserDto>(); // (email, userId)
 
-                //     Likes.ForEach(l => usersWhoLiked.Add(new LikeUserDto(l.User.Email,l.UserId)));
+            //     //     Likes.ForEach(l => usersWhoLiked.Add(new LikeUserDto(l.User.Email,l.UserId)));
 
-                //     return Ok(new VideoLikeDTO
-                //     {
-                //         LikeCount = likeCount,
-                //         IsLiked = isLiked,
-                //         LikedUsers = usersWhoLiked
-                //     });
-                // }
-            }
-            catch
-            {
+            //     //     return Ok(new VideoLikeDTO
+            //     //     {
+            //     //         LikeCount = likeCount,
+            //     //         IsLiked = isLiked,
+            //     //         LikedUsers = usersWhoLiked
+            //     //     });
+            //     // }
+            // }
+            // catch
+            // {
 
-            }
+            // }
 
             return Ok(new VideoLikeDTO
             {

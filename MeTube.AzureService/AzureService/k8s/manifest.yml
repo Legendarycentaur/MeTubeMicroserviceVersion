@@ -21,8 +21,8 @@ spec:
             cpu: 100m
             memory: 128Mi
           limits:
-            cpu: 500m
-            memory: 2Gi
+              cpu: 250m
+              memory: 256Mi 
         env:
         - name: BLOBSTORAGE
           valueFrom:
@@ -44,6 +44,8 @@ spec:
     app: azureservice
   type: ClusterIP
   ports:
-    - port: 5003
+    - protocol: TCP
+      port: 5003
       targetPort: 5003
+    
     

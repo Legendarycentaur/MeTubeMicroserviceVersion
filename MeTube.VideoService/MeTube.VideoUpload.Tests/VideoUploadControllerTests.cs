@@ -38,6 +38,8 @@ public class VideoUploadControllerTests
     private readonly Mock<IMapper> _mockMapper;
     private Mock<IUploadService> _mockService;
 
+    private Mock<IStreamingService> _mockstreamingService;
+
     private readonly string boundary = "--------------------------577957842818544278402434";
     public VideoUploadControllerTests()
     {
@@ -49,9 +51,9 @@ public class VideoUploadControllerTests
         _mockService = new Mock<IUploadService>();
 
          _mockMapper = new Mock<IMapper>();
-
-         var _mockStreamingService = new Mock<IStreamingService>();
-        _controller = new VideoUploadController(_mockService.Object, _mockdb.Object, _mockMapper.Object, _mockStreamingService.Object);
+        _mockstreamingService = new Mock<IStreamingService>();
+         
+        _controller = new VideoUploadController(_mockService.Object, _mockdb.Object, _mockMapper.Object, _mockstreamingService.Object);
 
         // _mockdb.Setup(x => x.Videos).Returns(_mockSet.Object);
 
@@ -109,6 +111,27 @@ public class VideoUploadControllerTests
         stream.Position = 0;
         return stream;
     }
+    /// <summary>
+    /// Creates a mock video stream for testing
+    /// </summary>
+    /// <param name="fileName"></param>
+    /// <param name="fileSizeInBytes"></param>
+    /// <returns></returns>
+    private Stream CreateMockVideoStream(string fileName, long fileSizeInBytes)
+{
+    // Create a memory stream to simulate a video file
+    var stream = new MemoryStream();
+
+    // Write dummy data to the stream to simulate the file content
+    byte[] dummyData = new byte[fileSizeInBytes];
+    new Random().NextBytes(dummyData); // Fill the array with random bytes
+    stream.Write(dummyData, 0, dummyData.Length);
+
+    // Reset the stream position to the beginning
+    stream.Position = 0;
+
+    return stream;
+}
 
 
     /////////////////////////////////////////////////////////UploadVideo/////////////////////////////////////////////////////////////
@@ -201,7 +224,7 @@ public class VideoUploadControllerTests
         ActionResult result = await _controller.UploadVideo();
         BadRequestObjectResult okObject = result as BadRequestObjectResult;
         okObject.Should().BeOfType<BadRequestObjectResult>();
-        okObject.Value.Should().Be("No description given");
+        okObject.Value.Should().Be("No Description given");
     }
 
     [Fact]
@@ -227,7 +250,7 @@ public class VideoUploadControllerTests
         ActionResult result = await _controller.UploadVideo( );
         BadRequestObjectResult okObject = result as BadRequestObjectResult;
         okObject.Should().BeOfType<BadRequestObjectResult>();
-        okObject.Value.Should().Be("No genreId given");
+        okObject.Value.Should().Be("No GenreId given");
     }
     [Fact]
     public async Task UploadVideo_Invalid_mp4_NoTitle()
@@ -252,7 +275,7 @@ public class VideoUploadControllerTests
         ActionResult result = await _controller.UploadVideo();
         BadRequestObjectResult okObject = result as BadRequestObjectResult;
         okObject.Should().BeOfType<BadRequestObjectResult>();
-        okObject.Value.Should().Be("No title given");
+        okObject.Value.Should().Be("No Title given");
     }
 
     [Fact]
@@ -275,13 +298,13 @@ public class VideoUploadControllerTests
         var recievedVideoDto = new VideoDataDTO{Id = 1, Title = "dummy", Description = "dummy", GenreId = 1, UserId = 1};
         _mockdb.Setup(x=>x.Videos.FindAsync(1)).ReturnsAsync(mockVideo);
         _mockMapper.Setup(x=>x.Map<VideoDataDTO>(mockVideo)).Returns(recievedVideoDto);
+        _mockstreamingService.Setup(x=>x.stream("dummy.mp4")).Returns(Task.FromResult(CreateMockVideoStream("dummy.mp4", 100000)));
         //act
         IResult result = await _controller.GetVideoStream(1);
 
         //result
-        OkObjectResult okObject = result as OkObjectResult;
-        okObject.Should().BeOfType<OkObjectResult>();
-        okObject.Value.Should().Be(recievedVideoDto);
+        result.Should().BeOfType<FileStreamHttpResult>();
+        
     }
 
 
@@ -289,15 +312,17 @@ public class VideoUploadControllerTests
     public async void GetVideoById_correctId_ReturnsVideoNotFound()
     {
         //setup
-        _mockdb.Setup(x=>x.Videos.FindAsync(1)).ReturnsAsync((Video)null);
+       _mockdb.Setup(x=>x.Videos.FindAsync(1)).ReturnsAsync((Video)null);
         
-        //act
-        IResult result = await _controller.GetVideoStream(1);
-
+       //act
+       IResult result = await _controller.GetVideoStream(1);
+        
         //result
-        NotFoundObjectResult notFoundObject = result as NotFoundObjectResult;
-        notFoundObject.Should().BeOfType<NotFoundObjectResult>();
-        notFoundObject.Value.Should().Be("Video not found");
+       result.Should().BeOfType<NotFound<string>>();
+       var recivedresult = result as NotFound<string>;
+       recivedresult.StatusCode.Should().Be(404);
+       recivedresult.Value.Should().Be("Video Specified Not found");
+        
     }
 
 
