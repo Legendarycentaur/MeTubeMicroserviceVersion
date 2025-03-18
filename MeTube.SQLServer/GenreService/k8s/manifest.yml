@@ -22,7 +22,7 @@ spec:
               memory: 128Mi
             limits:
               cpu: 250m
-              memory: 1Gi  
+              memory: 500Mi  
           env:
             - name: SA_PASSWORD
               valueFrom:
@@ -39,7 +39,7 @@ metadata:
 spec:
   selector:
     app: genresqlserver
-  type: LoadBalancer
+  type: ClusterIP
   ports:
     - port: 4998
       targetPort: 1433
