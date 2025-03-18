@@ -12,6 +12,7 @@ namespace MeTube.UI.ViewModels.UserManagement
     public partial class UserManagementVM : ComponentBase
     {
         private readonly IRestService _restService;
+        private readonly ILoginService _loginService;
         private readonly IMapper _mapper;
         public bool ShowForm { get; set; } = false;
         public string Email { get; set; }
@@ -31,10 +32,11 @@ namespace MeTube.UI.ViewModels.UserManagement
 
 
         [Parameter] public EventCallback OnUsersUpdated { get; set; }
-        public UserManagementVM(IRestService restService, IMapper mapper)
+        public UserManagementVM(IRestService restService, IMapper mapper, ILoginService loginService)
         {
             _restService = restService;
             _mapper = mapper;
+            _loginService = loginService;
         }
 
         public bool IsEditing(User item, char field) => editStates.ContainsKey((item.Id, field)) && editStates[(item.Id, field)];
@@ -42,17 +44,17 @@ namespace MeTube.UI.ViewModels.UserManagement
         private async Task FilterVideos(string searchTerm)
         {
 
-                // if (string.IsNullOrEmpty(searchTerm))
-                // {
-                //     FilteredList = new ObservableCollection<User>(_users);
-                // }
-                // else
-                // {
-                //     var filter = _users
-                //         .Where(x => x.Email.Contains(searchTerm, StringComparison.OrdinalIgnoreCase))
-                //         .ToList();
-                //     FilteredList = new ObservableCollection<User>(filter);
-                // }
+                if (string.IsNullOrEmpty(searchTerm))
+                {
+                    FilteredList = new ObservableCollection<User>(_users);
+                }
+                else
+                {
+                    var filter = _users
+                        .Where(x => x.Email.Contains(searchTerm, StringComparison.OrdinalIgnoreCase))
+                        .ToList();
+                    FilteredList = new ObservableCollection<User>(filter);
+                }
             
         }
 
@@ -61,12 +63,12 @@ namespace MeTube.UI.ViewModels.UserManagement
         /// This with purpose to only show the UI for admins
         /// </summary>
         /// <returns></returns>
-        // public async Task IsUserAdmin()
-        // {
-        //     var user = await _loginService.GetAuthenticatedUser();
-        //     if (user == null) return;
-        //     IsAdmin = user.RoleId is 1;
-        // }
+        public async Task IsUserAdmin()
+        {
+            var user = await _loginService.GetAuthenticatedUser();
+            if (user == null) return;
+            IsAdmin = user.Role is "Admin";
+        }
 
 
     }
