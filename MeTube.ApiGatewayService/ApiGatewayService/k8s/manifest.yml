@@ -14,7 +14,7 @@ spec:
     spec:
       containers: 
       - name: apigatewayservice
-        image: noelstark/apiservice:1
+        image: noelstark/apiservice:latest
         imagePullPolicy: Always
         resources:
           requests:
