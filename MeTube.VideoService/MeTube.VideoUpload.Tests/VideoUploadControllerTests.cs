@@ -312,13 +312,13 @@ public class VideoUploadControllerTests
     public async void GetVideoById_correctId_ReturnsVideoNotFound()
     {
         //setup
-        _mockdb.Setup(x=>x.Videos.FindAsync(1)).ReturnsAsync((Video)null);
+       _mockdb.Setup(x=>x.Videos.FindAsync(1)).ReturnsAsync((Video)null);
         
         //act
-        IResult result = await _controller.GetVideoStream(1);
+       IResult result = await _controller.GetVideoStream(1);
         
         //result
-        result.Should().BeOfType<NotFound<string>>();
+       result.Should().BeOfType<NotFound<string>>();
        var recivedresult = result as NotFound<string>;
        recivedresult.StatusCode.Should().Be(404);
        recivedresult.Value.Should().Be("Video Specified Not found");
