@@ -4,6 +4,8 @@ on:
   push:
     branches:
       - TestingFullPipelines
+    paths:
+      - MeTube.AuthenticationService/**
 
 jobs:
   build-and-push:

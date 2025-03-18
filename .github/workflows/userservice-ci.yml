@@ -4,6 +4,8 @@ on:
   push:
     branches:
       - TestingFullPipelines
+    paths:
+      - Metube.UserService/**
 
 jobs:
   build-and-push:
@@ -43,5 +45,5 @@ jobs:
       - name: kubectl script
         run: |
           ls
-          kubectl apply -f MeTube.UserService/UserService/k8s/manifest.yml
+          kubectl apply -f Metube.UserService/UserService/k8s/manifest.yml
           kubectl get pods

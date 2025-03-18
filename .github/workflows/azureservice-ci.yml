@@ -4,6 +4,8 @@ on:
   push:
     branches:
       - TestingFullPipelines
+    paths:
+      - MeTube.AzureService/**
 
 jobs:
   build-and-push:

@@ -4,7 +4,8 @@ on:
   push:
     branches:
       - TestingFullPipelines
-
+    paths:
+      - MeTube.HistoryService/**
 jobs:
   build-and-push:
     runs-on: ubuntu-latest
