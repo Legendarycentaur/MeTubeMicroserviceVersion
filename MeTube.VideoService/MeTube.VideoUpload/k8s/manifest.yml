@@ -24,7 +24,7 @@ spec:
             cpu: 500m
             memory: 2Gi
         env:
-        - name: DefaultConnection
+        - name: DefaultConnection_VIDEO
           valueFrom:
             secretKeyRef:
               name: videoservice-secret
@@ -43,7 +43,7 @@ metadata:
 spec:
   selector:
     app: videoservice
-  type: ClusterIP
+  type: LoadBalancer
   ports:
     - port: 5001
       targetPort: 5001

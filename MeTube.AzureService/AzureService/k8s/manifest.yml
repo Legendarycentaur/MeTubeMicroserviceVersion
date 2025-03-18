@@ -42,7 +42,7 @@ metadata:
 spec:
   selector:
     app: azureservice
-  type: LoadBalancer
+  type: ClusterIP
   ports:
     - protocol: TCP
       port: 5003
