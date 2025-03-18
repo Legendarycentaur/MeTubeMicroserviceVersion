@@ -18,7 +18,11 @@ namespace MeTube.VideoUpload.Controllers
     {
         private readonly ApplicationDbContext _context;
         private readonly ILikedUserService _likedUserService;
-
+        /// <summary>
+        /// Used for likes related operations.
+        /// </summary>
+        /// <param name="context"></param>
+        /// <param name="likedUserService"></param>
         public LikesController(ApplicationDbContext context, ILikedUserService likedUserService)
         {
             _context = context;
