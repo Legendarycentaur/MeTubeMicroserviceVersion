@@ -23,7 +23,7 @@ jobs:
           dotnet-version: '9.0.x'
       - run: |
             ls
-            cd MeTube.VideoService\MeTube.VideoUpload.Tests
+            cd MeTube.VideoService/MeTube.VideoUpload.Tests
             ls
             dotnet test
 
