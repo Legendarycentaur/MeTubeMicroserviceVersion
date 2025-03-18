@@ -9,10 +9,8 @@ builder.WebHost.ConfigureKestrel(options => {
 });
 builder.Services.AddOpenApi();
 var baseUrl = Environment.GetEnvironmentVariable("OCELOT_BASE_URL") ?? "http://localhost:5000";
-var endingofadress = Environment.GetEnvironmentVariable("OCELOT_ENDING_OF_ADRESS") ?? "";
 var ocelotConfig = File.ReadAllText("ocelot.json");
 ocelotConfig = ocelotConfig.Replace("__OCELOT_BASEURL__", baseUrl); // Replace BaseUrl placeholder
-ocelotConfig = ocelotConfig.Replace("__OCELOT_ENDING_OF_ADRESS__", endingofadress); // Replace EndingOfAdress placeholder
 File.WriteAllText("ocelot.json", ocelotConfig);
 builder.Configuration.AddJsonFile("ocelot.json", optional:false);
 builder.Services.AddOcelot(builder.Configuration);
