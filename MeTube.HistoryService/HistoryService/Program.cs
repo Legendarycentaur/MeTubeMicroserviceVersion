@@ -33,9 +33,9 @@ builder.Services.AddCors(options =>
               .AllowAnyHeader());
 });
 
-var app = builder.Build();
 // RABBIT
 builder.Services.AddSingleton<RabbitReceiver>();
+var app = builder.Build();
 using (var scope = app.Services.CreateScope())
 {
     var receiver = scope.ServiceProvider.GetRequiredService<RabbitReceiver>();

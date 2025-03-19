@@ -16,7 +16,7 @@ builder.Services.AddOpenApi();
 builder.Services.AddControllers();
 builder.Services.AddAutoMapper(typeof(Program));
 
-
+builder.Services.AddSingleton<RabbitPublisher>();
 
 var app = builder.Build();
 app.MapControllers();
@@ -42,7 +42,7 @@ using (var scope = app.Services.CreateScope())
     }
 }
 // RABBIT
-builder.Services.AddSingleton<RabbitPublisher>();
+
 await Task.Run(async () =>
 {
     var consumer = new RabbitReciever();

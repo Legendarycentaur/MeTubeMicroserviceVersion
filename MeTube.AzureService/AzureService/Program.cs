@@ -16,11 +16,12 @@ builder.Services.AddAzureClients(clientBuilder =>
 builder.WebHost.ConfigureKestrel(options => {
             options.Limits.MaxRequestBodySize = long.MaxValue;
 });
+
+builder.Services.AddSingleton<RabbitReceiver>();
 var app = builder.Build();
 
 
 // RABBIT
-builder.Services.AddSingleton<RabbitReceiver>();
 using (var scope = app.Services.CreateScope())
 {
     var receiver1 = scope.ServiceProvider.GetRequiredService<RabbitReceiver>();
