@@ -20,7 +20,7 @@ namespace MeTube.Web.ViewModels
     /// </summary>
     public class HomeVM
     {
-       
+       public string errormessage = "";
         private readonly HttpClient _http;
         private readonly IRestService _restService;
         private IMapper _mapper;
@@ -71,6 +71,7 @@ namespace MeTube.Web.ViewModels
             catch (Exception ex)
             {
                 Console.WriteLine($"❌ Error fetching videos: {ex.Message}");
+                errormessage = ex.Message;
             }
 
             _isLoaded = false;
@@ -93,7 +94,7 @@ namespace MeTube.Web.ViewModels
             {
              
                 List<VideoRecomended> videoList =  _mapper.Map<List<VideoRecomended>>(
-                    await (await _restService.PostAsync($"Videos/GetRecomendedVideos/{amount}", userId))
+                    await (await _restService.PostAsync($"videos/GetRecomendedVideos/{amount}", userId))
                     .Content.ReadFromJsonAsync<List<VideoRecommendedDTO>>());
 
                 if (videoList != null)
