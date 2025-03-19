@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace MeTube.HistoryService.Migrations
 {
     [DbContext(typeof(HistoryDbContext))]
-    [Migration("20250226235440_InitialCreate")]
+    [Migration("20250319091319_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -37,9 +37,6 @@ namespace MeTube.HistoryService.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<int>("Duration")
-                        .HasColumnType("int");
-
-                    b.Property<int>("Id")
                         .HasColumnType("int");
 
                     b.HasKey("UserId", "VideoId");

@@ -36,6 +36,9 @@ var app = builder.Build();
 using (var scope = app.Services.CreateScope())
 {
     var dbContext = scope.ServiceProvider.GetRequiredService<HistoryDbContext>();
+    
+  
+
     int maxRetries = 5;
     int retryCount = 0;
     while (retryCount < maxRetries)
@@ -52,6 +55,7 @@ using (var scope = app.Services.CreateScope())
         }
     }
 }
+
 
 app.UseHttpsRedirection();
 app.UseCors("AllowAll");

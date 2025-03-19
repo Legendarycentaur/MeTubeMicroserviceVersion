@@ -4,6 +4,11 @@ metadata:
   name: webpage
 spec:
   replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 1
   selector:
     matchLabels:
       app: webpage
@@ -21,9 +26,11 @@ spec:
             cpu: 100m
             memory: 128Mi
           limits:
-            cpu: 500m
-            memory: 2Gi
+            cpu: 250m
+            memory: 256Mi  
         env:
+        - name: VIDEO_API_URL
+          value: "http://9.223.86.189:5000/api/videos"
         - name: WEBPAGE_PORT
           value: "5114"
         - name: HOSTNAME
@@ -40,5 +47,6 @@ spec:
     app: webpage
   type: LoadBalancer
   ports:
-    - port: 5114
+    - protocol: TCP
+      port: 5114
       targetPort: 5114

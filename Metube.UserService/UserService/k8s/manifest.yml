@@ -21,8 +21,8 @@ spec:
             cpu: 100m
             memory: 128Mi
           limits:
-            cpu: 500m
-            memory: 2Gi
+            cpu: 250m
+            memory: 256Mi  
         env:
         - name: DefaultConnection
           valueFrom:
@@ -44,6 +44,7 @@ spec:
     app: userservice
   type: ClusterIP
   ports:
-    - port: 5004
+    - protocol: TCP
+      port: 5004
       targetPort: 5004
     

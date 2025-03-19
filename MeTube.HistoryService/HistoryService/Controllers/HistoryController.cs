@@ -16,77 +16,41 @@ namespace HistoryService.Controllers
             _context = context;
         }
 
-        // 📌 GET: api/history - Hämta all historik
+        // GET: history/{userId} - Hämtar alla videoIds för en användares historik
         [HttpGet("{userId}")]
-        public async Task<ActionResult<IEnumerable<History>>> GetHistories(int userId)
+        public async Task<ActionResult<IEnumerable<int>>> GetHistories(int userId)
         {
             try
             {
-                List<History> userhistory = await _context.Histories.Where(x => x.UserId == userId).ToListAsync();
-                if (userhistory.Count == 0) return NotFound("No Videos");
-                return Ok(userhistory);
-            }
-            catch (Exception ex)
-            {
-                return StatusCode(500, "Internal Server Errror");
-            }
+                List<int> videoIds = await _context.Histories
+                    .Where(x => x.UserId == userId)
+                    .Select(x => x.VideoId)
+                    .ToListAsync();
 
+                if (!videoIds.Any()) return NotFound("No Videos found for this user");
+
+                return Ok(videoIds);
+            }
+            catch (Exception)
+            {
+                return StatusCode(500, "Internal Server Error : {ex.Message}");
+            }
         }
 
-        // 📌 GET: api/history/{id} - Hämta en specifik historikpost
-
-        [HttpGet("entry/{userId}/{videoId}")]
-        public async Task<IActionResult> GetHistory(int userId, int videoId)
+        //POST: history/add - Lägger till en ny post i historiken
+        [HttpPost("add")]
+        public async Task<ActionResult> CreateHistory([FromBody] History history)
         {
-            Console.WriteLine($"Attempting to find history for UserID: {userId} and VideoID: {videoId}");
-
-            var history = await _context.Histories
-                .FirstOrDefaultAsync(h => h.UserId == userId && h.VideoId == videoId);
-
             if (history == null)
-            {
-                Console.WriteLine($"No history found for UserID: {userId} and VideoID: {videoId}");
-                return NotFound();
-            }
+                return BadRequest("Invalid history data");
 
-
-            return Ok(history);
-        }
-
-        [HttpGet("health")]
-        public IActionResult Health()
-        {
-            return Ok("Healthy");
-        }
-
-
-        // 📌 GET: api/history/{userId} - Hämta historik för en användare
-        [HttpGet("user/{userId}")]
-        public async Task<IActionResult> GetHistoryByUser(int userId)
-        {
-            Console.WriteLine($"Received userId: {userId}"); // För debugging
-
-            var history = await _context.Histories
-                .Where(h => h.UserId == userId)
-                .ToListAsync();
-
-            if (history == null || history.Count == 0)
-                return NotFound();
-
-            return Ok(history);
-        }
-
-
-        [HttpPost]
-        public async Task<ActionResult<History>> CreateHistory(History history)
-        {
             _context.Histories.Add(history);
             await _context.SaveChangesAsync();
-            return CreatedAtAction(nameof(GetHistory), new { userId = history.UserId, videoId = history.VideoId }, history);
 
+            return CreatedAtAction(nameof(GetHistories), new { userId = history.UserId }, history.VideoId);
         }
 
-        // 📌 DELETE: api/history/{id} - Ta bort en historikpost
+        // DELETE: history/{userId}/{videoId} - Tar bort en video från historiken
         [HttpDelete("{userId}/{videoId}")]
         public async Task<IActionResult> DeleteHistory(int userId, int videoId)
         {
@@ -94,9 +58,7 @@ namespace HistoryService.Controllers
                 .FirstOrDefaultAsync(h => h.UserId == userId && h.VideoId == videoId);
 
             if (history == null)
-            {
                 return NotFound();
-            }
 
             _context.Histories.Remove(history);
             await _context.SaveChangesAsync();
