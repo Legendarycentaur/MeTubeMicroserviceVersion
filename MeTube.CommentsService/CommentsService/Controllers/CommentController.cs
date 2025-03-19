@@ -24,7 +24,8 @@ public class CommentController : ControllerBase
     [HttpGet("{commentId}")]
     public async Task<IActionResult> GetComment(int commentId)
     {
-        return Ok();
+        var comment = _context.Comments.FirstOrDefault( c => c.Id == commentId);
+        return Ok(comment);
     }
     [HttpGet("video/{videoId}/comments")]
     public async Task<IActionResult> GetCommentsForVideo(int videoId)
