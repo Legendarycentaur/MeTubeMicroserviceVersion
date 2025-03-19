@@ -67,7 +67,9 @@ public class RabbitReceiver
         using var scope = _scopeFactory.CreateScope();
         var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
 
-        var userVideos = await dbContext.Videos.Where(v => v.UserId == userId).ToListAsync(); // maybe without async?
+        var userLikes = await dbContext.Likes.Where(l => l.UserId == userId).ToListAsync();
+        var userVideos = await dbContext.Videos.Where(v => v.UserId == userId).ToListAsync(); 
+
         if (!userVideos.Any())
         {
             Console.WriteLine($"[RabbitMQ] No videos found for user {userId}");
@@ -80,6 +82,11 @@ public class RabbitReceiver
             await _rabbitMqPublisher.PublishVideoDeletion(video.VideoPath, video.ImagePath);
         }
 
+        if (userLikes.Any())
+        {
+            dbContext.Likes.RemoveRange(userLikes); //Toggle?
+        }
+       
         dbContext.Videos.RemoveRange(userVideos);
         await dbContext.SaveChangesAsync();
 
