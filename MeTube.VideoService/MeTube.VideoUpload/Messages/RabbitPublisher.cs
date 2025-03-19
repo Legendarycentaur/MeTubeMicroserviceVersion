@@ -10,6 +10,7 @@ public class RabbitPublisher: IRabbitMqPublisher
 
     public RabbitPublisher()
     {
+        
         _factory = new ConnectionFactory()
         {
             HostName = "rabbitmq",

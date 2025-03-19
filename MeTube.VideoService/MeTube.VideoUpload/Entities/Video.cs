@@ -17,7 +17,7 @@ public class Video
 
         public long Likes { get; set; } = 0;
 
-        public List<Like> LikesList {get; set;}
+        //public List<Like> LikesList {get; set;}
 
         [NotMapped]
         public bool IsDeleting { get; set; } = false;

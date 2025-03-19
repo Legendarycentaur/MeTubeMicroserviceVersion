@@ -13,6 +13,7 @@ using RabbitMQ.Client.Events;
 
         public RabbitReceiver(IServiceScopeFactory scopeFactory)
         {
+            
             _factory = new ConnectionFactory()
             {
                 HostName = "rabbitmq",

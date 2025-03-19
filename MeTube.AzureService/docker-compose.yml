@@ -10,7 +10,7 @@ services:
       - azurite
     environment:
       - AZURESERVICE_PORT=5003
-      - RabbitMQ__Host=rabbitmq 
+      - RABBITMQ_HOSTNAME=rabbitmq
       - BLOBSTORAGE=${BLOBSTORAGE_CONNECTION_STRING}
     env_file:
       - .env

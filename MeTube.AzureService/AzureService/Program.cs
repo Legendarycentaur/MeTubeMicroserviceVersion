@@ -16,7 +16,11 @@ builder.Services.AddAzureClients(clientBuilder =>
 builder.WebHost.ConfigureKestrel(options => {
             options.Limits.MaxRequestBodySize = long.MaxValue;
 });
+//RabbitMQ
+
+
 builder.Services.AddHostedService<RabbitReceiver>();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -28,7 +32,7 @@ if (app.Environment.IsDevelopment())
 // app.UseHttpsRedirection();
 
 app.MapControllers();
-
+builder.Configuration.AddEnvironmentVariables();
 string port = Environment.GetEnvironmentVariable("AZURESERVICE_PORT") ?? "5003";
 app.Run($"http://*:{port}");
 

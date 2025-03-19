@@ -19,6 +19,7 @@ namespace AzureService.Messages
         {
             _scopeFactory = scopeFactory;
             _blobServiceClient = blobServiceClient;
+            
 
             _factory = new ConnectionFactory()
             {

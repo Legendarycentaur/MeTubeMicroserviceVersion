@@ -13,7 +13,7 @@ services:
       - AZURE_API=http://apigateway:5000/api/
       - VIDEOSERVICE_PORT=5001
       - DefaultConnection_VIDEO=${DB_CONNECTION_STRING_VIDEO}
-      - RabbitMQ__Host=rabbitmq
+      - RABBITMQ_HOSTNAME=rabbitmq
     env_file:
       - .env
     networks:

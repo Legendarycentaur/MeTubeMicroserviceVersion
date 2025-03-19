@@ -32,6 +32,8 @@ namespace UserService
          [HttpGet]
         public async Task<ActionResult> HealthCheck()
         {
+            var message = new UserDeletedMessage { Id = 1 };
+            await _rabbitPublisher.PublishMessage("deleted", message);
             return Ok("Healthy");
         }
 

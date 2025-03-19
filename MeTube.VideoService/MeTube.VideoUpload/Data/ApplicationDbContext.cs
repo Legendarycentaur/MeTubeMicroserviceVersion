@@ -17,7 +17,7 @@ public class ApplicationDbContext : DbContext
         modelBuilder.Entity<Video>().Property(x => x.Id).ValueGeneratedOnAdd();
 
         modelBuilder.Entity<Like>().HasKey(x => new{x.VideoId, x.UserId});
-        modelBuilder.Entity<Like>().HasOne(x => x.Video).WithMany(x => x.LikesList).HasForeignKey(x => x.VideoId).OnDelete(DeleteBehavior.Cascade);
+        //modelBuilder.Entity<Like>().HasOne(x => x.Video).WithMany(x => x.LikesList).HasForeignKey(x => x.VideoId).OnDelete(DeleteBehavior.Cascade);
         
         Seed(modelBuilder);
     }

@@ -19,6 +19,7 @@ public class RabbitReceiver
         _rabbitMqPublisher = rabbitMqPublisher;
         _scopeFactory = scopeFactory ?? throw new ArgumentNullException(nameof(scopeFactory));
         
+        
         _factory = new ConnectionFactory()
         {
             HostName = "rabbitmq",

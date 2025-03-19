@@ -15,6 +15,7 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 builder.Services.AddOpenApi();
 builder.Services.AddControllers();
 builder.Services.AddAutoMapper(typeof(Program));
+
 builder.Services.AddSingleton<RabbitPublisher>();
 
 var app = builder.Build();

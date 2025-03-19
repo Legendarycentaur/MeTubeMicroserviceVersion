@@ -19,6 +19,7 @@ builder.WebHost.ConfigureKestrel(serverOptions =>
 
 
 builder.Services.AddSingleton<RabbitReceiver>();
+
 // Add controllers and AutoMapper
 builder.Services.AddControllers();
 builder.Services.AddAutoMapper(typeof(MappingProfile));

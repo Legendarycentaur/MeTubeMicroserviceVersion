@@ -41,10 +41,11 @@ public class Program
         builder.Services.AddScoped<IStreamingService, StreamingService>();
 
         builder.Services.AddScoped<ILikedUserService, LikedUsersService>();
-        
+
+        builder.Configuration.AddEnvironmentVariables();
+
+      
         builder.Services.AddSingleton<IRabbitMqPublisher, RabbitPublisher>();
-
-
         builder.Services.AddSingleton<RabbitReceiver>();
 
         builder.Services.AddAutoMapper(typeof(Program));

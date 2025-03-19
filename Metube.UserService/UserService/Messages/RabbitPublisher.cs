@@ -10,6 +10,8 @@ public class RabbitPublisher
 
     public RabbitPublisher()
     {
+        
+
         _factory = new ConnectionFactory()
         {
             HostName = "rabbitmq", // Change this if RabbitMQ is running on a different host
@@ -25,15 +27,15 @@ public class RabbitPublisher
         using (var channel = await connection.CreateChannelAsync())
         {
 
-            string queueName = $"{routingKey}_users_queue";
-
+            string queueName = $"deleted_users_queue";
+            await channel.ExchangeDeclareAsync(exchange: "logs", type: ExchangeType.Fanout);
             // create a queue
-            await channel.QueueDeclareAsync(queue: queueName, durable: false, exclusive: false, autoDelete: false);
+            //await channel.QueueDeclareAsync(queue: queueName, durable: false, exclusive: false, autoDelete: false);
 
             string jsonMessage = JsonSerializer.Serialize(message);
             var body = Encoding.UTF8.GetBytes(jsonMessage);
             // publish to queue
-            await channel.BasicPublishAsync(exchange: "logs", routingKey: routingKey, body: body);
+            await channel.BasicPublishAsync(exchange: "logs", routingKey: string.Empty, body: body);
             Console.WriteLine($"Sent: {message}");
         }
     }

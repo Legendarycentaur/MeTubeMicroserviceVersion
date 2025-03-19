@@ -14,6 +14,7 @@ public class RabbitReceiver
 
     public RabbitReceiver(IServiceScopeFactory scopeFactory)
     {
+        
         _factory = new ConnectionFactory()
         {
             HostName = "rabbitmq",
@@ -32,7 +33,10 @@ public class RabbitReceiver
         string queueName = "deleted_users_queue";
 
         // Declare queue
+
+        await channel.ExchangeDeclareAsync(exchange: "logs", type: ExchangeType.Fanout);
         await channel.QueueDeclareAsync(queue: queueName, durable: false, exclusive: false, autoDelete: false, arguments: null);
+        await channel.QueueBindAsync(queue: queueName, exchange: "logs", routingKey: "");
 
         var consumer = new AsyncEventingBasicConsumer(channel);
 
