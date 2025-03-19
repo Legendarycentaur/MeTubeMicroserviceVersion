@@ -16,7 +16,7 @@ namespace MeTube.UI.ViewModels.UserHistory
         public async Task DeleteHistory(Video? video, User? user)
         {
             if (video == null || user == null) return; 
-            string deleteUrl = $"https://localhost:5001/history?userId={user.Id}&videoId={video.Id}";
+            string deleteUrl = $"/history?userId={user.Id}&videoId={video.Id}";
             await _restService.DeleteAsync(deleteUrl);
             await GetHistory(user.Id);
         }
@@ -28,7 +28,7 @@ namespace MeTube.UI.ViewModels.UserHistory
         /// <returns></returns>
         public async Task ClearHistory(User user)
         {
-            string deleteUrl = $"https://localhost:5001/history/clear?userId={user.Id}";
+            string deleteUrl = $"history/clear?userId={user.Id}";
             await _restService.DeleteAsync(deleteUrl);
             await GetHistory(user.Id);
         }
