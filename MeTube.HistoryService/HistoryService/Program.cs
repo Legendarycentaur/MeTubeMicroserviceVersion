@@ -35,6 +35,12 @@ builder.Services.AddCors(options =>
 
 var app = builder.Build();
 
+using (var scope = app.Services.CreateScope())
+{
+    var receiver = scope.ServiceProvider.GetRequiredService<RabbitReceiver>();
+    _ = receiver.GetReceiverAsync();
+}
+
 // Run database migrations at startup (if needed)
 using (var scope = app.Services.CreateScope())
 {
