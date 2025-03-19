@@ -29,9 +29,18 @@
                 <label style="font-weight: bold; margin-bottom: 5px;">Genre:</label>
                 <InputSelect style="padding: 8px; border-radius: 5px; border: 1px solid #ccc;" @bind-Value="ViewModel.GenreId">
                     <option value="">-- Select Genre --</option>
+
+                    @if(ViewModel.Genres != null && ViewModel.Genres.Any())
+                    {
                     @foreach (var genre in ViewModel.Genres)
                     {
                         <option value="@genre.Id">@genre.Name</option>
+                    }
+
+                    }
+                    else 
+                    {
+                        <option value="" disabled>No genres available</option>
                     }
                 </InputSelect>
             </div>
@@ -61,4 +70,5 @@
             </button>
         </div>
     </Authorized>
-</AuthorizeView>
+</AuthorizeView>    using System.Diagnostics.Eventing.Reader;
+    using System.Diagnostics.Eventing.Reader;

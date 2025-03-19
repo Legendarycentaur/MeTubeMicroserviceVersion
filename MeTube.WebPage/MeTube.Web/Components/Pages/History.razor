@@ -23,6 +23,8 @@
     </div>
 </div>
 
+
+
 <!-- Lägg till extra spacing för listan -->
 <div class="container mt-4">
     @if (vm.WatchedVideosItems is null || !vm.WatchedVideosItems.Any())
@@ -33,6 +35,7 @@
     {
         @foreach (var item in vm.WatchedVideosItems)
         {
+            Console.WriteLine($"ImagePath: {item.ImagePath}");
             <div class="card mb-3 shadow-sm p-3 bg-white rounded">
                 <div class="row g-0">
                     <div class="col-md-3">
