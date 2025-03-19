@@ -3,9 +3,8 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
 
-
+[Route("")]
 [ApiController]
-[Route("[controller]")]
 public class CommentController : ControllerBase
 {
     private readonly CommentsDbContext _context;
@@ -13,6 +12,14 @@ public class CommentController : ControllerBase
     {
         _context = context;
     }
+
+    [HttpGet]
+    public async Task<ActionResult<IEnumerable<Comment>>> GetAllComments()
+    {
+        var comments = _context.Comments.ToList();
+        return Ok(comments);
+    }
+    
     //TODO Change to CommentDTO
     [HttpGet("{commentId}")]
     public async Task<IActionResult> GetComment(int commentId)
