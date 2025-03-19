@@ -36,9 +36,6 @@ namespace MeTube.HistoryService.Migrations
                     b.Property<int>("Duration")
                         .HasColumnType("int");
 
-                    b.Property<int>("Id")
-                        .HasColumnType("int");
-
                     b.HasKey("UserId", "VideoId");
 
                     b.ToTable("Histories");
