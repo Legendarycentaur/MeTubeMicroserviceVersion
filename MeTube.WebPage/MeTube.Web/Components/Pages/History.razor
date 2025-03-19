@@ -18,12 +18,11 @@
     <div class="d-flex justify-content-center">
         <form class="d-flex w-50" id="search" role="search" @onsubmit="vm.HandleSubmit">
             <input type="text" class="form-control me-2" @bind="vm.SearchTerm" placeholder="Search">
-            <button class="btn btn-primary" type="submit">Search</button>
+            <button class="btn btn-primary" type="button" @onclick="vm.HandleSearch">Search</button>
+
         </form>
     </div>
 </div>
-
-
 
 <!-- Lägg till extra spacing för listan -->
 <div class="container mt-4">
@@ -56,9 +55,8 @@
     }
 </div>
 
-		
 
-	</Authorized>
+</Authorized>
 	<NotAuthorized>
 		<p>You're not signed in.</p>
 	</NotAuthorized>
