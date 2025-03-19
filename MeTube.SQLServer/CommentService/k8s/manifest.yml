@@ -39,7 +39,7 @@ metadata:
 spec:
   selector:
     app: commentsqlserver
-  type: LoadBalancer
+  type: ClusterIP
   ports:
     - port: 4996
       targetPort: 1433

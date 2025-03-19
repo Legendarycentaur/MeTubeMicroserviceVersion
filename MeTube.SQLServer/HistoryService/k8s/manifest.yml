@@ -39,7 +39,7 @@ metadata:
 spec:
   selector:
     app: historysqlserver
-  type: LoadBalancer
+  type: ClusterIP
   ports:
     - port: 4997
       targetPort: 1433
