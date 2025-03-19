@@ -68,7 +68,7 @@ namespace MeTube.UI.ViewModels.UserHistory
 
         public async Task AddToHistory(Video video)
         {
-            string postUrl = "history";
+            string postUrl = "history/add";
             if (UserOfFocus == null) return;
             History historyEntry = History.Create(UserOfFocus.Id, video.Id);
             await _restService.PostAsync(postUrl, historyEntry);

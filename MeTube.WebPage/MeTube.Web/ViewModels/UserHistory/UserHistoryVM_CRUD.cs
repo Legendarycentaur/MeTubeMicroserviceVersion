@@ -41,8 +41,11 @@ namespace MeTube.UI.ViewModels.UserHistory
         public async Task GetHistory(int userId)
         {
             string getUrl = $"history/{userId}";
-            List<Video> videos = await _restService.GetAsync<List<Video>>(getUrl);
-            if(videos == null) return;
+            List<int> videoIds = await _restService.GetAsync<List<int>>(getUrl);
+            if(videoIds == null) return;
+            var videoData = await _restService.PostAsync("videos/getvideometadata", videoIds);
+            if(videoData is null) return;
+            List<Video> videos = await videoData.Content.ReadFromJsonAsync<List<Video>>();
             foreach (var video in videos)
             {
                 video.ImagePath = _restService.GetImageUrl(video.ImagePath);
