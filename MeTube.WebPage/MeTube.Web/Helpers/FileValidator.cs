@@ -4,8 +4,8 @@ namespace MeTube.Web.Helpers
 {
     public class FileValidator : IFileValidator
     {
-        private readonly long _maxVideoSize = 130 * 1024 * 1024; // 130MB
-        private readonly long _maxImageSize = 45 * 1024 * 1024;  // 45MB
+        private readonly long _maxVideoSize = 2000 * 1024 * 1024; // 2000MB
+        private readonly long _maxImageSize = 150 * 1024 * 1024;  // 150MB
 
         public bool IsValidVideo(IBrowserFile file, out string errorMessage) => IsValidFile(file.Name, ".mp4", out errorMessage, _maxVideoSize, file.Size);
         
