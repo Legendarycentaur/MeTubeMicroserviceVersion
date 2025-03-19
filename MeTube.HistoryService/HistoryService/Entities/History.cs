@@ -6,8 +6,7 @@ namespace HistoryService.Entities
 {
     public class History
     {
-        [Key]
-        public int Id { get; set; }
+        
 
         [Required]
         public int UserId { get; set; }  // Vi lagrar endast UserId, hämtar detaljer via UserService
