@@ -4,6 +4,8 @@ metadata:
   name: webpage
 spec:
   replicas: 2
+  revisionHistoryLimit: 3
+  minReadySeconds: 0
   strategy:
     type: RollingUpdate
     rollingUpdate:
