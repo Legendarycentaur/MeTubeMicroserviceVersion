@@ -18,7 +18,7 @@ builder.WebHost.ConfigureKestrel(serverOptions =>
 });
 
 
-builder.Services.AddSingleton<RabbitReceiver>();
+
 
 // Add controllers and AutoMapper
 builder.Services.AddControllers();
@@ -34,7 +34,8 @@ builder.Services.AddCors(options =>
 });
 
 var app = builder.Build();
-
+// RABBIT
+builder.Services.AddSingleton<RabbitReceiver>();
 using (var scope = app.Services.CreateScope())
 {
     var receiver = scope.ServiceProvider.GetRequiredService<RabbitReceiver>();

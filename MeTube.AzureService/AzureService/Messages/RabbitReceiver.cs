@@ -8,12 +8,12 @@ using RabbitMQ.Client.Events;
 
 namespace AzureService.Messages
 {
-    public class RabbitReceiver : BackgroundService
+    public class RabbitReceiver
     {
         private readonly IServiceScopeFactory _scopeFactory;
         private readonly BlobServiceClient _blobServiceClient;
         private readonly ConnectionFactory _factory;
-        private readonly string _queueName = "delete_videos_queue"; // Ensure this matches the publisher
+        //private readonly string _queueName = "delete_videos_queue"; 
 
         public RabbitReceiver(IServiceScopeFactory scopeFactory, BlobServiceClient blobServiceClient)
         {
@@ -30,14 +30,21 @@ namespace AzureService.Messages
             };
         }
 
-        protected override async Task ExecuteAsync(CancellationToken stoppingToken)
+        public async Task GetReceiverAsync()
         {
             using var connection = await _factory.CreateConnectionAsync();
             using var channel = await connection.CreateChannelAsync();
 
-            await channel.QueueDeclareAsync(queue: _queueName, durable: false, exclusive: false, autoDelete: false);
+            string queueName = "deleted_videos_queue";
+
+
+            // Declare queue
+            await channel.ExchangeDeclareAsync(exchange: "logs", type: ExchangeType.Fanout);
+            await channel.QueueDeclareAsync(queue: queueName, durable: false, exclusive: false, autoDelete: false, arguments: null);
+            await channel.QueueBindAsync(queue: queueName, exchange: "logs", routingKey: "");
 
             var consumer = new AsyncEventingBasicConsumer(channel);
+
             consumer.ReceivedAsync += async (model, ea) =>
             {
                 var body = ea.Body.ToArray();
@@ -48,7 +55,7 @@ namespace AzureService.Messages
                     var videoMessage = JsonSerializer.Deserialize<DeleteVideoMessage>(message);
                     if (videoMessage != null)
                     {
-                        await DeleteVideoFromAzure(videoMessage.VideoPath, videoMessage.ImagePath);
+                        await DeleteFilesFromAzure(videoMessage.VideoPath, videoMessage.ImagePath);
                     }
                 }
                 catch (Exception ex)
@@ -56,18 +63,16 @@ namespace AzureService.Messages
                     Console.WriteLine($"[RabbitMQ] Error processing message: {ex.Message}");
                 }
 
-                await channel.BasicAckAsync(ea.DeliveryTag, false);
+                //await channel.BasicAckAsync(ea.DeliveryTag, false);
             };
 
-            await channel.BasicConsumeAsync(queue: _queueName, autoAck: false, consumer: consumer);
-
-            while (!stoppingToken.IsCancellationRequested)
-            {
-                await Task.Delay(1000, stoppingToken);
-            }
+            await channel.BasicConsumeAsync(queue: queueName, autoAck: true, consumer: consumer);
+            await Task.Delay(-1); 
         }
 
-        private async Task DeleteVideoFromAzure(string videoPath, string imagePath)
+        
+
+        private async Task DeleteFilesFromAzure(string videoPath, string imagePath)
         {
             try
             {

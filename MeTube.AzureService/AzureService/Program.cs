@@ -16,12 +16,16 @@ builder.Services.AddAzureClients(clientBuilder =>
 builder.WebHost.ConfigureKestrel(options => {
             options.Limits.MaxRequestBodySize = long.MaxValue;
 });
-//RabbitMQ
-
-
-builder.Services.AddHostedService<RabbitReceiver>();
-
 var app = builder.Build();
+
+
+// RABBIT
+builder.Services.AddSingleton<RabbitReceiver>();
+using (var scope = app.Services.CreateScope())
+{
+    var receiver1 = scope.ServiceProvider.GetRequiredService<RabbitReceiver>();
+    _ = receiver1.GetReceiverAsync();
+}
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())

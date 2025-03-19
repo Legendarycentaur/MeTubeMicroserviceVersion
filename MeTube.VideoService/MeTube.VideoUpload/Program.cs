@@ -44,13 +44,18 @@ public class Program
 
         builder.Configuration.AddEnvironmentVariables();
 
-      
+        var app = builder.Build();
+        // RABBIT
         builder.Services.AddSingleton<IRabbitMqPublisher, RabbitPublisher>();
         builder.Services.AddSingleton<RabbitReceiver>();
+        using (var scope = app.Services.CreateScope())
+        {
+            var receiver1 = scope.ServiceProvider.GetRequiredService<RabbitReceiver>();
+            _ = receiver1.GetReceiverAsync();
+        }
 
         builder.Services.AddAutoMapper(typeof(Program));
 
-        var app = builder.Build();
 
         using (var scope = app.Services.CreateScope())
         {

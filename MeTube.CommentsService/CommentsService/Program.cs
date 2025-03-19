@@ -13,11 +13,17 @@ builder.Services.AddDbContext<CommentsDbContext>(options =>
 // Repositories
 builder.Services.AddScoped<ICommentRepository, CommentRepository>();
 
-builder.Services.AddSingleton<RabbitReceiver>();
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 
 var app = builder.Build();
+// RABBIT
+builder.Services.AddSingleton<RabbitReceiver>();
+using (var scope = app.Services.CreateScope())
+{
+    var receiver1 = scope.ServiceProvider.GetRequiredService<RabbitReceiver>();
+    _ = receiver1.GetReceiverAsync();
+}
 
 app.UseAuthorization();
 app.MapControllers();

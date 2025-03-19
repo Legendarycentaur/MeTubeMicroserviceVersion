@@ -22,23 +22,23 @@ public class RabbitPublisher: IRabbitMqPublisher
 
     public async Task PublishVideoDeletion(string videoFilename, string imageFilename)
     {
-    using var connection = await _factory.CreateConnectionAsync();
-    using var channel = await connection.CreateChannelAsync();
+        using (var connection = await _factory.CreateConnectionAsync())
+        using (var channel = await connection.CreateChannelAsync())
+        {
+            string queueName = $"delete_videos_queue";
+            await channel.ExchangeDeclareAsync(exchange: "logs", type: ExchangeType.Fanout);
+            
+            var message = new { VideoFilename = videoFilename, ImageFilename = imageFilename };
 
-    string routingKey = "delete_videos"; 
-    string queueName = $"{routingKey}_queue"; 
+            // create a queue
+            await channel.QueueDeclareAsync(queue: queueName, durable: false, exclusive: false, autoDelete: false);
+            await channel.QueueBindAsync(queue: queueName, exchange: "logs", routingKey: "");
+            string jsonMessage = JsonSerializer.Serialize(message);
+            var body = Encoding.UTF8.GetBytes(jsonMessage);
 
-    // Declare queue (same as UserService)
-    await channel.QueueDeclareAsync(queue: queueName, durable: false, exclusive: false, autoDelete: false);
-
-    var message = new { VideoFilename = videoFilename, ImageFilename = imageFilename };
-    string jsonMessage = JsonSerializer.Serialize(message);
-    var body = Encoding.UTF8.GetBytes(jsonMessage);
-
-    // ✅ Use the correct exchange name ("logs")
-    await channel.BasicPublishAsync(exchange: "logs", routingKey: routingKey, body: body);
-
-    Console.WriteLine($"[RabbitMQ] Sent deletion request for Video: {videoFilename}, Image: {imageFilename}");
+            // publish queue
+            await channel.BasicPublishAsync(exchange: "logs", routingKey: string.Empty, body: body);
+            Console.WriteLine($"[RabbitMQ] Sent deletion request for Video: {videoFilename}, Image: {imageFilename}");
+        }
     }
-
 }
