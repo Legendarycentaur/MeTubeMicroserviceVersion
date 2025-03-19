@@ -33,6 +33,7 @@ namespace MeTube.Web.Components.Pages
         {
             Console.WriteLine("No authenticated user found.");
         }
+         vm.OnChange += StateHasChanged;
     }
 
   }
