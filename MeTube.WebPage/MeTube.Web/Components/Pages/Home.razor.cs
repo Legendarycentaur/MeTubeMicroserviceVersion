@@ -36,7 +36,7 @@ namespace MeTube.Web.Components.Pages
                 }
                 else
                 {
-                    errormessage = "No user found";
+                    errormessage = "No user found?";
                 }
             }
         }
