@@ -30,7 +30,7 @@ spec:
             memory: 256Mi  
         env:
         - name: VIDEO_API_URL
-          value: "http://apigatewayservice:5000/api/videos"
+          value: "http://9.223.86.189:5000/api/videos"
         - name: WEBPAGE_PORT
           value: "5114"
         - name: HOSTNAME
