@@ -28,9 +28,9 @@ namespace MeTube.Web.Components.Pages
             {
                 await _userService.CheckForExistingUser(); // Ensure user is loaded
                 var authenticatedUser = await _userService.GetAuthenticatedUser(); // Fetch the user
-                errormessage = authenticatedUser.Id.ToString();
                 if (authenticatedUser != null)
-                {                    
+                {   
+                    Console.WriteLine(authenticatedUser.Id);
                     await ViewModel.LoadRecommendedVideosAsync(authenticatedUser.Id);
                     StateHasChanged(); // Trigger UI update
                 }
