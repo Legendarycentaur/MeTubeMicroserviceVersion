@@ -7,7 +7,7 @@ namespace MeTube.Web.Components.Pages
 {
     public partial class Home
     {
-       
+       string errormessage = "";
         ILoginService _userService;
         public Home( ILoginService userService) 
         {
@@ -21,18 +21,22 @@ namespace MeTube.Web.Components.Pages
           
 
         }
-
+        
         protected override async Task OnAfterRenderAsync(bool firstRender)
         {
             if (firstRender)
             {
                 await _userService.CheckForExistingUser(); // Ensure user is loaded
                 var authenticatedUser = await _userService.GetAuthenticatedUser(); // Fetch the user
-
                 if (authenticatedUser != null)
-                {                    
+                {   
+                    Console.WriteLine(authenticatedUser.Id);
                     await ViewModel.LoadRecommendedVideosAsync(authenticatedUser.Id);
                     StateHasChanged(); // Trigger UI update
+                }
+                else
+                {
+                    errormessage = "No user found?";
                 }
             }
         }

@@ -59,15 +59,15 @@ namespace MeTube.UI.ViewModels.UserManagement
                 //If email is in correct format the user is sent to be created in the database
                 if (emailRegex.IsMatch(Email))
                 {
-                    // User user = new User(Email, Password, int.Parse(Role));
-                    // string postUrl = $"https://localhost:5001/user/create";
+                    User user =  User.Create(Email, Password, Role);
+                    string postUrl = $"users";
 
-                    // var response = await _restService.PostAsync(postUrl, user);
-                    // if (response.StatusCode == HttpStatusCode.OK)
-                    // {
-                    //     Error = false;
-                    //     await GetUsers();
-                    // }
+                    var response = await _restService.PostAsync(postUrl, user);
+                    if (response.StatusCode == HttpStatusCode.OK)
+                    {
+                        Error = false;
+                        await GetUsers();
+                    }
                 }
                 else
                 {
@@ -93,6 +93,9 @@ namespace MeTube.UI.ViewModels.UserManagement
         {
             string getUrl = $"users/roles";
             Roles = new ObservableCollection<Role>(await _restService.GetAsync<List<Role>>(getUrl));
+            foreach(var role in Roles){
+                System.Console.WriteLine("Role: " + role.Title);
+            }
         }
     }
 }

@@ -21,15 +21,15 @@ spec:
             cpu: 100m
             memory: 128Mi
           limits:
-            cpu: 500m
-            memory: 2Gi      
+            cpu: 250m
+            memory: 256Mi        
         ports:
         - containerPort: 5000
         env:
           - name: OCELOT_DOWNSTREAM_HOST
             value: host.docker.internal
           - name: OCELOT_BASE_URL
-            value: apigatewayservice
+            value: http://apigatewayservice:5000
           - name: User_Port
             value: "5000"
 ---

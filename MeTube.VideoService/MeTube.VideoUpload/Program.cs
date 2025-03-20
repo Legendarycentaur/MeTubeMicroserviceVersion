@@ -26,7 +26,8 @@ public class Program
         builder.Services.AddControllers();
         builder.Services.AddEndpointsApiExplorer();
         builder.Services.AddOpenApi();
-        var connectionString = Environment.GetEnvironmentVariable("DefaultConnection_VIDEO");
+        var connectionString = Environment.GetEnvironmentVariable("DefaultConnection_VIDEO") 
+        ?? builder.Configuration.GetConnectionString("DefaultConnection_VIDEO");
         Console.WriteLine("Connection string: " + connectionString);
         builder.Services.AddDbContext<ApplicationDbContext>(options => options.UseSqlServer(connectionString));
 

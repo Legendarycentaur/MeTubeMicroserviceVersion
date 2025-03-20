@@ -18,7 +18,8 @@
     <div class="d-flex justify-content-center">
         <form class="d-flex w-50" id="search" role="search" @onsubmit="vm.HandleSubmit">
             <input type="text" class="form-control me-2" @bind="vm.SearchTerm" placeholder="Search">
-            <button class="btn btn-primary" type="submit">Search</button>
+            <button class="btn btn-primary" type="button" @onclick="vm.HandleSearch">Search</button>
+
         </form>
     </div>
 </div>
@@ -33,6 +34,7 @@
     {
         @foreach (var item in vm.WatchedVideosItems)
         {
+            Console.WriteLine($"ImagePath: {item.ImagePath}");
             <div class="card mb-3 shadow-sm p-3 bg-white rounded">
                 <div class="row g-0">
                     <div class="col-md-3">
@@ -53,9 +55,8 @@
     }
 </div>
 
-		
 
-	</Authorized>
+</Authorized>
 	<NotAuthorized>
 		<p>You're not signed in.</p>
 	</NotAuthorized>

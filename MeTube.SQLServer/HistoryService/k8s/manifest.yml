@@ -21,8 +21,8 @@ spec:
               cpu: 100m
               memory: 128Mi
             limits:
-              cpu: 500m
-              memory: 2Gi
+              cpu: 250m
+              memory: 1Gi  
           env:
             - name: SA_PASSWORD
               valueFrom:
@@ -39,7 +39,7 @@ metadata:
 spec:
   selector:
     app: historysqlserver
-  type: LoadBalancer
+  type: ClusterIP
   ports:
     - port: 4997
       targetPort: 1433

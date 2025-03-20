@@ -1,6 +1,8 @@
 using System;
 using System.ComponentModel.DataAnnotations;
+using System.Text.Json.Serialization;
 using MeTube.UserService.Entities;
+using UserService.Entities;
 
 namespace UserService.DTOs;
 
@@ -12,7 +14,5 @@ public class CreateUserDTO
     [Required]
     public string Password { get; set; } = string.Empty;
     [Required]
-    public int RoleId { get; set; } = 2;
-    public Role? Role{ get; set; } = null;
-
+    public string Role { get; set; } = string.Empty;
 }
