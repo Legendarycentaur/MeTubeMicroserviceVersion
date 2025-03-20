@@ -17,12 +17,13 @@ namespace MeTube.Web.Components.Pages
         }
 
         
-        protected override async Task OnAfterRenderAsync(bool firstRender)
+        protected override  Task OnAfterRenderAsync(bool firstRender)
         {
             if (firstRender)
             {
-                await _loginService.CheckForExistingUser();
+                _loginService.CheckForExistingUser();
             }
+            return base.OnAfterRenderAsync(firstRender);
         } 
     }
 }
