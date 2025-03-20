@@ -37,18 +37,61 @@ namespace HistoryService.Controllers
             }
         }
 
-        //POST: history/add - Lägger till en ny post i historiken
-        [HttpPost("add")]
-        public async Task<ActionResult> CreateHistory([FromBody] History history)
+        // GET: history/all - Hämtar alla videoIds, userIds och datum från historiken
+    [HttpGet("all")]
+    public async Task<ActionResult<IEnumerable<object>>> GetAllHistories()
+    {
+        try
         {
-            if (history == null)
-                return BadRequest("Invalid history data");
+            var histories = await _context.Histories
+                .Select(x => new 
+                { 
+                    VideoId = x.VideoId, 
+                    UserId = x.UserId, 
+                    DateTime = x.DateTime, 
+                    Duration = x.Duration
+                })
+                .ToListAsync();
 
-            _context.Histories.Add(history);
-            await _context.SaveChangesAsync();
+            if (!histories.Any()) return NotFound("No Histories found");
 
-            return CreatedAtAction(nameof(GetHistories), new { userId = history.UserId }, history.VideoId);
+            return Ok(histories);
         }
+        catch (Exception ex)
+        {
+            return StatusCode(500, $"Internal Server Error: {ex.Message}");
+        }
+    }
+
+        [HttpPost("add")]
+        public async Task<IActionResult> SaveHistory([FromBody] History history)
+        {
+            try
+            {
+                History? doesHistoryExist =
+                    await _context.Histories.FirstOrDefaultAsync(x =>
+                        x.UserId == history.UserId && x.VideoId == history.VideoId);
+
+                if (doesHistoryExist != null)
+                {
+                    doesHistoryExist.DateTime = history.DateTime;
+                    doesHistoryExist.Duration = history.Duration;
+                    _context.Update(doesHistoryExist);
+                }
+                else
+                {
+                    _context.Histories.Add(history);
+                }
+                await _context.SaveChangesAsync();
+                return Ok();
+            }
+            catch
+            {
+                return StatusCode(500, "Internal Server Error");
+            }
+        }
+
+      
 
         // DELETE: history/{userId}/{videoId} - Tar bort en video från historiken
         [HttpDelete("{userId}/{videoId}")]
@@ -63,6 +106,13 @@ namespace HistoryService.Controllers
             _context.Histories.Remove(history);
             await _context.SaveChangesAsync();
             return NoContent();
+        }
+
+      // GET: history/check/health
+        [HttpGet("check/health")]
+        public IActionResult Health()
+        {
+            return Ok("Service is running");
         }
 
         [HttpDelete("clear")]

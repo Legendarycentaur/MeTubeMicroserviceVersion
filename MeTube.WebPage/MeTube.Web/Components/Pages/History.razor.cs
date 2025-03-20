@@ -21,6 +21,8 @@ namespace MeTube.Web.Components.Pages
    
     protected override async Task OnInitializedAsync()
     {
+        vm.OnChange += StateHasChanged;
+        
         await _loginService.CheckForExistingUser();
         var user = await _loginService.GetAuthenticatedUser();
         
@@ -33,7 +35,7 @@ namespace MeTube.Web.Components.Pages
         {
             Console.WriteLine("No authenticated user found.");
         }
-         vm.OnChange += StateHasChanged;
+         
     }
 
   }
