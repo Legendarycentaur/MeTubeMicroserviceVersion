@@ -45,6 +45,7 @@ jobs:
         run: |
           ls
           kubectl apply -f MeTube.GenreService/GenreService/k8s/manifest.yml
+          kubectl rollout restart deployment/genreservice
           kubectl get pods
 
   
