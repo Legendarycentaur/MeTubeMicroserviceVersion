@@ -20,12 +20,13 @@ namespace MeTube.Web.Components.Pages
             vm = viewmodel;
             _loginService = loginService;
         }
-        protected override async Task OnAfterRenderAsync(bool firstRender)
+        protected override Task OnAfterRenderAsync(bool firstRender)
         {
             if (firstRender)
             {
-                await _loginService.CheckForExistingUser(); //logsin user if token is present in browserstorage
+                _loginService.CheckForExistingUser(); //logsin user if token is present in browserstorage
             }
+            return base.OnAfterRenderAsync(firstRender);
         }
     }
 }

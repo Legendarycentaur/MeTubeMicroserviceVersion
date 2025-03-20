@@ -22,23 +22,24 @@ namespace MeTube.Web.Components.Pages
 
         }
         
-        protected override async Task OnAfterRenderAsync(bool firstRender)
+        protected override Task OnAfterRenderAsync(bool firstRender)
         {
             try{
                 if (firstRender)
                 {
-                    await _userService.CheckForExistingUser(); // Ensure user is loaded
-                    var authenticatedUser = await _userService.GetAuthenticatedUser(); // Fetch the user
+                   _userService.CheckForExistingUser(); // Ensure user is loaded
+                    var authenticatedUser = _userService.GetAuthenticatedUser(); // Fetch the user
                     if (authenticatedUser != null)
                     {   
                         Console.WriteLine(authenticatedUser.Id);
-                        await ViewModel.LoadRecommendedVideosAsync(authenticatedUser.Id);
+                        ViewModel.LoadRecommendedVideosAsync(authenticatedUser.Id);
                         StateHasChanged(); // Trigger UI update
                     }
                 }
             }catch(Exception e){
                 Console.WriteLine(e.Message);
             }
+            return base.OnAfterRenderAsync(firstRender);
         }
     }
 }
