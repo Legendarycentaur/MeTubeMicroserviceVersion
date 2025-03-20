@@ -21,7 +21,7 @@ spec:
     spec:
       containers: 
       - name: webpage
-        image: noelstark/webpage:latest
+        image: noelstark/webpage:1
         imagePullPolicy: Always
         resources:
           requests:

@@ -14,7 +14,7 @@ spec:
     spec:
       containers: 
       - name: commentsservice
-        image: noelstark/commentsservice:latest
+        image: noelstark/commentsservice:1
         imagePullPolicy: Always
         resources:
           requests:

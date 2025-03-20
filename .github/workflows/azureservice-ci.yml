@@ -27,8 +27,8 @@ jobs:
         run: |
           cd MeTube.AzureService
           ls
-          docker build -t ${{ secrets.DOCKER_USERNAME}}/azureservice:latest .
-          docker push ${{ secrets.DOCKER_USERNAME}}/azureservice:latest
+          docker build -t ${{ secrets.DOCKER_USERNAME}}/azureservice:1 .
+          docker push ${{ secrets.DOCKER_USERNAME}}/azureservice:1
 
   upload-to-azure:
     runs-on: ubuntu-latest

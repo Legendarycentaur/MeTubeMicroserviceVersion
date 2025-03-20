@@ -27,8 +27,8 @@ jobs:
         run: |
           cd MeTube.ApiGatewayService
           ls
-          docker build -t ${{ secrets.DOCKER_USERNAME}}/apiservice:latest ./ApiGatewayService
-          docker push ${{ secrets.DOCKER_USERNAME}}/apiservice:latest
+          docker build -t ${{ secrets.DOCKER_USERNAME}}/apiservice:1 ./ApiGatewayService
+          docker push ${{ secrets.DOCKER_USERNAME}}/apiservice:1
   upload-to-azure:
     runs-on: ubuntu-latest
     needs: build-and-push
