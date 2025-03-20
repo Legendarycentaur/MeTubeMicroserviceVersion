@@ -93,7 +93,7 @@
         </AuthorizeView> 
 
         <table class="card">
-            @if (vm.comments.Count > 0)
+            @if (vm.comments != null)
             {
                 @foreach (var comment in vm.comments)
                 {
