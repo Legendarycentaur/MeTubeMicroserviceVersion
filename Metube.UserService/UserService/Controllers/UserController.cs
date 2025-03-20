@@ -189,8 +189,9 @@ namespace UserService
                 if (existingUser == null) return NotFound();
 
                 _dbContext.Users.Remove(existingUser);
-                var message = new UserDeletedMessage { Id = userId };
+                var message = new UserDeletedMessage { Id = existingUser.Id };
                 await _rabbitPublisher.PublishMessage("deleted", message);
+                Console.WriteLine(message.Id.ToString());
                 await _dbContext.SaveChangesAsync();
                 return Ok();
             }
