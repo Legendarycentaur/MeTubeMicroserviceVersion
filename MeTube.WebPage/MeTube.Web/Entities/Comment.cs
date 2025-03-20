@@ -8,18 +8,19 @@ namespace MeTube.Web.Entities
         public string Content { get; set; } = string.Empty;
         public DateTime DateTime { get; set; } = DateTime.Now;
 
-        private Comment(string content, int videoId)
+        private Comment(string content, int videoId, int userId)
         {
             this.Content = content;
             this.VideoId = videoId;
+            this.UserId = userId;
         }
 
         public Comment()
         {
         }
-        public static Comment Create(string content, int videoId)
+        public static Comment Create(string content, int videoId, int userId)
         {
-            return new Comment(content, videoId);
+            return new Comment(content, videoId, userId);
         }
     }
 }

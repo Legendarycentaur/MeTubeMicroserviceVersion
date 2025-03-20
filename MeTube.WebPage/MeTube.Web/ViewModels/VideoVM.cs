@@ -32,7 +32,7 @@ namespace MeTube.Web.ViewModels
         private IRestService _restService;
         private readonly ICommentService _commentService;
         private readonly ILikeService _likeService;
-        // private readonly CustomAuthenticationService _authService;
+        private readonly CustomAuthenticationService _authService;
 
         private readonly NavigationManager _navigationManager;
         public bool isLiked { get; set; }
@@ -71,10 +71,10 @@ namespace MeTube.Web.ViewModels
         //     , ILoginService loginService, IRestService restService, NavigationManager navigationManager
         //     , ICommentService commentService
         //     , ILikeService likeService)
-        public VideoVM(NavigationManager navigationManager, IRestService restService, ILikeService likeService, ICommentService commentService)
+        public VideoVM(NavigationManager navigationManager, IRestService restService, ILikeService likeService, ICommentService commentService, CustomAuthenticationService AuthService)
         {
 
-            // _authService = AuthService;
+            _authService = AuthService;
             // _loginService = loginService;
             _restService = restService;
             _commentService = commentService;
@@ -129,10 +129,16 @@ namespace MeTube.Web.ViewModels
 
         public async Task PostComment()
         {
+            int? userid = null;
+            var user =  _authService.CurrentUser;
+            if (user.Identity is { IsAuthenticated: true })
+            {                
+                userid = int.Parse(user.FindFirst(ClaimTypes.NameIdentifier)?.Value);
+            }
 
-            if (!string.IsNullOrWhiteSpace(newComment) ) //&& _authService.CurrentUser.Identities != null)
+            if (!string.IsNullOrWhiteSpace(newComment) && userid !=null ) //&& _authService.CurrentUser.Identities != null)
             {
-                await _commentService.PostCommentAsync(videoId, newComment);
+                await _commentService.PostCommentAsync(videoId, (int)userid, newComment);
                 newComment = "";
                 await LoadCommentsAsync();
             }

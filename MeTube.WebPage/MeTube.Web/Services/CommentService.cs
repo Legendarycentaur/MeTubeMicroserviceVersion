@@ -17,9 +17,9 @@ namespace MeTube.UI.Services
             return await _restService.GetAsync<List<Comment>>($"comment/video/{videoId}/comments");
         }
 
-        public async Task PostCommentAsync(int videoId, string comment)
+        public async Task PostCommentAsync(int videoId,int userId, string comment)
         {
-            Comment commentEntity = Comment.Create(comment, videoId);
+            Comment commentEntity = Comment.Create(comment, videoId, userId);
 
             await _restService.PostAsync($"comment/video/{videoId}/comments", commentEntity);
         }
