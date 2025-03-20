@@ -25,14 +25,14 @@ public class RabbitPublisher: IRabbitMqPublisher
         using (var connection = await _factory.CreateConnectionAsync())
         using (var channel = await connection.CreateChannelAsync())
         {
-            string queueName = $"delete_videos_queue";
+            //string queueName = $"delete_videos_queue";
             await channel.ExchangeDeclareAsync(exchange: "logs", type: ExchangeType.Fanout);
             
             var message = new { VideoFilename = videoFilename, ImageFilename = imageFilename };
 
             // create a queue
-            await channel.QueueDeclareAsync(queue: queueName, durable: false, exclusive: false, autoDelete: false);
-            await channel.QueueBindAsync(queue: queueName, exchange: "logs", routingKey: "");
+            //await channel.QueueDeclareAsync(queue: queueName, durable: false, exclusive: false, autoDelete: false);
+            //await channel.QueueBindAsync(queue: queueName, exchange: "logs", routingKey: "");
             string jsonMessage = JsonSerializer.Serialize(message);
             var body = Encoding.UTF8.GetBytes(jsonMessage);
 

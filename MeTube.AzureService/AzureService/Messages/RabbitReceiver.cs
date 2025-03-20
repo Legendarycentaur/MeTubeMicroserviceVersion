@@ -12,8 +12,7 @@ namespace AzureService.Messages
     {
         private readonly IServiceScopeFactory _scopeFactory;
         private readonly BlobServiceClient _blobServiceClient;
-        private readonly ConnectionFactory _factory;
-        //private readonly string _queueName = "delete_videos_queue"; 
+        private readonly ConnectionFactory _factory; 
 
         public RabbitReceiver(IServiceScopeFactory scopeFactory, BlobServiceClient blobServiceClient)
         {
@@ -35,7 +34,7 @@ namespace AzureService.Messages
             using var connection = await _factory.CreateConnectionAsync();
             using var channel = await connection.CreateChannelAsync();
 
-            string queueName = "deleted_videos_queue";
+            string queueName = "azure_queue";
 
 
             // Declare queue
@@ -52,10 +51,14 @@ namespace AzureService.Messages
 
                 try
                 {
+                    Console.WriteLine($"[RabbitMQ] Received raw message: {message}");
                     var videoMessage = JsonSerializer.Deserialize<DeleteVideoMessage>(message);
+                    
                     if (videoMessage != null)
                     {
-                        await DeleteFilesFromAzure(videoMessage.VideoPath, videoMessage.ImagePath);
+                        Console.WriteLine($"[RabbitMQ] Deserialized message: VideoPath={videoMessage.VideoFilename}, ImagePath={videoMessage.ImageFilename}"); 
+                                                      
+                        await DeleteFilesFromAzure(videoMessage.VideoFilename, videoMessage.ImageFilename);                       
                     }
                 }
                 catch (Exception ex)
@@ -101,7 +104,7 @@ namespace AzureService.Messages
 
     public class DeleteVideoMessage
     {
-        public string VideoPath { get; set; }
-        public string ImagePath { get; set; }
+        public string VideoFilename { get; set; }
+        public string ImageFilename { get; set; }
     }
 }
