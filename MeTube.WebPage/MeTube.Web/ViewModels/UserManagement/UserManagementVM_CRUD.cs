@@ -93,9 +93,6 @@ namespace MeTube.UI.ViewModels.UserManagement
         {
             string getUrl = $"users/roles";
             Roles = new ObservableCollection<Role>(await _restService.GetAsync<List<Role>>(getUrl));
-            foreach(var role in Roles){
-                System.Console.WriteLine("Role: " + role.Title);
-            }
         }
     }
 }
