@@ -42,13 +42,13 @@ namespace MeTube.Web.Components.Pages
             await vm.LoadLikes();
         }
 
-        protected override Task OnAfterRenderAsync(bool firstRender)
+        protected override async Task OnAfterRenderAsync(bool firstRender)
         {
             if (firstRender)
             {
-                _userService.CheckForExistingUser();
+                await _userService.CheckForExistingUser();
             }
-            return base.OnAfterRenderAsync(firstRender);
+            
         }
         private async Task ConfirmAndDeleteVideo(int videoId)
         {
