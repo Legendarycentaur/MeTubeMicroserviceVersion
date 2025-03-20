@@ -1,20 +1,20 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: commentservice
+  name: commentsservice
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: commentservice
+      app: commentsservice
   template:
     metadata:
       labels:
-        app: commentservice
+        app: commentsservice
     spec:
       containers: 
-      - name: commentservice
-        image: noelstark/commentservice:latest
+      - name: commentsservice
+        image: noelstark/commentsservice:latest
         imagePullPolicy: Always
         resources:
           requests:
@@ -38,10 +38,10 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: commentservice
+  name: commentsservice
 spec:
   selector:
-    app: commentservice
+    app: commentsservice
   type: ClusterIP
   ports:
     - port: 5002
