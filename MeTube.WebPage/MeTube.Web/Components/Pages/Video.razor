@@ -93,8 +93,10 @@
         </AuthorizeView> 
 
         <table class="card">
-            @foreach (var comment in vm.comments)
+            @if (vm.comments != null)
             {
+                @foreach (var comment in vm.comments)
+                {
                 <tr class="card-body d-flex align-items-center">
                     <td class="text-truncate"><strong>@comment.UserId:</strong></td>
                     <td class="flex-grow-1 mx-3">@comment.Content</td>
@@ -106,7 +108,16 @@
                         </Authorized>
                     </AuthorizeView>
                 </tr>
+                }
+               
             }
+            else
+            {
+                <tr class="card-body">
+                    <td>No comments yet</td>
+                </tr>
+            }
+            
         </table>
     </div>
 
