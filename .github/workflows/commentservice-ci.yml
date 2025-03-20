@@ -44,5 +44,5 @@ jobs:
       - name: kubectl script
         run: |
           ls
-          kubectl apply -f MeTube.CommentService/CommentService/k8s/manifest.yml
+          kubectl apply -f MeTube.CommentsService/CommentsService/k8s/manifest.yml
           kubectl get pods
