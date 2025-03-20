@@ -58,7 +58,7 @@ namespace HistoryService.Controllers
                 .FirstOrDefaultAsync(h => h.UserId == userId && h.VideoId == videoId);
 
             if (history == null)
-                return NotFound();
+                return NotFound("Video not found");
 
             _context.Histories.Remove(history);
             await _context.SaveChangesAsync();
