@@ -18,9 +18,9 @@ using MeTube.Web.Components.Pages;
 using MeTube.Web.Entities;
 using MeTube.Web.DTOs;
 using MeTube.Entity.DTOs;
+using MeTube.UI.Services.Interfaces;
 // using History = MeTube.Entity.Entities.History;
 // using Video = MeTube.Entity.Entities.Video;
-// using MeTube.Entity.DTOs;
 
 
 
@@ -30,9 +30,9 @@ namespace MeTube.Web.ViewModels
     {
         // private ILoginService _loginService;
         private IRestService _restService;
-        // private readonly ICommentService _commentService;
+        private readonly ICommentService _commentService;
         private readonly ILikeService _likeService;
-        // private readonly CustomAuthenticationService _authService;
+        private readonly CustomAuthenticationService _authService;
 
         private readonly NavigationManager _navigationManager;
         public bool isLiked { get; set; }
@@ -49,7 +49,7 @@ namespace MeTube.Web.ViewModels
         public string videoDescription = "Loading...";
         public string videoAuthor = "Loading ...";
         public string videoUrl = "";
-        // public List<Comment> comments { get; set; } = new();
+        public List<Comment> comments { get; set; } = new();
         public string newComment = "";
 
         public List<Entities.Video> Videos { get; set; } = new();
@@ -71,13 +71,13 @@ namespace MeTube.Web.ViewModels
         //     , ILoginService loginService, IRestService restService, NavigationManager navigationManager
         //     , ICommentService commentService
         //     , ILikeService likeService)
-        public VideoVM(NavigationManager navigationManager, IRestService restService, ILikeService likeService)
+        public VideoVM(NavigationManager navigationManager, IRestService restService, ILikeService likeService, ICommentService commentService, CustomAuthenticationService AuthService)
         {
 
-            // _authService = AuthService;
+            _authService = AuthService;
             // _loginService = loginService;
             _restService = restService;
-            // _commentService = commentService;
+            _commentService = commentService;
             _likeService = likeService;
             _navigationManager = navigationManager;
         }
@@ -124,25 +124,30 @@ namespace MeTube.Web.ViewModels
         //////////////////////////////////////////////////Comments/////////////////////////////////////////////////
         public async Task LoadCommentsAsync()
         {
-            // comments = await _commentService.GetCommentsAsync(videoId);
+            comments = await _commentService.GetCommentsAsync(videoId);
         }
 
         public async Task PostComment()
         {
+            int? userid = null;
+            var user =  _authService.CurrentUser;
+            if (user.Identity is { IsAuthenticated: true })
+            {                
+                userid = int.Parse(user.FindFirst(ClaimTypes.NameIdentifier)?.Value);
+            }
 
-            // if (!string.IsNullOrWhiteSpace(newComment) && _authService.CurrentUser.Identities != null)
-            // {
-            //     await _commentService.PostCommentAsync(videoId, newComment);
-            //     newComment = "";
-            //     await LoadCommentsAsync();
-            // }
+            if (!string.IsNullOrWhiteSpace(newComment) && userid !=null ) //&& _authService.CurrentUser.Identities != null)
+            {
+                await _commentService.PostCommentAsync(videoId, (int)userid, newComment);
+                newComment = "";
+                await LoadCommentsAsync();
+            }
         }
 
         public async Task DeleteComment(int commentId)
         {
-            // await _commentService.DeleteCommentAsync(commentId);
+            await _commentService.DeleteCommentAsync(commentId);
             await LoadCommentsAsync();
-
         }
 
 

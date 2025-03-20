@@ -3,9 +3,8 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
 
-
+[Route("")]
 [ApiController]
-[Route("[controller]")]
 public class CommentController : ControllerBase
 {
     private readonly CommentsDbContext _context;
@@ -13,11 +12,20 @@ public class CommentController : ControllerBase
     {
         _context = context;
     }
+
+    [HttpGet]
+    public async Task<ActionResult<IEnumerable<Comment>>> GetAllComments()
+    {
+        var comments = _context.Comments.ToList();
+        return Ok(comments);
+    }
+    
     //TODO Change to CommentDTO
     [HttpGet("{commentId}")]
     public async Task<IActionResult> GetComment(int commentId)
     {
-        return Ok();
+        var comment = _context.Comments.FirstOrDefault( c => c.Id == commentId);
+        return Ok(comment);
     }
     [HttpGet("video/{videoId}/comments")]
     public async Task<IActionResult> GetCommentsForVideo(int videoId)
@@ -43,16 +51,15 @@ public class CommentController : ControllerBase
 
     //TODO Change to CommentDTO
     [HttpPost("video/{videoId}/comments")]
-    [Authorize]
     public async Task<IActionResult> SaveComment([FromBody] Comment comment)
     {
-        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-        if(userId != null && comment.VideoId != null && (comment.Content != string.Empty))
+        Console.WriteLine(comment);
+        Console.WriteLine("Nu kom vi in i metoden");
+        if(comment.UserId != null && comment.VideoId != null && (comment.Content != string.Empty))
         {
-            comment.UserId = int.Parse(userId);
             try
             { 
-                _context.Comments.Add(comment);
+                await _context.Comments.AddAsync(comment);
                 _context.SaveChanges();
                 return Ok();
             }
@@ -71,9 +78,8 @@ public class CommentController : ControllerBase
     {
         try
         {
-            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
             var commentToDelete = await _context.Comments.FirstOrDefaultAsync(c => c.Id == commentId);
-            if (commentToDelete != null && userId != null &&/* commenttodelete.userid == int.parse(userid) ||*/ User.IsInRole("admin"))
+            if (commentToDelete != null)
             {
                 _context.Comments.Remove(commentToDelete);
                 _context.SaveChanges();

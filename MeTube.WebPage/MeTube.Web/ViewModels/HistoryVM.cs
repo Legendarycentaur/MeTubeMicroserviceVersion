@@ -12,8 +12,11 @@ namespace MeTube.Web.ViewModels
     {
         private readonly IRestService _restService;
         private readonly IMapper _mapper;
-
+        
+        public event Action OnChange;
+        private void NotifyStateChanged() => OnChange?.Invoke();
         public ObservableCollection<Video> WatchedVideosItems { get; set; } = new ObservableCollection<Video>();
+        private List<Video> _allVideos = new List<Video>();
         public string SearchTerm { get; set; } = string.Empty;
         private int _userId;
 
@@ -26,32 +29,72 @@ namespace MeTube.Web.ViewModels
         /// <summary>
         /// Fetches user history from MeTube.HistoryService.
         /// </summary>
-        public async Task Populate(int userId)
-        {
-            _userId = userId;
-            string getUrl = $"history/{userId}";
-           
-            var historyList = await _restService.GetAsync<List<History>>(getUrl);
-            if(historyList == null)
-            {
-                WatchedVideosItems = new ObservableCollection<Video>();
-                return;
-            }
-            var videoIds = historyList.Select(x => x.VideoId).ToList();
-        
-            
-                var GetVideoMetadata = await _restService.PostAsync<List<int>>("Videos/GetVideoMetadata", videoIds);
-                if(GetVideoMetadata.IsSuccessStatusCode)
-                {
-                     List<Video> Videos = await GetVideoMetadata.Content.ReadFromJsonAsync<List <Video>>();
-                     WatchedVideosItems = new ObservableCollection<Video>(Videos);
-                }
-                else{
+      public async Task Populate(int userId)
+{
+    _userId = userId;
+    string getUrl = $"history/{userId}";
+   
+    Console.WriteLine($"Fetching history for userId: {userId}");
+    var videoIds = await _restService.GetAsync<List<int>>(getUrl);
 
-                    Console.WriteLine("Error fetching video metadata");
-                    WatchedVideosItems = new ObservableCollection<Video>();
+    if (videoIds == null || !videoIds.Any())
+    {
+        Console.WriteLine("No history found for this user.");
+        //WatchedVideosItems = new ObservableCollection<Video>();
+        WatchedVideosItems.Clear();
+        _allVideos.Clear();
+        return;
+    }
+
+    Console.WriteLine($"Retrieved {videoIds.Count} video IDs: {string.Join(", ", videoIds)}");
+
+    var videoMetadataResponse = await _restService.PostAsync("Videos/getvideometadata", videoIds);
+
+    if (videoMetadataResponse.IsSuccessStatusCode)
+    {
+        try
+        {
+            List<Video> videos = await videoMetadataResponse.Content.ReadFromJsonAsync<List<Video>>();
+
+            if (videos != null && videos.Any())
+            {
+                Console.WriteLine($"Fetched {videos.Count} videos from Video API.");
+               
+                foreach (var video in videos)
+                {
+                    video.ImagePath = _restService.GetImageUrl(video.ImagePath);
+                    Console.WriteLine($"Updated ImagePath: {video.ImagePath}");
                 }
+                 _allVideos = new List<Video>(videos);
+                WatchedVideosItems = new ObservableCollection<Video>(videos);
+            }
+            else
+            {
+                //Console.WriteLine("Received empty video list from Video API.");
+                //WatchedVideosItems = new ObservableCollection<Video>();
+                 WatchedVideosItems.Clear();
+                _allVideos.Clear();
+            }
+           
+
         }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error parsing video metadata: {ex.Message}");
+            //WatchedVideosItems = new ObservableCollection<Video>();
+             WatchedVideosItems.Clear();
+            _allVideos.Clear();
+        }
+    }
+    else
+    {
+        Console.WriteLine($"Error fetching video metadata. HTTP Status: {videoMetadataResponse.StatusCode}");
+        WatchedVideosItems = new ObservableCollection<Video>();
+    }
+}
+
+
+        
 
         /// <summary>
         /// Deletes a history record from MeTube.HistoryService.
@@ -94,15 +137,20 @@ namespace MeTube.Web.ViewModels
         {
             if (string.IsNullOrEmpty(searchTerm))
             {
-                WatchedVideosItems = new ObservableCollection<Video>(WatchedVideosItems);
+                WatchedVideosItems = new ObservableCollection<Video>(_allVideos);
             }
             else
             {
-                var filteredList = WatchedVideosItems
-                    .Where(x => x.Id.ToString().Contains(searchTerm, StringComparison.OrdinalIgnoreCase))
+                var filteredList = _allVideos
+                    .Where(x => x.Title.IndexOf(searchTerm, StringComparison.OrdinalIgnoreCase) >= 0)
                     .ToList();
+
+                Console.WriteLine($"Found {filteredList.Count} matching videos");    
+
                 WatchedVideosItems = new ObservableCollection<Video>(filteredList);
             }
+            
+            NotifyStateChanged();
         }
     }
 }
