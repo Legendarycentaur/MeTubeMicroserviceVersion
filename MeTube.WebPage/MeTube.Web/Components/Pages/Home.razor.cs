@@ -24,20 +24,20 @@ namespace MeTube.Web.Components.Pages
         
         protected override async Task OnAfterRenderAsync(bool firstRender)
         {
-            if (firstRender)
-            {
-                await _userService.CheckForExistingUser(); // Ensure user is loaded
-                var authenticatedUser = await _userService.GetAuthenticatedUser(); // Fetch the user
-                if (authenticatedUser != null)
-                {   
-                    Console.WriteLine(authenticatedUser.Id);
-                    await ViewModel.LoadRecommendedVideosAsync(authenticatedUser.Id);
-                    StateHasChanged(); // Trigger UI update
-                }
-                else
+            try{
+                if (firstRender)
                 {
-                    errormessage = "No user found?";
+                    await _userService.CheckForExistingUser(); // Ensure user is loaded
+                    var authenticatedUser = await _userService.GetAuthenticatedUser(); // Fetch the user
+                    if (authenticatedUser != null)
+                    {   
+                        Console.WriteLine(authenticatedUser.Id);
+                        await ViewModel.LoadRecommendedVideosAsync(authenticatedUser.Id);
+                        StateHasChanged(); // Trigger UI update
+                    }
                 }
+            }catch(Exception e){
+                Console.WriteLine(e.Message);
             }
         }
     }
