@@ -58,18 +58,32 @@ namespace HistoryService.Controllers
                 .FirstOrDefaultAsync(h => h.UserId == userId && h.VideoId == videoId);
 
             if (history == null)
-                return NotFound();
+                return NotFound("Video not found");
 
             _context.Histories.Remove(history);
             await _context.SaveChangesAsync();
             return NoContent();
         }
 
-        // 📌 GET: history/check/health - Hälsokontroll
-        [HttpGet("check/health")]
-        public IActionResult Health()
+        [HttpDelete("clear")]
+        public async Task<IActionResult> ClearHistoryForUser([FromQuery] int userId)
         {
-            return Ok("Healthy");
+            try
+            {
+                List<History> history = await _context.Histories.Where(x => x.UserId == userId).ToListAsync();
+                foreach (var item in history)
+                {
+                    _context.Histories.Remove(item);
+                }
+                await _context.SaveChangesAsync();
+
+                return Ok("History Cleared");
+            }
+            catch (Exception e)
+            {
+                return StatusCode(500, "Internal Server Error");
+            }
         }
+
     }
 }

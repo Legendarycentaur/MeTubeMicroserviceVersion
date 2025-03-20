@@ -45,4 +45,5 @@ jobs:
         run: |
           ls
           kubectl apply -f MeTube.ApiGatewayService/ApiGatewayService/k8s/manifest.yml
+          kubectl rollout restart deployment/apigatewayservice
           kubectl get pods

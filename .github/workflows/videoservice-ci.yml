@@ -57,4 +57,5 @@ jobs:
           ls
           kubectl apply -f MeTube.VideoService/MeTube.VideoUpload/k8s/manifest.yml
           kubectl apply -f MeTube.SQLServer/VideoService/k8s/manifest.yml
+          kubectl rollout restart deployment/videoservice
           kubectl get pods
