@@ -34,7 +34,7 @@ public class RabbitReceiver
         var connection = await _factory.CreateConnectionAsync();
         var channel = await connection.CreateChannelAsync();
 
-        string queueName = "deleted_users_queue";
+        string queueName = "video_queue";
 
         // Declare queue
         await channel.ExchangeDeclareAsync(exchange: "logs", type: ExchangeType.Fanout);

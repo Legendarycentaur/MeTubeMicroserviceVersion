@@ -29,7 +29,7 @@ using RabbitMQ.Client.Events;
             var connection = await _factory.CreateConnectionAsync();
             var channel = await connection.CreateChannelAsync();
 
-            string queueName = "deleted_users_queue";
+            string queueName = "comments_queue";
 
             // Declare queue
 

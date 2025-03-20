@@ -27,11 +27,7 @@ public class RabbitPublisher
         using (var channel = await connection.CreateChannelAsync())
         {
 
-            string queueName = $"deleted_users_queue";
             await channel.ExchangeDeclareAsync(exchange: "logs", type: ExchangeType.Fanout);
-            // create a queue
-            await channel.QueueDeclareAsync(queue: queueName, durable: false, exclusive: false, autoDelete: false);
-            await channel.QueueBindAsync(queue: queueName, exchange: "logs", routingKey: "");
             string jsonMessage = JsonSerializer.Serialize(message);
             var body = Encoding.UTF8.GetBytes(jsonMessage);
             // publish to queue

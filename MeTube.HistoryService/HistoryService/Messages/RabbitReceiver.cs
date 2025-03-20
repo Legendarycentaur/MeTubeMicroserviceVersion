@@ -30,7 +30,7 @@ public class RabbitReceiver
         var connection = await _factory.CreateConnectionAsync();
         var channel = await connection.CreateChannelAsync();
 
-        string queueName = "deleted_users_queue";
+        string queueName = "history_queue";
 
         // Declare queue
 
