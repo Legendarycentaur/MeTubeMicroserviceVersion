@@ -14,7 +14,7 @@ spec:
     spec:
       containers: 
       - name: videoservice
-        image: noelstark/videoservice:latest
+        image: noelstark/videoservice:1
         imagePullPolicy: Always
         resources:
           requests:
@@ -22,7 +22,7 @@ spec:
             memory: 128Mi
           limits:
             cpu: 250m
-            memory: 256Mi
+            memory: 500Mi
         env:
         - name: DefaultConnection_VIDEO
           valueFrom:
@@ -30,7 +30,7 @@ spec:
               name: videoservice-secret
               key: DB_CONNECTION_STRING_VIDEO
         - name: AZURE_API
-          value: "http://apigatewayservice.default.svc.cluster.local:5000/api/"
+          value: "http://apigatewayservice:5000/api/"
         - name: VIDEOSERVICE_PORT
           value: "5001"
         ports:

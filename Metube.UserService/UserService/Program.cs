@@ -6,7 +6,8 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-var connectionString = Environment.GetEnvironmentVariable("DefaultConnection");
+var connectionString = Environment.GetEnvironmentVariable("DefaultConnection") 
+    ?? builder.Configuration.GetConnectionString("DefaultConnection");
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
 {
     options.UseSqlServer(connectionString);
@@ -15,6 +16,7 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 builder.Services.AddOpenApi();
 builder.Services.AddControllers();
 builder.Services.AddAutoMapper(typeof(Program));
+
 builder.Services.AddSingleton<RabbitPublisher>();
 
 var app = builder.Build();
@@ -40,11 +42,14 @@ using (var scope = app.Services.CreateScope())
         }
     }
 }
+// RABBIT
+
 await Task.Run(async () =>
 {
     var consumer = new RabbitReciever();
     await consumer.GetRecieverAsync();
-});
+}); // BEHÖVS DENNA MED TANKE PÅ ATT DET BARA FINNS EN PUBLISHER CLASS HÄR?
+
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {

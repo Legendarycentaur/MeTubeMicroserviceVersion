@@ -17,6 +17,9 @@ builder.WebHost.ConfigureKestrel(serverOptions =>
     serverOptions.ListenAnyIP(5005); // Ensure the service listens on the correct port
 });
 
+
+
+
 // Add controllers and AutoMapper
 builder.Services.AddControllers();
 builder.Services.AddAutoMapper(typeof(MappingProfile));
@@ -30,7 +33,14 @@ builder.Services.AddCors(options =>
               .AllowAnyHeader());
 });
 
+// RABBIT
+builder.Services.AddSingleton<RabbitReceiver>();
 var app = builder.Build();
+using (var scope = app.Services.CreateScope())
+{
+    var receiver = scope.ServiceProvider.GetRequiredService<RabbitReceiver>();
+    _ = receiver.GetReceiverAsync();
+}
 
 // Run database migrations at startup (if needed)
 using (var scope = app.Services.CreateScope())

@@ -14,7 +14,7 @@ spec:
     spec:
       containers: 
       - name: historyservice
-        image: noelstark/historyservice:latest
+        image: noelstark/historyservice:1
         imagePullPolicy: Always
         resources:
           requests:

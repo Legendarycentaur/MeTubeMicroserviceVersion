@@ -10,7 +10,7 @@
 
 <link rel="stylesheet" href="/css/userhistory.css" />
 <link rel="stylesheet" href="/css/usermanagement.css" />
-<link rel="stylesheet" href="/history.css" />
+<link rel="stylesheet" href="/css/history.css" />
 
 <PageTitle>Users</PageTitle>
 <AuthorizeView>
@@ -20,10 +20,13 @@
 			<div class="page-title">
 
 				<h1>History</h1>
-				<form class="navbar-form w-75 ms-auto" id="search" role="search" @onsubmit="() => vm.HandleSubmit(SearchTerm)">
+				<form class="navbar-form w-75 ms-auto" id="search" role="search"
+					@onsubmit="() => vm.HandleSubmit(SearchTerm)">
 					<div class="input-group">
-						<input type="text" @bind="SearchTerm" @onkeydown="e => vm.HandleKeyInput(e, SearchTerm)" class="form-control border-dark-subtle" placeholder="Search"> @*Filter videos by title*@
-						<button type="button" @onclick="() => vm.HandleSearch(SearchTerm)" class="btn btn-primary">Search</button> @*Execute search filter OR remove and make it search OnPropertyChanged *@
+						<input type="text" @bind="SearchTerm" @onkeydown="e => vm.HandleKeyInput(e, SearchTerm)"
+							class="form-control border-dark-subtle" placeholder="Search"> @*Filter videos by title*@
+						<button type="button" @onclick="() => vm.HandleSearch(SearchTerm)"
+							class="btn btn-primary">Search</button> @*Execute search filter OR remove and make it search OnPropertyChanged *@
 					</div>
 				</form>
 			</div>
@@ -38,7 +41,8 @@
 							</button>
 						</div>
 						<div class="row align-items-center justify-content-center p-0 m-0 @(item.IsCollapsed ? "hidden" : "")">
-							<div class="row dropdownSection align-items-center p-0 justify-content-center @(item.IsCollapsed ? "hidden" : "")">
+							<div
+								class="row dropdownSection align-items-center p-0 justify-content-center @(item.IsCollapsed ? "hidden" : "")">
 
 								@foreach (var video in vm.UserItems)
 								{
@@ -52,9 +56,9 @@
 											<strong>@video.Title</strong>
 											<p>@video.Description</p>
 										</div>
-										<div class="col-md-1 more-container">
-											<img @onclick="() => vm.DeleteHistory(video, item)" src="/Images/delete.png" alt="Delete Item" id="deleteIcon" />
-											<img src="/Images/more.png" alt="More" />
+										<div class="col-md-2 d-flex align-items-center justify-content-end">
+											<button class="btn btn-outline-danger" @onclick="() => vm.DeleteHistory(video, item)">🗑
+												Delete</button>
 										</div>
 									</div>
 								}
@@ -62,7 +66,8 @@
 							</div>
 							<div class="align-items-center justify-content-center d-flex flex-column gap-2 button-container">
 								<button class="btn btn-primary w-25" @onclick="() => vm.ToggleForm(item)">Add History</button>
-								<button class="btn clear-history-button w-25" @onclick="() => vm.ClearHistory(item)">Clear History</button>
+								<button class="btn clear-history-button w-25" @onclick="() => vm.ClearHistory(item)">Clear
+									History</button>
 							</div>
 						</div>
 					</div>
@@ -100,7 +105,7 @@
 									<img src="/Images/more.png" alt="More" />
 								</div>
 							</div>
-						} 							
+						}
 					</div>
 				</div>
 			}

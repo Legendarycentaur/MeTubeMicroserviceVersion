@@ -94,7 +94,7 @@ public class LoginService : ILoginService
                 }, "Custom Authentication"));
 
                 await _restService.AddAuthentication(authenticationUser.Value?.User.Token);
-                var result = await _restService.GetAsync<HttpResponseMessage>("/user/validity/");
+                var result = await _restService.GetAsync<HttpResponseMessage>("user/validity/");
                 if ((int)result.StatusCode != 200)
                 {
                     await LogoutUser();

@@ -83,20 +83,22 @@
             <h4>Comments</h4>
         </div>
 
-        @* <AuthorizeView>
+        <AuthorizeView>
             <Authorized>
                 <div class="card mb-3">
                     <textarea class="form-control card-body" @bind="vm.newComment" placeholder="Write a comment..."></textarea>
                     <button class="btn btn-primary mt-2" @onclick="vm.PostComment">Post Comment</button>
                 </div>
             </Authorized>
-        </AuthorizeView> *@
+        </AuthorizeView> 
 
-        @* <table class="card">
-            @foreach (var comment in vm.comments)
+        <table class="card">
+            @if (vm.comments != null)
             {
+                @foreach (var comment in vm.comments)
+                {
                 <tr class="card-body d-flex align-items-center">
-                    <td class="text-truncate"><strong>@comment.User.Email:</strong></td>
+                    <td class="text-truncate"><strong>@comment.UserId:</strong></td>
                     <td class="flex-grow-1 mx-3">@comment.Content</td>
                     <AuthorizeView Roles="1">
                         <Authorized>
@@ -106,8 +108,17 @@
                         </Authorized>
                     </AuthorizeView>
                 </tr>
+                }
+               
             }
-        </table> *@
+            else
+            {
+                <tr class="card-body">
+                    <td>No comments yet</td>
+                </tr>
+            }
+            
+        </table>
     </div>
 
 </div>

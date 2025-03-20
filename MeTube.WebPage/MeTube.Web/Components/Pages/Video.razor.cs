@@ -30,7 +30,7 @@ namespace MeTube.Web.Components.Pages
             vm.videoDescription = "Loading...";
             vm.videoAuthor = "Loading ...";
             // vm.Likers = null;
-            // await vm.LoadCommentsAsync();
+            await vm.LoadCommentsAsync();
             await vm.LoadVideoData();
             
             if(AuthService.CurrentUser.IsInRole("Admin")){
@@ -49,6 +49,7 @@ namespace MeTube.Web.Components.Pages
                 _userService.CheckForExistingUser();
             }
             return base.OnAfterRenderAsync(firstRender);
+            
         }
         private async Task ConfirmAndDeleteVideo(int videoId)
         {

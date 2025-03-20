@@ -26,8 +26,8 @@ jobs:
         run: |
           cd MeTube.HistoryService
           ls
-          docker build -t ${{ secrets.DOCKER_USERNAME}}/historyservice:latest ./HistoryService
-          docker push ${{ secrets.DOCKER_USERNAME}}/historyservice:latest
+          docker build -t ${{ secrets.DOCKER_USERNAME}}/historyservice:1 ./HistoryService
+          docker push ${{ secrets.DOCKER_USERNAME}}/historyservice:1
 
   upload-to-azure:
     runs-on: ubuntu-latest
@@ -45,4 +45,5 @@ jobs:
         run: |
           ls
           kubectl apply -f MeTube.HistoryService/HistoryService/k8s/manifest.yml
+          kubectl rollout restart deployment/historyservice
           kubectl get pods

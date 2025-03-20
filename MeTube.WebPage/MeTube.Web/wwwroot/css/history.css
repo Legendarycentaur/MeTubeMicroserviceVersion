@@ -25,6 +25,10 @@
     align-items: center;
     gap: 25px;
 }
+.more-container img{
+    width: 24px;
+    height: 24px;
+}
 
 .page-title {
     display: flex;

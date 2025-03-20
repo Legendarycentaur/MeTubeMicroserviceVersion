@@ -27,8 +27,8 @@ jobs:
         run: |
           cd MeTube.AuthenticationService
           ls
-          docker build -t ${{ secrets.DOCKER_USERNAME}}/authservice:latest ./AuthenticationService
-          docker push ${{ secrets.DOCKER_USERNAME}}/authservice:latest
+          docker build -t ${{ secrets.DOCKER_USERNAME}}/authservice:1 ./AuthenticationService
+          docker push ${{ secrets.DOCKER_USERNAME}}/authservice:1
 
   upload-to-azure:
     runs-on: ubuntu-latest
@@ -46,4 +46,5 @@ jobs:
         run: |
           ls
           kubectl apply -f MeTube.AuthenticationService/AuthenticationService/k8s/manifest.yml
+          kubectl rollout restart deployment/authservice
           kubectl get pods

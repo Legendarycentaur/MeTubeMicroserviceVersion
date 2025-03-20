@@ -18,6 +18,7 @@ public class ApplicationDbContext : DbContext
 
         modelBuilder.Entity<Like>().HasKey(x => new{x.VideoId, x.UserId});
         
+        
         Seed(modelBuilder);
     }
     private void Seed(ModelBuilder builder)

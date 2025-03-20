@@ -27,8 +27,8 @@ jobs:
         run: |
           cd Metube.UserService
           ls
-          docker build -t ${{ secrets.DOCKER_USERNAME}}/userservice:latest ./UserService
-          docker push ${{ secrets.DOCKER_USERNAME}}/userservice:latest
+          docker build -t ${{ secrets.DOCKER_USERNAME}}/userservice:1 ./UserService
+          docker push ${{ secrets.DOCKER_USERNAME}}/userservice:1
 
   upload-to-azure:
     runs-on: ubuntu-latest
@@ -46,4 +46,5 @@ jobs:
         run: |
           ls
           kubectl apply -f Metube.UserService/UserService/k8s/manifest.yml
+          kubectl rollout restart deployment/userservice
           kubectl get pods
