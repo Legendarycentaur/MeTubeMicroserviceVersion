@@ -28,7 +28,7 @@ namespace MeTube.Web.ViewModels
 {
     public class VideoVM
     {
-        // private ILoginService _loginService;
+        private ILoginService _loginService;
         private IRestService _restService;
         private readonly ICommentService _commentService;
         private readonly ILikeService _likeService;
@@ -71,11 +71,11 @@ namespace MeTube.Web.ViewModels
         //     , ILoginService loginService, IRestService restService, NavigationManager navigationManager
         //     , ICommentService commentService
         //     , ILikeService likeService)
-        public VideoVM(NavigationManager navigationManager, IRestService restService, ILikeService likeService, ICommentService commentService, CustomAuthenticationService AuthService)
+        public VideoVM(ILoginService loginService, NavigationManager navigationManager, IRestService restService, ILikeService likeService, ICommentService commentService, CustomAuthenticationService AuthService)
         {
 
             _authService = AuthService;
-            // _loginService = loginService;
+            _loginService = loginService;
             _restService = restService;
             _commentService = commentService;
             _likeService = likeService;
@@ -94,10 +94,12 @@ namespace MeTube.Web.ViewModels
                 videoTitle = videolist.First().Title;
                 videoDescription = videolist.First().Description;
                 videoAuthor = videolist.First().UserId.ToString();
+                await SaveToUserHistory(videoId);
                 
             //    videoUrl = $"https://localhost:5001/video/{videoId}";
             //    await LoadVideoDetails();
             }
+
         }
 
         public async Task LoadVideoDetails()
@@ -115,11 +117,11 @@ namespace MeTube.Web.ViewModels
 
         public async Task SaveToUserHistory(int videoId)
         {
-            // string historyUrl = $"https://localhost:5001/history";
-            // var user = await _loginService.GetAuthenticatedUser();
-            // if (user == null) return;
-            // var historyEntry = History.Create(user.Id, videoId);
-            // await _restService.PostAsync(historyUrl, historyEntry);
+            string historyUrl = $"history/add";
+            var user = await _loginService.GetAuthenticatedUser();
+            if (user == null) return;
+            var historyEntry = Entities.History.Create(user.Id, videoId);
+            await _restService.PostAsync(historyUrl, historyEntry);
         }
         //////////////////////////////////////////////////Comments/////////////////////////////////////////////////
         public async Task LoadCommentsAsync()
