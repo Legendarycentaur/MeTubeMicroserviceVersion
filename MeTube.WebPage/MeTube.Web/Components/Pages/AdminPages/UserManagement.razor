@@ -21,7 +21,6 @@
 				<input type="text" @bind="SearchTerm" @onkeydown="e => vm.HandleKeyInput(e, SearchTerm)"
 					class="form-control border-dark-subtle" placeholder="Search"> @*Filter videos by title*@
 				<button type="button" @onclick="() => vm.HandleSearch(SearchTerm)" class="btn btn-primary">Search</button>
-				@*Execute search filter OR remove and make it search OnPropertyChanged *@
 			</div>
 		</form>
 	</div>

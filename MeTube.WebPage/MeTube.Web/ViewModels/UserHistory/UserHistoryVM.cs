@@ -13,10 +13,11 @@ namespace MeTube.UI.ViewModels.UserHistory
         private readonly IRestService _restService;
         private readonly IMapper _mapper;
         private readonly ILoginService _loginService;
+        private string basevideourl = string.Empty;
         public bool ShowForm { get; set; } = false;
-        public string Email { get; set; }
-        public string Password { get; set; }
-        public bool IsAdmin { get; set; }
+        public string Email { get; set; } = string.Empty;
+        public string Password { get; set; } = string.Empty;
+        public bool IsAdmin { get; set; } 
         public bool ShowMessage { get; set; }
         public User? UserOfFocus { get; set; }
 
@@ -33,6 +34,8 @@ namespace MeTube.UI.ViewModels.UserHistory
             _restService = restService;
             _mapper = mapper;
             _loginService = loginService;
+            basevideourl = Environment.GetEnvironmentVariable("VIDEO_API_URL") ?? throw new Exception("VIDEO_API_URL not set");
+
         }
 
         public bool IsEditing(User item, char field) => editStates.ContainsKey((item.Id, field)) && editStates[(item.Id, field)];
@@ -68,7 +71,7 @@ namespace MeTube.UI.ViewModels.UserHistory
 
         public async Task AddToHistory(Video video)
         {
-            string postUrl = "history";
+            string postUrl = "history/add";
             if (UserOfFocus == null) return;
             History historyEntry = History.Create(UserOfFocus.Id, video.Id);
             await _restService.PostAsync(postUrl, historyEntry);

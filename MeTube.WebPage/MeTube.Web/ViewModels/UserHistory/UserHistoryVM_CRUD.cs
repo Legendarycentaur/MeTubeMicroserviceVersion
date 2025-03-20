@@ -7,7 +7,7 @@ namespace MeTube.UI.ViewModels.UserHistory
 {
     public partial class UserHistoryVM : ComponentBase
     {
-      
+
         /// <summary>
         /// Deletes a video from a users history
         /// </summary>
@@ -15,8 +15,8 @@ namespace MeTube.UI.ViewModels.UserHistory
         /// <returns></returns>
         public async Task DeleteHistory(Video? video, User? user)
         {
-            if (video == null || user == null) return; 
-            string deleteUrl = $"https://localhost:5001/history?userId={user.Id}&videoId={video.Id}";
+            if (video == null || user == null) return;
+            string deleteUrl = $"history/{user.Id}/{video.Id}";
             await _restService.DeleteAsync(deleteUrl);
             await GetHistory(user.Id);
         }
@@ -28,7 +28,7 @@ namespace MeTube.UI.ViewModels.UserHistory
         /// <returns></returns>
         public async Task ClearHistory(User user)
         {
-            string deleteUrl = $"https://localhost:5001/history/clear?userId={user.Id}";
+            string deleteUrl = $"history/clear?userId={user.Id}";
             await _restService.DeleteAsync(deleteUrl);
             await GetHistory(user.Id);
         }
@@ -41,13 +41,21 @@ namespace MeTube.UI.ViewModels.UserHistory
         public async Task GetHistory(int userId)
         {
             string getUrl = $"history/{userId}";
-            List<Video> videos = await _restService.GetAsync<List<Video>>(getUrl);
-            if(videos == null) return;
+            List<int> videoIds = await _restService.GetAsync<List<int>>(getUrl);
+            if (videoIds == null){
+                UserItems = new ObservableCollection<Video>();
+                return;
+            }
+            var videoData = await _restService.PostAsync("videos/getvideometadata", videoIds);
+            if (videoData is null) return;
+            List<Video> videos = await videoData.Content.ReadFromJsonAsync<List<Video>>();
+           
             foreach (var video in videos)
             {
-                video.ImagePath = _restService.GetImageUrl(video.ImagePath);
+                video.ImagePath = basevideourl + $"/streamImage/{video.Id}";
             }
             UserItems = new ObservableCollection<Video>(videos);
+
         }
 
         /// <summary>
@@ -70,14 +78,15 @@ namespace MeTube.UI.ViewModels.UserHistory
         {
             string getUrl = "videos/getallvideos";
             List<Video> videos = await _restService.GetAsync<List<Video>>(getUrl);
-            if(videos != null)
+
+            if (videos != null)
             {
                 foreach (var video in videos)
                 {
-                    video.ImagePath = _restService.GetImageUrl(video.ImagePath);
+                    video.ImagePath = basevideourl + $"/streamImage/{video.Id}";
                 }
                 Videos = new ObservableCollection<Video>(videos);
-                
+
             }
         }
     }
