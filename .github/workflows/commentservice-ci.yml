@@ -45,5 +45,6 @@ jobs:
         run: |
           ls
           kubectl apply -f MeTube.CommentsService/CommentsService/k8s/manifest.yml
+
           kubectl rollout restart deployment/commentsservice
           kubectl get pods
