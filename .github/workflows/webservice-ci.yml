@@ -27,8 +27,8 @@ jobs:
         run: |
           cd MeTube.WebPage
           ls
-          docker build -t ${{ secrets.DOCKER_USERNAME}}/webpage:latest .
-          docker push ${{ secrets.DOCKER_USERNAME}}/webpage:latest
+          docker build -t ${{ secrets.DOCKER_USERNAME}}/webpage:1 .
+          docker push ${{ secrets.DOCKER_USERNAME}}/webpage:1
 
   upload-to-azure:
     runs-on: ubuntu-latest
