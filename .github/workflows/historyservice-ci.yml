@@ -45,4 +45,5 @@ jobs:
         run: |
           ls
           kubectl apply -f MeTube.HistoryService/HistoryService/k8s/manifest.yml
+          kubectl rollout restart deployment/historyservice
           kubectl get pods
