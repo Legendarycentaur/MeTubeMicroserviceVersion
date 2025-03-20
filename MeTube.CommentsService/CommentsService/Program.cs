@@ -16,7 +16,14 @@ builder.Services.AddScoped<ICommentRepository, CommentRepository>();
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 
+builder.Services.AddSingleton<RabbitReceiver>();
 var app = builder.Build();
+// RABBIT
+using (var scope = app.Services.CreateScope())
+{
+    var receiver1 = scope.ServiceProvider.GetRequiredService<RabbitReceiver>();
+    _ = receiver1.GetReceiverAsync();
+}
 
 app.UseAuthorization();
 app.MapControllers();

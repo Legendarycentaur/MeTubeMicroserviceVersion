@@ -12,7 +12,7 @@ services:
     environment:
       - COMMENTSSERVICE_PORT=5007
       - DefaultConnection=${DB_CONNECTION_STRING_COMMENT}
-      - RabbitMQ__Host=rabbitmq 
+      - RABBITMQ_HOSTNAME=rabbitmq 
     env_file:
       - .env
     networks:
