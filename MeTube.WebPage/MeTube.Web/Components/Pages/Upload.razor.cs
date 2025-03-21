@@ -17,7 +17,7 @@ namespace MeTube.Web.Components.Pages
         }
 
         
-        protected override Task OnAfterRenderAsync(bool firstRender)
+        protected override  Task OnAfterRenderAsync(bool firstRender)
         {
             if (firstRender)
             {

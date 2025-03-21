@@ -11,6 +11,8 @@ namespace MeTube.Web.Entities
         public string ImagePath { get; set; } = string.Empty;
         public bool IsDeleting { get; set; } = false;
         public long Likes { get; set; } = 0;
+     
+
         public Video(){}
         public static Video Create(int Id, int UserId, string Genre, string Title, string Description, string VideoPath, string ImagePath, long Likes){
             return new Video{

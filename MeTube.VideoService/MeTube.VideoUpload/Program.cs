@@ -40,10 +40,23 @@ public class Program
 
         builder.Services.AddScoped<IUploadService, UploadService>();
         builder.Services.AddScoped<IStreamingService, StreamingService>();
-        builder.Services.AddScoped<ILikedUserService, LikedUsersService>();
-        builder.Services.AddAutoMapper(typeof(Program));
 
+        builder.Services.AddScoped<ILikedUserService, LikedUsersService>();
+
+        builder.Configuration.AddEnvironmentVariables();
+
+        builder.Services.AddAutoMapper(typeof(Program));
+        // RABBIT
+        builder.Services.AddSingleton<IRabbitMqPublisher, RabbitPublisher>();
+        builder.Services.AddSingleton<RabbitReceiver>();
         var app = builder.Build();
+        using (var scope = app.Services.CreateScope())
+        {
+            var receiver1 = scope.ServiceProvider.GetRequiredService<RabbitReceiver>();
+            _ = receiver1.GetReceiverAsync();
+        }
+
+
 
         using (var scope = app.Services.CreateScope())
         {
@@ -65,6 +78,10 @@ public class Program
             }
         
         }
+
+        var receiver = app.Services.GetRequiredService<RabbitReceiver>();
+        Task.Run(() => receiver.GetReceiverAsync());
+        
         // app.UseHttpsRedirection();
         app.MapControllers();
 

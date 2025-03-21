@@ -12,6 +12,7 @@ services:
     environment:
       - User_Port=5004
       - DefaultConnection=${DB_CONNECTION_STRING_USER}
+      - RABBITMQ_HOSTNAME=rabbitmq
     env_file:
       - .env
     networks:

@@ -33,6 +33,16 @@ namespace HistoryService.Entities
         {
             return new History(userId, videoId, DateTime.UtcNow, 0);
         }
+        
+        public void Update(DateTime? dateTime, int? duration)
+        {
+            if (dateTime.HasValue)
+                this.DateTime = dateTime.Value;
+
+            if (duration.HasValue)
+                this.Duration = duration.Value;
+        }
+
     }
 }
 

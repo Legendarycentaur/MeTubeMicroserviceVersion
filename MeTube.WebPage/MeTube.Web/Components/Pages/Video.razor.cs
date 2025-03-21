@@ -49,6 +49,7 @@ namespace MeTube.Web.Components.Pages
                 _userService.CheckForExistingUser();
             }
             return base.OnAfterRenderAsync(firstRender);
+            
         }
         private async Task ConfirmAndDeleteVideo(int videoId)
         {

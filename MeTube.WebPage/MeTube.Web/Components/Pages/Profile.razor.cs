@@ -20,22 +20,23 @@ namespace MeTube.Web.Components.Pages
             
             return base.OnInitializedAsync();
         }
-        protected override async Task OnAfterRenderAsync(bool firstRender)
+        protected override Task OnAfterRenderAsync(bool firstRender)
         {
             if (firstRender)
             {
                 try{
-                await _loginService.CheckForExistingUser();
-                int userid = int.Parse(AuthService.CurrentUser.FindFirst(ClaimTypes.NameIdentifier).Value);
-                await vm.GetUserDetails(userid);
-                await vm.GetVideosForUser(userid);
-                StateHasChanged();
+                    _loginService.CheckForExistingUser();
+                    int userid = int.Parse(AuthService.CurrentUser.FindFirst(ClaimTypes.NameIdentifier).Value);
+                    vm.GetUserDetails(userid);
+                    vm.GetVideosForUser(userid);
+                    StateHasChanged();
                 }
                 catch (Exception e)
                 {
                     Console.WriteLine(e.Message);
                 }
             }
+            return base.OnAfterRenderAsync(firstRender);
         }
 
 

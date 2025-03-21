@@ -64,12 +64,15 @@
             ],
             "UpstreamPathTemplate": "/api/users/{everything}",
             "UpstreamHttpMethod": ["POST","PUT","GET","DELETE"]
+
         },        
+
         {
             "DownstreamPathTemplate": "/{everything}",
             "DownstreamScheme": "http",
             "DownstreamHostAndPorts": [
                 {
+
                     "Host": "historyservice",
                     "Port": 5005
                 }
@@ -77,6 +80,7 @@
             "UpstreamPathTemplate": "/api/history/{everything}",
             "UpstreamHttpMethod": ["POST","PUT","GET","DELETE"]
         },
+
 
         {
             "DownstreamPathTemplate": "/{everything}",

@@ -26,131 +26,130 @@ namespace MeTube.Web.ViewModels
             _mapper = mapper;
         }
 
-        /// <summary>
-        /// Fetches user history from MeTube.HistoryService.
-        /// </summary>
-      public async Task Populate(int userId)
-{
-    _userId = userId;
-    string getUrl = $"history/{userId}";
-   
-    Console.WriteLine($"Fetching history for userId: {userId}");
-    var videoIds = await _restService.GetAsync<List<int>>(getUrl);
-
-    if (videoIds == null || !videoIds.Any())
+    /// <summary>
+    /// Fetches user history from MeTube.HistoryService.
+    /// </summary>
+    public async Task Populate(int userId)
     {
-        Console.WriteLine("No history found for this user.");
-        //WatchedVideosItems = new ObservableCollection<Video>();
-        WatchedVideosItems.Clear();
-        _allVideos.Clear();
-        return;
-    }
+        _userId = userId;
+        string getUrl = $"history/{userId}";
+    
+        Console.WriteLine($"Fetching history for userId: {userId}");
+        var videoIds = await _restService.GetAsync<List<int>>(getUrl);
 
-    Console.WriteLine($"Retrieved {videoIds.Count} video IDs: {string.Join(", ", videoIds)}");
-
-    var videoMetadataResponse = await _restService.PostAsync("Videos/getvideometadata", videoIds);
-
-    if (videoMetadataResponse.IsSuccessStatusCode)
-    {
-        try
+        if (videoIds == null || !videoIds.Any())
         {
-            List<Video> videos = await videoMetadataResponse.Content.ReadFromJsonAsync<List<Video>>();
+            Console.WriteLine("No history found for this user.");
+            WatchedVideosItems.Clear();
+            _allVideos.Clear();
+            return;
+        }
+        
+        
+        var videoMetadataResponse = await _restService.PostAsync("Videos/getvideometadata", videoIds);
 
-            if (videos != null && videos.Any())
+        if (videoMetadataResponse.IsSuccessStatusCode)
+        {
+            try
             {
-                Console.WriteLine($"Fetched {videos.Count} videos from Video API.");
-               
-                foreach (var video in videos)
+                List<Video> videos = await videoMetadataResponse.Content.ReadFromJsonAsync<List<Video>>();
+
+                if (videos != null && videos.Any())
                 {
-                    video.ImagePath = _restService.GetImageUrl(video.ImagePath);
-                    Console.WriteLine($"Updated ImagePath: {video.ImagePath}");
+                    
+                    string basevideourl = Environment.GetEnvironmentVariable("VIDEO_API_URL") 
+                        ?? throw new Exception("VIDEO_API_URL not set");
+
+                    foreach (var video in videos)
+                    {
+                        
+                        video.ImagePath = $"{basevideourl}/streamImage/{video.Id}".Replace("host.docker.internal", "localhost");
+
+                    }
+                    _allVideos = new List<Video>(videos);
+                    WatchedVideosItems = new ObservableCollection<Video>(videos);
+                    NotifyStateChanged(); 
+                        
                 }
-                 _allVideos = new List<Video>(videos);
-                WatchedVideosItems = new ObservableCollection<Video>(videos);
-            }
-            else
-            {
-                //Console.WriteLine("Received empty video list from Video API.");
-                //WatchedVideosItems = new ObservableCollection<Video>();
+                else
+                {
                  WatchedVideosItems.Clear();
                 _allVideos.Clear();
-            }
-           
 
+            }
         }
         catch (Exception ex)
         {
             Console.WriteLine($"Error parsing video metadata: {ex.Message}");
-            //WatchedVideosItems = new ObservableCollection<Video>();
              WatchedVideosItems.Clear();
             _allVideos.Clear();
         }
+        }
+        else
+        {
+            Console.WriteLine($"Error fetching video metadata. HTTP Status: {videoMetadataResponse.StatusCode}");
+            WatchedVideosItems = new ObservableCollection<Video>();
+        }
     }
-    else
+  
+
+    /// <summary>
+    /// Deletes a history record from MeTube.HistoryService.
+    /// </summary>
+    public async Task DeleteItemAsync(Video video)
     {
-        Console.WriteLine($"Error fetching video metadata. HTTP Status: {videoMetadataResponse.StatusCode}");
-        WatchedVideosItems = new ObservableCollection<Video>();
+        string deleteUrl = $"history/{_userId}/{video.Id}";
+
+        try
+        {
+            WatchedVideosItems.Remove(video);
+            await _restService.DeleteAsync(deleteUrl);
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error deleting history: {ex.Message}");
+        }
     }
-}
 
+    public void HandleSubmit()
+    {
+        SearchTerm = SearchTerm?.Trim() ?? "";
+        HandleSearch();
+    }
 
-        
-
-        /// <summary>
-        /// Deletes a history record from MeTube.HistoryService.
-        /// </summary>
-        public async Task DeleteItemAsync(Video video)
-        {
-            string deleteUrl = $"history/{_userId}/{video.Id}";
-
-            try
-            {
-                WatchedVideosItems.Remove(video);
-                await _restService.DeleteAsync(deleteUrl);
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine($"Error deleting history: {ex.Message}");
-            }
-        }
-
-        public void HandleSubmit()
-        {
-            SearchTerm = SearchTerm?.Trim() ?? "";
-            HandleSearch();
-        }
-
-        public void HandleKeyInput(KeyboardEventArgs e)
-        {
+    public void HandleKeyInput(KeyboardEventArgs e)
+    {
             if (e.Key == "Enter") HandleSearch();
-        }
+    }
 
-        public void HandleSearch()
-        {
+    public void HandleSearch()
+    {
             FilterHistory(SearchTerm);
-        }
+    }
 
-        /// <summary>
-        /// Filters history based on search input.
-        /// </summary>
-        private void FilterHistory(string searchTerm)
+    /// <summary>
+    /// Filters history based on search input.
+    /// </summary>
+    private void FilterHistory(string searchTerm)
+    {
+        if (string.IsNullOrEmpty(searchTerm))
         {
-            if (string.IsNullOrEmpty(searchTerm))
-            {
-                WatchedVideosItems = new ObservableCollection<Video>(_allVideos);
-            }
-            else
-            {
-                var filteredList = _allVideos
-                    .Where(x => x.Title.IndexOf(searchTerm, StringComparison.OrdinalIgnoreCase) >= 0)
-                    .ToList();
+            WatchedVideosItems = new ObservableCollection<Video>(_allVideos);
+        }
+        else
+        {
+            var filteredList = _allVideos
+                .Where(x => x.Title.IndexOf(searchTerm, StringComparison.OrdinalIgnoreCase) >= 0)
+                .ToList();
 
                 Console.WriteLine($"Found {filteredList.Count} matching videos");    
 
-                WatchedVideosItems = new ObservableCollection<Video>(filteredList);
-            }
+            WatchedVideosItems = new ObservableCollection<Video>(filteredList);
             
-            NotifyStateChanged();
         }
+            
+        NotifyStateChanged();
+
     }
+  }
 }
