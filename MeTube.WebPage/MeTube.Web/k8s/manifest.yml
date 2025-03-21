@@ -25,11 +25,11 @@ spec:
         imagePullPolicy: Always
         resources:
           requests:
-            cpu: 100m
-            memory: 128Mi
+            cpu: 150m
+            memory: 250Mi
           limits:
-            cpu: 250m
-            memory: 256Mi  
+            cpu: 300m
+            memory: 1Gi  
         env:
         - name: VIDEO_API_URL
           value: "http://9.223.86.189:5000/api/videos"
