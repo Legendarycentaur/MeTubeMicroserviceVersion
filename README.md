@@ -44,9 +44,9 @@ This project is licensed under the MIT License. See the [LICENSE](LICENSE) file 
 
 ## Contact
 For any questions or suggestions, please open an issue or contact us at: 
-- Github | Linkedin
-- [https://github.com/NoelStark] | [https://www.linkedin.com/in/noel-stark-b28aa6270/] 
-- [https://github.com/joakimolssonn] | [https://www.linkedin.com/in/joakim-olsson-a61b20337/] 
-- [https://github.com/Legendarycentaur] | [https://www.linkedin.com/in/anton-b%C3%A4ckdahl-12536627a/]
-- [https://github.com/NaseraBoujrad] | [https://www.linkedin.com/in/nasera-boujrad-399098a3/]
-- [https://github.com/actuallyRaspy] | [https://www.linkedin.com/in/simonsvensson02/]
+- Name | Github | Linkedin
+- Noel Stark | [https://github.com/NoelStark] | [https://www.linkedin.com/in/noel-stark-b28aa6270/] 
+- Joakim Olsson | [https://github.com/joakimolssonn] | [https://www.linkedin.com/in/joakim-olsson-a61b20337/] 
+- Anton Bäckdahl | [https://github.com/Legendarycentaur] | [https://www.linkedin.com/in/anton-b%C3%A4ckdahl-12536627a/]
+- Nasera Boujrad | [https://github.com/NaseraBoujrad] | [https://www.linkedin.com/in/nasera-boujrad-399098a3/]
+- Simon Svensson | [https://github.com/actuallyRaspy] | [https://www.linkedin.com/in/simonsvensson02/]
