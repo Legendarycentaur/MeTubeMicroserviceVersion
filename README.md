@@ -1,5 +1,5 @@
 # MeTube Microservice Version
-Webpage Now Available on: http://9.223.137.147:5114/
+Webpage Now Available on: ~~http://9.223.137.147:5114/~~  **Under maintainence at the moment :(**
 ## Overview
 MeTube is a versatile video player application designed to provide uninterrupted service and seamless updates. By leveraging microservices architecture, MeTube ensures high availability, scalability, and a robust testing pipeline.
 
@@ -25,7 +25,7 @@ MeTube is a versatile video player application designed to provide uninterrupted
 ## Getting Started
 1. **Clone the Repository**:
     ```sh
-    git clone https://github.com/yourusername/MeTubeMicroserviceVersion.git
+    git clone https://github.com/Legendarycentaur/MeTubeMicroserviceVersion.git
     ```
 2. **Navigate to the Project Directory**:
     ```sh
@@ -44,9 +44,10 @@ This project is licensed under the MIT License. See the [LICENSE](LICENSE) file 
 
 ## Contact
 For any questions or suggestions, please open an issue or contact us at: 
-- Name | Github | Linkedin
-- Noel Stark | [https://github.com/NoelStark] | [https://www.linkedin.com/in/noel-stark-b28aa6270/] 
-- Joakim Olsson | [https://github.com/joakimolssonn] | [https://www.linkedin.com/in/joakim-olsson-a61b20337/] 
-- Anton Bäckdahl | [https://github.com/Legendarycentaur] | [https://www.linkedin.com/in/anton-b%C3%A4ckdahl-12536627a/]
-- Nasera Boujrad | [https://github.com/NaseraBoujrad] | [https://www.linkedin.com/in/nasera-boujrad-399098a3/]
-- Simon Svensson | [https://github.com/actuallyRaspy] | [https://www.linkedin.com/in/simonsvensson02/]
+| Name         | GitHub Profile                                  | LinkedIn Profile                                    |
+| :----------- | :---------------------------------------------- | :-------------------------------------------------- |
+| **Noel Stark** | [github.com/NoelStark](https://github.com/NoelStark) | [Noel Stark](https://www.linkedin.com/in/noel-stark-b28aa6270/)    |
+| **Anton Bäckdahl** | [github.com/Legendarycentaur](https://github.com/Legendarycentaur) | [Anton Bäckdahl](https://www.linkedin.com/in/anton-b%C3%A4ckdahl-12536627a/) | 
+| **Joakim Olsson** | [github.com/joakimolssonn](https://github.com/joakimolssonn) | [Joakim Olsson](https://www.linkedin.com/in/joakim-olsson-a61b20337/) |
+| **Nasera Boujrad** | [github.com/NaseraBoujrad](https://github.com/NaseraBoujrad) | [Nasera Boujrad](https://www.linkedin.com/in/nasera-boujrad-399098a3/) |
+| **Simon Svensson** | [github.com/actuallyRaspy](https://github.com/actuallyRaspy) | [Simon Svensson](https://www.linkedin.com/in/simonsvensson02/) |
